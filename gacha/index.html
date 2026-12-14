@@ -310,6 +310,9 @@ if(PREVIEW){let d=null;try{d=window.parent&&window.parent.__gachaDraft}catch(e){
 if(OCODE){let d=false;try{const N=window.NETUS;const r=await fetch(`${N.url}/rest/v1/rpc/get_order`,{method:'POST',headers:{apikey:N.key,Authorization:'Bearer '+N.key,'Content-Type':'application/json'},body:JSON.stringify({p_code:OCODE})});const j=await r.json();d=Array.isArray(j)&&j[0]?j[0].data:false}catch(e){}
   if(!d){document.body.innerHTML='<div style="position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;font:500 17px Mitr,sans-serif;color:#3b1d25;background:#fff1ea"><p>ลิงก์นี้หมดอายุแล้ว หรือยังไม่เปิดใช้งาน</p></div>';return}
   applyDraft(d);document.documentElement.classList.add('preview')}
+/* หน้าตัวอย่าง (ไม่มี ?o และไม่ใช่พรีวิวฟอร์ม): ใช้ออเดอร์ตัวอย่างที่ร้านเลือก (ซินเลือก 14 ธ.ค.) ถ้าโหลดไม่ได้ใช้ตัวอย่างวาดเอง */
+const SAMPLE_CODE='c2fea95145524c81';
+if(!PREVIEW&&!OCODE){try{const N=window.NETUS;const r=await fetch(`${N.url}/rest/v1/rpc/get_order`,{method:'POST',headers:{apikey:N.key,Authorization:'Bearer '+N.key,'Content-Type':'application/json'},body:JSON.stringify({p_code:SAMPLE_CODE})});const j=await r.json();if(Array.isArray(j)&&j[0])applyDraft(j[0].data)}catch(e){}}
 const pub=p=>/^(https?:|data:|blob:)/.test(p)?p:`${window.NETUS.url}/storage/v1/object/public/media/${p}`;
 /* รูปจำลอง (วาดเอง) */
 const PAL=['#ff9fb6','#8fdcc5','#ffd77a','#c3b1ff','#9fd3ff'];
@@ -320,6 +323,8 @@ function ph(i,label){const c=PAL[i%5],c2=PAL[(i+2)%5];
 const src=(b,i,label)=>!b?ph(i,label):(typeof b==='string'?pub(b):URL.createObjectURL(b));
 const capImg=DATA.caps.map((c,i)=>src(c.photo,i,'ความทรงจำที่ '+(i+1)));
 const boothImg=DATA.booth.map((p,i)=>src(p,i+1,'รูปที่ '+(i+1)));
+/* โหลดรูปแคปซูลไว้ก่อน จะได้ไม่ว่างตอนเปิดการ์ด */
+const PRE=capImg.map(u=>{const i=new Image();i.decoding='async';i.src=u;return i});
 
 $('#toName').textContent=DATA.to;
 

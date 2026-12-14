@@ -159,7 +159,7 @@ html[data-view="mobile"] .device-toggle .pill{transform:translateX(54px)}
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const root=document.documentElement,stage=$('#stage'),vp=$('#viewport');
-const SRC={gacha:'../gacha/index.html?preview=1',cinema:'../cinema/index.html?preview=1'};
+const SRC={gacha:'../gacha/index.html',cinema:'../cinema/index.html?preview=1'};
 
 /* สลับคอม/มือถือ */
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;let saved=null;try{saved=localStorage.getItem('shop-view')}catch(e){}
