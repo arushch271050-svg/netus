@@ -102,8 +102,8 @@ input:focus,textarea:focus{border-color:rgba(212,42,53,.8);box-shadow:0 0 0 4px 
 
 <section class="sec">
   <h2><span class="n">3</span>เพลงประกอบภาพยนตร์</h2>
-  <p class="hint">เว็บจะฟังจังหวะเพลงนี้ แล้วตัดคลิปให้ตรงจังหวะเอง</p>
-  <label class="file" data-kind="audio"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><span><b>กรอกเพลงเพื่อเพิ่ม</b><small>ไฟล์ MP3 หนึ่งเพลง</small></span><input type="file" name="track" accept="audio/*"></label>
+  <p class="hint">เพลงที่เล่นตอนดูภาพยนตร์ทั้ง 4 ตอน เปิดเพลงใน YouTube กดแชร์ แล้วคัดลอกลิงก์มาวาง</p>
+  <label><span>ลิงก์เพลงจาก YouTube</span><input type="url" name="trackUrl" placeholder="วางลิงก์ เช่น https://youtu.be/..."></label>
 </section>
 
 <section class="sec">
@@ -209,7 +209,7 @@ function collect(){
   const F=n=>(files[n]||[]);
   return{
     from:V('from'),to:V('to'),since:V('since'),pin:V('pin'),hints:[V('hint1'),V('hint2')],
-    track:F('track')[0]||null,
+    trackUrl:V('trackUrl'),
     stories:[0,1,2,3].map(i=>({title:V(`s${i}title`),desc:V(`s${i}desc`),caps:V(`s${i}caps`),clips:F(`s${i}clips`)})),
     endLetter:V('endLetter'),letter:V('letter'),
     songs:[0,1,2].map(i=>({title:V(`g${i}title`),note:V(`g${i}note`),url:V(`g${i}url`)})),

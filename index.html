@@ -250,6 +250,12 @@ h2.sec{font:600 24px var(--serif);margin:48px 0 6px}
 .cap span.on{opacity:1;transform:none}
 .prog{position:absolute;left:0;bottom:0;height:2px;background:var(--gold);z-index:4;width:0}
 .pbtn{position:absolute;top:10px;left:10px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;z-index:6}
+.ytg{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:#000;transition:opacity .6s var(--ease)}
+.ytg.off{opacity:0;pointer-events:none}
+.ytg{container-type:size}.ytg .in{width:min(60%,400px);width:min(86cqw,560px,calc((100cqh - 120px)*1.7));text-align:center}.ytg h3{font:600 20px/1.4 var(--serif);margin:4px 0 16px}
+.ytg .box{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#111;box-shadow:0 0 0 1px rgba(212,42,53,.5),0 20px 60px rgba(212,42,53,.25)}
+.ytg .box iframe,.ytg .box>div{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ytg.off .box{position:fixed;left:0;top:0;width:200px;height:113px;opacity:0}
 .sk-p{position:absolute;inset:0;z-index:5;background:#0b0b0c;display:grid;place-items:center;transition:opacity .5s var(--ease)}
 .sk-p.off{opacity:0;pointer-events:none}
 .sk-p .bars{display:grid;gap:12px;width:min(60%,420px)}
@@ -414,6 +420,7 @@ html[data-view="mobile"] .device-toggle .pill{transform:translateX(54px)}
     <video muted playsinline preload="auto"></video><video muted playsinline preload="auto"></video>
     <span class="eg l">ตัวอย่าง</span><div class="lb t"></div><div class="lb b"></div>
     <div class="cap"><span id="cap"></span></div>
+    <div class="ytg off" id="ytg"><div class="in"><p class="eyebrow">เพลงของภาพยนตร์</p><h3>แตะปุ่มเล่นเพื่อเริ่ม</h3><div class="box"><div id="ytp"></div></div></div></div>
     <div class="chap" id="chap"><div><span class="eyebrow" id="chapNo"></span><h2 id="chapT"></h2></div></div>
     <div class="prog" id="prog"></div>
     <div class="sk-p" id="skp"><div><div class="bars"><i></i><i></i><i></i></div><p>กำลังฟังจังหวะเพลงและเรียงคลิป</p></div></div>
@@ -481,6 +488,7 @@ if(draft){
   ['from','to','since','pin'].forEach(k=>{if(has(d[k]))DATA[k]=String(d[k]).trim()});
   const hs=(d.hints||[]).filter(has);if(hs.length)DATA.hints=hs;
   if(d.track)DATA.track=u(d.track);
+  {const m=String(d.trackUrl||'').match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/);if(m)DATA.trackYT=m[1]}
   (d.stories||[]).forEach((st,i)=>{const o=DATA.stories[i];if(!o)return;
     if(has(st.title))o.title=st.title;if(has(st.desc))o.desc=st.desc;
     const cs=(st.caps||'').split('\n').map(x=>x.trim()).filter(Boolean);if(cs.length)o.caps=cs;
@@ -748,26 +756,49 @@ let epi=0,segs=[],curSeg=-1,front=0,raf=0,story=null,capT=[],ended=false;
 const orient=()=>scr.classList.toggle('rot',innerHeight>innerWidth);
 addEventListener('resize',()=>{if(P.classList.contains('on'))orient()});
 function prep(i,v){const s=segs[i];if(!s)return;const src=clipSrc(s.clip);const seek=()=>{const D=v.duration,len=s.t1-s.t0;let t=s.off;if(isFinite(D)&&D>0)t=D>len+.3?t%(D-len):0;try{v.currentTime=t}catch(e){}};if(v.getAttribute('src')!==src){v.src=src;v.addEventListener('loadedmetadata',seek,{once:true})}else seek();v.dataset.seg=i}
+let ytP=null,ytDur=0;const FILM_MAX=90;
+function ytReady(){return new Promise(res=>{if(window.YT&&YT.Player)return res();const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{prev&&prev();res()};
+  if(!document.querySelector('script[src*="youtube.com/iframe_api"]')){const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc)}})}
+const YTM=()=>!!DATA.trackYT;
+const clk={
+  t:()=>YTM()?(ytP&&ytP.getCurrentTime?ytP.getCurrentTime():0):aud.currentTime,
+  d:()=>YTM()?Math.min(ytDur||FILM_MAX,FILM_MAX):(aud.duration||64.6),
+  ended:()=>YTM()?clk.t()>=clk.d()-.08:aud.ended,
+  pause:()=>{if(YTM()){try{ytP&&ytP.pauseVideo()}catch(e){}}else aud.pause()}
+};
+/* เปิดเพลง YouTube: ลองเล่นเอง ถ้ามือถือไม่ยอม ให้คนดูแตะปุ่มเล่นของ YouTube */
+async function ytStart(){
+  await ytReady();
+  const playing=()=>new Promise(res=>{const chk=()=>{try{if(ytP.getPlayerState()===1)return res()}catch(e){}setTimeout(chk,150)};chk()});
+  if(!ytP){await new Promise(res=>{ytP=new YT.Player('ytp',{videoId:DATA.trackYT,playerVars:{playsinline:1,rel:0,modestbranding:1,controls:1},events:{onReady:res}})})}
+  try{ytP.seekTo(0,true);ytP.setVolume(100);ytP.unMute();ytP.playVideo()}catch(e){}
+  const auto=await Promise.race([playing().then(()=>true),new Promise(r=>setTimeout(()=>r(false),1500))]);
+  if(!auto){try{ytP.pauseVideo();ytP.seekTo(0,true)}catch(e){}$('#ytg').classList.remove('off');await playing();try{ytP.seekTo(0,true)}catch(e){}}
+  $('#ytg').classList.add('off');ytDur=ytP.getDuration()||FILM_MAX;
+}
 async function startPlayer(si){
   story=S[si];epi=si;ended=false;
-  aud.currentTime=0;const pr=aud.play();if(pr)pr.then(()=>aud.pause()).catch(()=>{}); /* ปลดล็อกเสียงบน iPhone ภายในการแตะ */
+  if(!YTM()){aud.currentTime=0;const pr=aud.play();if(pr)pr.then(()=>aud.pause()).catch(()=>{})} /* ปลดล็อกเสียงบน iPhone ภายในการแตะ */
   P.classList.add('on');orient();
   $('#fin').classList.remove('on');$('#nxt').classList.remove('on');$('#read').classList.remove('on');resetEnv($('#envF'));
   $('#skp').classList.remove('off');$('#chap').classList.remove('off');$('#cap').classList.remove('on');$('#prog').style.width='0';
   $('#chapNo').textContent=`ตอนที่ ${si+1} · ${story.part||''}`;$('#chapT').textContent=story.title;
   try{if(screen.orientation&&screen.orientation.lock){await P.requestFullscreen?.();await screen.orientation.lock('landscape')}}catch(e){}
   orient();
-  let info;try{info=await getBeats()}catch(e){info={beats:Array.from({length:110},(_,i)=>i*60/92),dur:64.6}}
+  let info;
+  if(YTM()){$('#skp').classList.add('off');await ytStart();const D=clk.d();info={beats:Array.from({length:Math.ceil(D/.75)},(_,i)=>i*.75),dur:D}}
+  else{try{info=await getBeats()}catch(e){info={beats:Array.from({length:110},(_,i)=>i*60/92),dur:64.6}}}
   segs=buildEdit(story,info.beats,info.dur);
   const n=story.caps.length,span=(info.dur-8)/n;capT=story.caps.map((c,i)=>({t0:4+i*span,t1:4+i*span+span-1.4,c}));
   curSeg=-1;front=0;vids.forEach(v=>{v.classList.remove('vis');delete v.dataset.seg});prep(0,vids[0]);
   $('#skp').classList.add('off');
-  aud.currentTime=0;aud.play().catch(()=>{});
+  if(!YTM()){aud.currentTime=0;aud.play().catch(()=>{})}
   setTimeout(()=>$('#chap').classList.add('off'),2400);
   cancelAnimationFrame(raf);tick();
 }
 function tick(){
-  const t=aud.currentTime,D=aud.duration||64.6;
+  const t=clk.t(),D=clk.d();
+  if(YTM()&&ytP&&ytP.setVolume)try{ytP.setVolume(Math.max(0,Math.min(100,(D-t)/3*100)))}catch(e){}
   const i=segs.findIndex(s=>t>=s.t0&&t<s.t1);
   if(i!==-1&&i!==curSeg){
     curSeg=i;const v=vids[front];if(+v.dataset.seg!==i)prep(i,v);
@@ -779,7 +810,7 @@ function tick(){
   if(c){if(cap.dataset.c!==c.c){cap.dataset.c=c.c;cap.classList.remove('on');setTimeout(()=>{cap.textContent=c.c;cap.classList.add('on')},300)}}
   else if(cap.dataset.c){cap.dataset.c='';cap.classList.remove('on')}
   $('#prog').style.width=(t/D*100)+'%';
-  if(!ended&&(aud.ended||t>=D-.08)){ended=true;finale();return}
+  if(!ended&&(clk.ended()||t>=D-.08)){ended=true;clk.pause();finale();return}
   raf=requestAnimationFrame(tick);
 }
 function finale(){$('#cap').classList.remove('on');vids.forEach(v=>v.pause());setSeen(epi);
@@ -787,7 +818,7 @@ function finale(){$('#cap').classList.remove('on');vids.forEach(v=>v.pause());se
   else $('#fin').classList.add('on')}
 $('#nxtGo').addEventListener('click',()=>startPlayer(epi+1));
 function closePlayer(){
-  cancelAnimationFrame(raf);aud.pause();vids.forEach(v=>v.pause());
+  cancelAnimationFrame(raf);clk.pause();$('#ytg').classList.add('off');vids.forEach(v=>v.pause());
   try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}
   if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
   P.classList.remove('on');
