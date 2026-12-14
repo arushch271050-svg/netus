@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0b0c">
+<title>NetUs · กรอกข้อมูลของคุณ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0b0c;--ink:#f3efe8;--mute:rgba(243,239,232,.58);--line:rgba(243,239,232,.12);--red:#d42a35;--ease:cubic-bezier(.22,1,.36,1);--f:"IBM Plex Sans Thai",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:400 16px/1.65 var(--f);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;padding-bottom:120px}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:20;background:rgba(11,11,12,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font:700 22px/1 var(--f);letter-spacing:-.01em}.brand i{font-style:normal;color:var(--red)}
+.prog{height:2px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--red);transition:width .5s var(--ease)}
+.count{font-size:13px;color:var(--mute)}
+header.hero{padding:44px 0 10px}
+.eyebrow{font:500 13px/1.5 var(--f);color:var(--red);letter-spacing:.02em}
+h1{font:700 clamp(30px,8vw,46px)/1.2 var(--f);margin:6px 0 10px;letter-spacing:-.01em}
+.lead{color:var(--mute);margin:0}
+.sec{margin-top:34px;border:1px solid var(--line);border-radius:22px;padding:22px 18px;background:linear-gradient(180deg,rgba(255,255,255,.025),transparent)}
+.sec h2{font:600 21px/1.35 var(--f);margin:2px 0 4px}
+.sec .hint{font-size:14px;color:var(--mute);margin:0 0 16px}
+.n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid rgba(212,42,53,.7);color:var(--red);font:600 13px/1 var(--f);margin-right:8px;vertical-align:2px}
+label{display:block;margin:14px 0 0}
+label>span{display:block;font:500 14px/1.4 var(--f);margin-bottom:6px}
+label>span small{color:var(--mute);font-weight:400}
+input[type=text],input[type=date],input[type=url],input[type=tel],textarea{width:100%;font:500 16px/1.5 var(--f);color:var(--ink);background:#141415;border:1px solid var(--line);border-radius:14px;padding:12px 14px;outline:none;transition:border-color .25s var(--ease),box-shadow .25s var(--ease);-webkit-appearance:none;appearance:none}
+textarea{min-height:110px;resize:vertical}
+input::placeholder,textarea::placeholder{color:rgba(243,239,232,.32)}
+input:focus,textarea:focus{border-color:rgba(212,42,53,.8);box-shadow:0 0 0 4px rgba(212,42,53,.14)}
+.pin{letter-spacing:.6em;font-size:22px;text-align:center}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.file{position:relative;display:flex;align-items:center;gap:14px;border:1px dashed rgba(212,42,53,.55);border-radius:16px;padding:14px;cursor:pointer;transition:background .25s var(--ease),transform .15s var(--ease)}
+.file:active{transform:scale(.98)}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.file .ic{flex:0 0 42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(212,42,53,.14);color:var(--red)}
+.file svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.file b{display:block;font:600 15px/1.3 var(--f)}
+.file small{display:block;color:var(--mute);font-size:13px}
+.file.ok{border-style:solid;background:rgba(212,42,53,.07)}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.thumbs>*{width:64px;height:64px;border-radius:10px;object-fit:cover;background:#1a1a1c}
+.ep{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
+.ep:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.ep h3{font:600 16px/1.4 var(--f);margin:0}
+.ep h3 em{font-style:normal;color:var(--red);font-weight:500;margin-left:6px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(11,11,12,.96) 60%,rgba(11,11,12,0))}
+.bar .wrap{display:flex;align-items:center;gap:10px;padding:0}
+.btn{flex:1;height:54px;border-radius:999px;border:0;font:600 16px/1 var(--f);display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;transition:transform .15s var(--ease),opacity .2s}
+.btn:active{transform:scale(.96)}
+.btn.pri{background:var(--red);color:#fff;box-shadow:0 10px 30px rgba(212,42,53,.35)}
+.btn.ghost{flex:0 0 auto;padding:0 20px;background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn svg{width:16px;height:16px;fill:currentColor}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);opacity:0;z-index:40;background:#1b1b1d;border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:14px;transition:all .35s var(--ease);pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.note{font-size:13px;color:var(--mute);margin:26px 0 0;text-align:center}
+.sp{display:inline-block;width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.sec{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.sec.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important}.sec{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="top"><div class="wrap"><div class="brand">Net<i>Us</i></div><span class="count" id="count">กรอกแล้ว 0%</span></div><div class="prog"><i id="prog"></i></div></div>
+
+<main class="wrap">
+<header class="hero">
+  <div class="eyebrow">เทมเพลต NetUs</div>
+  <h1>กรอกเรื่องของคุณสองคน</h1>
+  <p class="lead">ช่องที่เว้นว่างไว้ เว็บจะใช้ตัวอย่างแทน กรอกเสร็จกด "ดูเว็บของฉัน" ได้เลย ข้อมูลอยู่แค่ในมือถือเครื่องนี้ ยังไม่ส่งไปไหน</p>
+</header>
+
+<form id="f" autocomplete="off" onsubmit="return false">
+
+<section class="sec">
+  <h2><span class="n">1</span>ชื่อของคุณสองคน</h2>
+  <p class="hint">ชื่อจะขึ้นตอนเปิดเว็บ บนโปรไฟล์ และท้ายจดหมาย</p>
+  <div class="row">
+    <label><span>ชื่อคุณ</span><input type="text" name="from" placeholder="เช่น ภูมิ" maxlength="30"></label>
+    <label><span>ชื่อแฟน</span><input type="text" name="to" placeholder="เช่น มายด์" maxlength="30"></label>
+  </div>
+  <label><span>วันที่เริ่มคบกัน <small>ใช้นับว่าคบกันมากี่วัน</small></span><input type="date" name="since"></label>
+</section>
+
+<section class="sec">
+  <h2><span class="n">2</span>รหัสเข้าดู และคำใบ้</h2>
+  <p class="hint">แฟนใส่ผิดครั้งที่ 1 เห็นคำใบ้ 1 · ผิดครั้งที่ 2 เห็นคำใบ้ 2 · ผิดครั้งที่ 3 เว็บบอกรหัสให้เลย</p>
+  <label><span>รหัส 4 หลัก</span><input type="tel" class="pin" name="pin" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="1402"></label>
+  <label><span>คำใบ้ 1</span><input type="text" name="hint1" placeholder="กรอกคำใบ้ เช่น ลองนึกถึงวันครบรอบของเราดูสิ"></label>
+  <label><span>คำใบ้ 2</span><input type="text" name="hint2" placeholder="กรอกคำใบ้ เช่น วันที่ทั้งโลกให้ดอกไม้กันไง"></label>
+</section>
+
+<section class="sec">
+  <h2><span class="n">3</span>เพลงประกอบภาพยนตร์</h2>
+  <p class="hint">เว็บจะฟังจังหวะเพลงนี้ แล้วตัดคลิปให้ตรงจังหวะเอง</p>
+  <label class="file" data-kind="audio"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><span><b>กรอกเพลงเพื่อเพิ่ม</b><small>ไฟล์ MP3 หนึ่งเพลง</small></span><input type="file" name="track" accept="audio/*"></label>
+</section>
+
+<section class="sec">
+  <h2><span class="n">4</span>ภาพยนตร์ของเรา 4 ตอน</h2>
+  <p class="hint">เรื่องเดินจากตอน 1 ไปตอน 4 ใส่คลิปตอนละหลายคลิปได้ แคปชันพิมพ์บรรทัดละประโยค ขึ้นทีละบรรทัดตามเพลง</p>
+  <div id="eps"></div>
+</section>
+
+<section class="sec">
+  <h2><span class="n">5</span>ข้อความในซองตอนจบ</h2>
+  <p class="hint">ขึ้นหลังดูตอน 4 จบ ตอนแฟนเปิดซองของขวัญ ขึ้นบรรทัดใหม่ = ย่อหน้าใหม่</p>
+  <label><span>ข้อความสุดท้าย</span><textarea name="endLetter" placeholder="กรอกข้อความ เช่น&#10;ถึงมายด์&#10;ขอบคุณที่อยู่ข้างกันมาตลอดหนึ่งปีนะ&#10;รักนะ"></textarea></label>
+</section>
+
+<section class="sec">
+  <h2><span class="n">6</span>จดหมายถึงเธอ</h2>
+  <p class="hint">อยู่ในช่องจดหมาย แฟนแตะตราประทับเพื่อเปิดอ่าน</p>
+  <label><span>จดหมาย</span><textarea name="letter" style="min-height:160px" placeholder="กรอกจดหมาย ขึ้นบรรทัดใหม่ = ย่อหน้าใหม่"></textarea></label>
+</section>
+
+<section class="sec">
+  <h2><span class="n">7</span>เพลงของเรา 3 เพลง</h2>
+  <p class="hint">ใส่ลิงก์ YouTube หรือไฟล์เพลงก็ได้ เพลงเล่นในหน้าเว็บเลย</p>
+  <div id="songs"></div>
+</section>
+
+<section class="sec">
+  <h2><span class="n">8</span>ช่วงเวลาของเรา</h2>
+  <p class="hint">รูปแบบม้วนฟิล์ม ใส่ได้สูงสุด 6 รูป</p>
+  <div id="moments"></div>
+</section>
+
+<section class="sec">
+  <h2><span class="n">9</span>เหตุผลที่รักเธอ</h2>
+  <p class="hint">บรรทัดละหนึ่งเหตุผล จะกลายเป็นการ์ดให้ปัดทีละใบ</p>
+  <label><span>เหตุผล</span><textarea name="reasons" placeholder="กรอกเหตุผล เช่น&#10;เธอหัวเราะเสียงดังกับมุกฝืดๆ ของเรา&#10;เธอรอเราได้เสมอ"></textarea></label>
+</section>
+
+<section class="sec">
+  <h2><span class="n">10</span>คูปองของขวัญ</h2>
+  <p class="hint">แฟนกดใช้คูปองได้ในเว็บ</p>
+  <div id="coupons"></div>
+</section>
+
+<p class="note">ขั้นตอนจริง: กรอกเสร็จ ส่งให้ร้านตรวจ ร้านอนุมัติแล้วส่งลิงก์ให้คุณไปให้แฟน<br>(หน้านี้เป็นตัวทดลอง ยังไม่ส่งข้อมูลออกไป)</p>
+</form>
+</main>
+
+<div class="bar"><div class="wrap"><button class="btn ghost" id="clear" type="button">ล้าง</button><button class="btn pri" id="go" type="button"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>ดูเว็บของฉัน</button></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const PARTS=['ต้นเรื่อง','กลางเรื่อง','ปลายเรื่อง','ตอนจบ'];
+const EX=[["วันแรกที่เจอกัน","วันธรรมดาวันหนึ่ง ที่กลายเป็นวันที่ดีที่สุด"],["จากเธอกับเรา กลายเป็นเรา","เดตแรก ทริปแรก"],["วันที่ไม่ง่าย","มีทะเลาะ มีงอน แต่ไม่เคยปล่อยมือ"],["ครบรอบ 1 ปี","365 วันที่มีเธอ"]];
+const ICV='<svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>';
+const ICP='<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg>';
+const ICA='<svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const file=(name,kind,title,sub,multi)=>`<label class="file" data-kind="${kind}"><span class="ic">${kind==='video'?ICV:kind==='image'?ICP:ICA}</span><span><b>${title}</b><small>${sub}</small></span><input type="file" name="${name}" accept="${kind}/*" ${multi?'multiple':''}></label><div class="thumbs" data-for="${name}"></div>`;
+
+$('#eps').innerHTML=PARTS.map((p,i)=>`<div class="ep"><h3>ตอนที่ ${i+1}<em>${p}</em></h3>
+  <label><span>ชื่อตอน</span><input type="text" name="s${i}title" placeholder="กรอกชื่อตอน เช่น ${EX[i][0]}"></label>
+  <label><span>คำโปรย <small>ประโยคสั้นๆ ใต้ชื่อตอน</small></span><input type="text" name="s${i}desc" placeholder="เช่น ${EX[i][1]}"></label>
+  <label><span>คลิป</span></label>${file('s'+i+'clips','video','กรอกคลิปเพื่อเพิ่ม','เลือกได้หลายคลิป ช็อตน่ารักๆ ของตอนนี้',1)}
+  <label><span>แคปชัน <small>บรรทัดละประโยค</small></span><textarea name="s${i}caps" placeholder="กรอกแคปชัน เช่น&#10;รู้ไหม วันนั้นเราตื่นเต้นมาก&#10;แอบมองเธอตั้งนาน"></textarea></label></div>`).join('');
+$('#songs').innerHTML=[0,1,2].map(i=>`<div class="ep"><h3>เพลงที่ ${i+1}</h3>
+  <label><span>ชื่อเพลง หรือชื่อที่เราเรียก</span><input type="text" name="g${i}title" placeholder="กรอกเพื่อเพิ่ม เช่น เพลงที่เปิดในรถวันแรก"></label>
+  <label><span>เรื่องของเพลงนี้</span><input type="text" name="g${i}note" placeholder="เช่น เปิดวนทั้งทาง จนเธอร้องตามได้"></label>
+  <label><span>ลิงก์ YouTube</span><input type="url" name="g${i}url" placeholder="https://youtu.be/..."></label>
+  <label><span>หรือไฟล์เพลง</span></label>${file('g'+i+'file','audio','กรอกไฟล์เพลงเพื่อเพิ่ม','ถ้าใส่ไฟล์ จะใช้ไฟล์แทนลิงก์',0)}</div>`).join('');
+$('#moments').innerHTML=[0,1,2,3,4,5].map(i=>`<div class="ep"><h3>รูปที่ ${i+1}</h3>
+  ${file('m'+i+'photo','image','กรอกรูปเพื่อเพิ่ม','รูปเดียว',0)}
+  <div class="row"><label><span>วันที่</span><input type="text" name="m${i}date" placeholder="เช่น 14 ก.พ. 2568"></label><label><span>หัวข้อ</span><input type="text" name="m${i}title" placeholder="เช่น เดตแรก"></label></div>
+  <label><span>เล่าสั้นๆ</span><input type="text" name="m${i}text" placeholder="เช่น ร้านเล็กๆ ที่เราคุยกันจนร้านปิด"></label></div>`).join('');
+$('#coupons').innerHTML=[0,1,2].map(i=>`<div class="ep"><h3>คูปองที่ ${i+1}</h3><div class="row">
+  <label><span>คูปอง</span><input type="text" name="c${i}t" placeholder="เช่น นวดหลัง 30 นาที"></label>
+  <label><span>เงื่อนไข</span><input type="text" name="c${i}s" placeholder="เช่น ใช้ได้ทุกวัน"></label></div></div>`).join('');
+
+/* ไฟล์ที่เลือก */
+const files={};
+function showFiles(name){
+  const list=files[name]||[],box=$(`.thumbs[data-for="${name}"]`),lab=$(`input[name="${name}"]`).closest('.file');
+  lab.classList.toggle('ok',list.length>0);
+  const sm=lab.querySelector('small'),b=lab.querySelector('b');
+  if(!lab.dataset.b){lab.dataset.b=b.textContent;lab.dataset.s=sm.textContent}
+  b.textContent=list.length?`เลือกแล้ว ${list.length} ไฟล์`:lab.dataset.b;sm.textContent=list.length?'แตะเพื่อเลือกใหม่':lab.dataset.s;
+  if(!box)return;box.innerHTML='';
+  list.forEach(f=>{const url=URL.createObjectURL(f);let el;
+    if(/^image/.test(f.type)){el=new Image();el.src=url}
+    else if(/^video/.test(f.type)){el=document.createElement('video');el.muted=true;el.playsInline=true;el.preload='metadata';el.src=url+'#t=0.5'}
+    else return;box.appendChild(el)});
+}
+document.addEventListener('change',e=>{const i=e.target;if(i.type!=='file')return;files[i.name]=[...i.files];showFiles(i.name);progress();save()});
+
+/* ฐานข้อมูลในเครื่อง */
+function db(){return new Promise((res,rej)=>{const o=indexedDB.open('netus',1);o.onupgradeneeded=()=>o.result.createObjectStore('kv');o.onsuccess=()=>res(o.result);o.onerror=()=>rej(o.error)})}
+async function put(v){const d=await db();return new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,'draft');t.oncomplete=res;t.onerror=()=>rej(t.error)})}
+async function get(){const d=await db();return new Promise(res=>{const t=d.transaction('kv').objectStore('kv').get('draft');t.onsuccess=()=>res(t.result||null);t.onerror=()=>res(null)})}
+
+const V=n=>{const el=$(`[name="${n}"]`);return el?el.value:''};
+function collect(){
+  const F=n=>(files[n]||[]);
+  return{
+    from:V('from'),to:V('to'),since:V('since'),pin:V('pin'),hints:[V('hint1'),V('hint2')],
+    track:F('track')[0]||null,
+    stories:[0,1,2,3].map(i=>({title:V(`s${i}title`),desc:V(`s${i}desc`),caps:V(`s${i}caps`),clips:F(`s${i}clips`)})),
+    endLetter:V('endLetter'),letter:V('letter'),
+    songs:[0,1,2].map(i=>({title:V(`g${i}title`),note:V(`g${i}note`),url:V(`g${i}url`),file:F(`g${i}file`)[0]||null})),
+    moments:[0,1,2,3,4,5].map(i=>({photo:F(`m${i}photo`)[0]||null,date:V(`m${i}date`),title:V(`m${i}title`),text:V(`m${i}text`)})),
+    reasons:V('reasons'),
+    coupons:[0,1,2].map(i=>({t:V(`c${i}t`),s:V(`c${i}s`)})),
+    _files:Object.fromEntries(Object.entries(files))
+  };
+}
+let st;function save(){clearTimeout(st);st=setTimeout(()=>put(collect()).catch(()=>{}),400)}
+$('#f').addEventListener('input',()=>{progress();save()});
+
+function progress(){
+  const els=$$('#f input:not([type=file]),#f textarea');let n=els.filter(e=>e.value.trim()).length,t=els.length;
+  const fs=$$('#f input[type=file]');n+=fs.filter(e=>(files[e.name]||[]).length).length;t+=fs.length;
+  const p=Math.round(n/t*100);$('#prog').style.width=p+'%';$('#count').textContent=`กรอกแล้ว ${p}%`;
+}
+
+/* กลับมากรอกต่อ: เติมค่าที่เคยกรอกไว้ */
+get().then(d=>{if(!d)return;
+  $$('#f input:not([type=file]),#f textarea').forEach(el=>{
+    const n=el.name;let v='';
+    if(n in d)v=d[n];
+    else if(n==='hint1')v=(d.hints||[])[0];else if(n==='hint2')v=(d.hints||[])[1];
+    else{const m=n.match(/^([sgmc])(\d)(\w+)$/);if(m){const arr={s:d.stories,g:d.songs,m:d.moments,c:d.coupons}[m[1]];v=arr&&arr[+m[2]]?arr[+m[2]][m[3]]:''}}
+    if(typeof v==='string')el.value=v});
+  Object.entries(d._files||{}).forEach(([k,v])=>{if(v&&v.length&&$(`input[name="${k}"]`)){files[k]=v;showFiles(k)}});
+  progress();
+}).catch(()=>{});
+
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
+$('input[name=pin]').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,4)});
+$('#go').addEventListener('click',async()=>{
+  const pin=V('pin');if(pin&&pin.length!==4){toast('รหัสต้องมี 4 หลัก');$('input[name=pin]').focus();return}
+  const b=$('#go'),h=b.innerHTML;b.innerHTML='<span class="sp"></span>กำลังเตรียมเว็บ';
+  try{await put(collect());location.href='index.html?preview=1'}catch(e){b.innerHTML=h;toast('บันทึกไม่ได้ ลองเลือกไฟล์ให้เล็กลง')}
+});
+$('#clear').addEventListener('click',async()=>{if(!confirm('ล้างทุกอย่างที่กรอกไว้?'))return;$('#f').reset();Object.keys(files).forEach(k=>{files[k]=[];showFiles(k)});await put(collect());progress();toast('ล้างแล้ว')});
+
+/* เข้าทีละส่วน */
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{rootMargin:'0px 0px -8% 0px'}):null;
+$$('.sec').forEach(s=>io?io.observe(s):s.classList.add('in'));
+progress();
+})();
+</script>
+</body>
+</html>
