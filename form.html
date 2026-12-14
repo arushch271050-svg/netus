@@ -124,7 +124,7 @@ input:focus,textarea:focus{border-color:rgba(212,42,53,.8);box-shadow:0 0 0 4px 
 
 <section class="sec">
   <h2><span class="n">7</span>เพลงของเรา 3 เพลง</h2>
-  <p class="hint">ใส่ลิงก์ YouTube หรือไฟล์เพลงก็ได้ เพลงเล่นในหน้าเว็บเลย</p>
+  <p class="hint">เปิดเพลงใน YouTube กดแชร์ แล้วคัดลอกลิงก์มาวางได้เลย เพลงเล่นในหน้าเว็บ</p>
   <div id="songs"></div>
 </section>
 
@@ -172,8 +172,7 @@ $('#eps').innerHTML=PARTS.map((p,i)=>`<div class="ep"><h3>ตอนที่ ${i
 $('#songs').innerHTML=[0,1,2].map(i=>`<div class="ep"><h3>เพลงที่ ${i+1}</h3>
   <label><span>ชื่อเพลง หรือชื่อที่เราเรียก</span><input type="text" name="g${i}title" placeholder="กรอกเพื่อเพิ่ม เช่น เพลงที่เปิดในรถวันแรก"></label>
   <label><span>เรื่องของเพลงนี้</span><input type="text" name="g${i}note" placeholder="เช่น เปิดวนทั้งทาง จนเธอร้องตามได้"></label>
-  <label><span>ลิงก์ YouTube</span><input type="url" name="g${i}url" placeholder="https://youtu.be/..."></label>
-  <label><span>หรือไฟล์เพลง</span></label>${file('g'+i+'file','audio','กรอกไฟล์เพลงเพื่อเพิ่ม','ถ้าใส่ไฟล์ จะใช้ไฟล์แทนลิงก์',0)}</div>`).join('');
+  <label><span>ลิงก์เพลงจาก YouTube</span><input type="url" name="g${i}url" placeholder="วางลิงก์ เช่น https://youtu.be/..."></label></div>`).join('');
 $('#moments').innerHTML=[0,1,2,3,4,5].map(i=>`<div class="ep"><h3>รูปที่ ${i+1}</h3>
   ${file('m'+i+'photo','image','กรอกรูปเพื่อเพิ่ม','รูปเดียว',0)}
   <div class="row"><label><span>วันที่</span><input type="text" name="m${i}date" placeholder="เช่น 14 ก.พ. 2568"></label><label><span>หัวข้อ</span><input type="text" name="m${i}title" placeholder="เช่น เดตแรก"></label></div>
@@ -211,7 +210,7 @@ function collect(){
     track:F('track')[0]||null,
     stories:[0,1,2,3].map(i=>({title:V(`s${i}title`),desc:V(`s${i}desc`),caps:V(`s${i}caps`),clips:F(`s${i}clips`)})),
     endLetter:V('endLetter'),letter:V('letter'),
-    songs:[0,1,2].map(i=>({title:V(`g${i}title`),note:V(`g${i}note`),url:V(`g${i}url`),file:F(`g${i}file`)[0]||null})),
+    songs:[0,1,2].map(i=>({title:V(`g${i}title`),note:V(`g${i}note`),url:V(`g${i}url`)})),
     moments:[0,1,2,3,4,5].map(i=>({photo:F(`m${i}photo`)[0]||null,date:V(`m${i}date`),title:V(`m${i}title`),text:V(`m${i}text`)})),
     reasons:V('reasons'),
     coupons:[0,1,2].map(i=>({t:V(`c${i}t`),s:V(`c${i}s`)})),
