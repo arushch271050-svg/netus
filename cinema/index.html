@@ -277,7 +277,8 @@ html.preview .sc{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const root=document.documentElement,stage=$('#stage');
 const PREVIEW=/[?&]preview/.test(location.search),OCODE=(location.search.match(/[?&]o=([\w-]+)/)||[])[1];
-if(PREVIEW||OCODE)root.classList.add('preview');
+const EMBED=/[?&]embed/.test(location.search);/* ใช้ในจอโทรศัพท์ของหน้าร้าน */
+if(PREVIEW||OCODE||EMBED)root.classList.add('preview');
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 
 /* ===== มุมมองคอม/มือถือ ===== */
@@ -310,6 +311,9 @@ if(PREVIEW){let d=null;try{d=window.parent&&window.parent.__cinemaDraft}catch(e)
 if(OCODE){let d=false;try{const N=window.NETUS;const r=await fetch(`${N.url}/rest/v1/rpc/get_order`,{method:'POST',headers:{apikey:N.key,Authorization:'Bearer '+N.key,'Content-Type':'application/json'},body:JSON.stringify({p_code:OCODE})});const j=await r.json();d=Array.isArray(j)&&j[0]?j[0].data:false}catch(e){}
   if(!d){document.body.innerHTML='<div style="position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;font:500 17px \'Noto Serif Thai\',serif;color:#f1ece2;background:#070b16"><p>ลิงก์นี้หมดอายุแล้ว หรือยังไม่เปิดใช้งาน</p></div>';return}
   applyDraft(d)}
+/* หน้าตัวอย่าง (ไม่มี ?o และไม่ใช่พรีวิวฟอร์ม): ใช้ออเดอร์ตัวอย่างที่ร้านเลือก (ซินเลือก 14 ธ.ค.) ถ้าโหลดไม่ได้ใช้ตัวอย่างวาดเอง */
+const SAMPLE_CODE='b798ad2f800c21e6';
+if(!PREVIEW&&!OCODE){try{const N=window.NETUS;const r=await fetch(`${N.url}/rest/v1/rpc/get_order`,{method:'POST',headers:{apikey:N.key,Authorization:'Bearer '+N.key,'Content-Type':'application/json'},body:JSON.stringify({p_code:SAMPLE_CODE})});const j=await r.json();if(Array.isArray(j)&&j[0])applyDraft(j[0].data)}catch(e){}}
 const pub=p=>/^(https?:|data:|blob:)/.test(p)?p:`${window.NETUS.url}/storage/v1/object/public/media/${p}`;
 const src=b=>typeof b==='string'?pub(b):URL.createObjectURL(b);
 /* ภาพจำลองแบบเฟรมหนัง (วาดเอง) */
@@ -347,7 +351,7 @@ function tick(){const d=devicePixelRatio;cx.clearRect(0,0,cv.width,cv.height);pa
   if(parts.length)requestAnimationFrame(tick);else{run=false;cx.clearRect(0,0,cv.width,cv.height)}}
 addEventListener('resize',fit);
 [stage,...$$('.sc')].forEach(el=>el.addEventListener('scroll',()=>{el.scrollTop=0;el.scrollLeft=0}));
-setView(PREVIEW||OCODE?'mobile':(saved||(fine?'desktop':'mobile')));
+setView(PREVIEW||OCODE||EMBED?'mobile':(saved||(fine?'desktop':'mobile')));
 
 
 /* ===== ลายเส้นวาดมือ ===== */
