@@ -67,6 +67,14 @@ h1.t{font:500 34px/1.12 var(--serif);font-size:clamp(34px,9vw,64px);font-size:cl
 .tk-stub .code{display:flex;gap:2px;height:38px}
 .tk-stub .code i{width:2px;background:#17130e}
 .tk-stub .code i:nth-child(3n){width:4px}.tk-stub .code i:nth-child(4n){width:1px}
+.tear{position:absolute;left:0;right:0;top:72%;height:56px;margin-top:-28px;z-index:6;touch-action:none;--p:0}
+.tear .cut{position:absolute;left:18px;top:50%;height:2px;margin-top:-1px;width:calc((100% - 36px)*var(--p));background:var(--gold);box-shadow:0 0 8px rgba(201,169,110,.8)}
+.tear .sc{position:absolute;top:50%;left:calc(18px + (100% - 36px)*var(--p));width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;display:grid;place-items:center;background:#17130e;color:var(--gold);box-shadow:0 4px 14px rgba(0,0,0,.45),0 0 0 1px rgba(201,169,110,.5);cursor:grab;touch-action:none}
+.tear .sc svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.tear.idle .sc{animation:nudge 2.2s var(--ease) infinite}
+@keyframes nudge{0%,55%,100%{transform:none}25%{transform:translateX(26px)}}
+.tear.back .cut,.tear.back .sc{transition:width .45s var(--ease),left .45s var(--ease)}
+.tk-hint .arr{width:18px;height:18px;color:var(--gold);animation:nudge 2.2s var(--ease) infinite}
 .tk-hint{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--mute);font-size:15px}
 .tk-hint .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:pulse 2s var(--ease) infinite}
 @keyframes pulse{50%{opacity:.25;transform:scale(.6)}}
@@ -317,7 +325,7 @@ html[data-view="mobile"] .device-toggle .pill{transform:translateX(54px)}
 <!-- 1 ตั๋ว -->
 <section class="view on" id="intro">
   <div class="in"><div class="col">
-    <div class="tk-wrap"><button class="ticket spot" id="ticket" aria-label="ฉีกตั๋วเพื่อเข้าชม">
+    <div class="tk-wrap"><div class="ticket spot" id="ticket">
       <div class="tk-main">
         <div><div class="k">NetUs · รอบพิเศษ</div><h2 id="tkTitle"></h2><p class="who" id="tkWho"></p></div>
         <div class="tk-art"><img src="media/photo5.jpg" alt=""></div>
@@ -325,11 +333,12 @@ html[data-view="mobile"] .device-toggle .pill{transform:translateX(54px)}
         <div class="foil"></div>
       </div>
       <div class="tk-stub"><div><div class="k" style="font-size:12px;color:#7a6340">เข้าชมได้</div><div class="adm">2 ท่าน</div></div><div class="code" aria-hidden="true"></div></div>
-    </button></div>
+      <div class="tear" id="tear"><i class="cut"></i><button class="sc" id="sc" aria-label="ฉีกตั๋วเพื่อเข้าชม"><svg viewBox="0 0 24 24"><circle cx="6" cy="6.5" r="2.6"/><circle cx="6" cy="17.5" r="2.6"/><path d="M8.2 8l12.3 9.3M8.2 16L20.5 6.7"/></svg></button></div>
+    </div></div>
     <div class="copy">
       <div class="brand">Net<i>Us</i></div>
       <h1 class="t" style="margin-top:14px">ตั๋วใบนี้<br>มีไว้ให้เธอคนเดียว</h1>
-      <p class="tk-hint" style="margin-top:18px"><span class="dot"></span><span>แตะที่ตั๋วเพื่อฉีกเข้าชม</span></p>
+      <p class="tk-hint" style="margin-top:18px"><span class="dot"></span><span>ลากกรรไกรไปทางขวาตามรอยปะ เพื่อฉีกตั๋ว</span><svg class="i arr" viewBox="0 0 24 24"><path d="M4 12h15M14 7l5 5-5 5"/></svg></p>
     </div>
   </div></div>
 </section>
@@ -556,14 +565,25 @@ tk.addEventListener('pointermove',e=>{
 tk.addEventListener('pointerleave',()=>{tk.style.setProperty('--rx','0deg');tk.style.setProperty('--ry','0deg')});
 if(!RM){let a=0;(function f(){a+=.012;if(cur==='intro'&&!tk.matches(':hover')){tk.style.setProperty('--fx',(50+40*Math.sin(a))+'%')}requestAnimationFrame(f)})()}
 let torn=false;
-tk.addEventListener('click',()=>{
-  if(torn)return;torn=true;
-  const stub=tk.querySelector('.tk-stub');
+const tear=$('#tear'),sc=$('#sc'),stub=tk.querySelector('.tk-stub');
+tear.classList.add('idle');
+function setP(p){tear.style.setProperty('--p',p);if(!RM)stub.style.transform=`translateY(${p*5}px) rotate(${p*3}deg)`}
+function doTear(){
+  if(torn)return;torn=true;tear.classList.remove('idle');setP(1);
   if(RM){go('who');return}
-  stub.animate([{transform:'none',opacity:1},{transform:'translate(30px,8px) rotate(9deg)',opacity:1,offset:.35},{transform:'translate(90px,240px) rotate(38deg)',opacity:0}],{duration:900,easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'});
-  tk.animate([{transform:'none'},{transform:'translateY(-6px) rotate(-1.5deg)'},{transform:'translateY(-30px) scale(.96)',opacity:0}],{duration:1000,delay:550,easing:E,fill:'forwards'});
-  setTimeout(()=>go('who'),1300);
-});
+  setTimeout(()=>{tear.style.opacity=0;stub.animate([{transform:'translateY(5px) rotate(3deg)',opacity:1},{transform:'translate(30px,14px) rotate(10deg)',opacity:1,offset:.3},{transform:'translate(90px,240px) rotate(38deg)',opacity:0}],{duration:900,easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'})},120);
+  tk.animate([{transform:'none'},{transform:'translateY(-6px) rotate(-1.5deg)'},{transform:'translateY(-30px) scale(.96)',opacity:0}],{duration:1000,delay:650,easing:E,fill:'forwards'});
+  setTimeout(()=>go('who'),1400);
+}
+let dragging=false;
+const pAt=x=>{const r=tear.getBoundingClientRect();return Math.max(0,Math.min(1,(x-r.left-18)/(r.width-36)))};
+sc.addEventListener('pointerdown',e=>{if(torn)return;dragging=true;tear.classList.remove('idle','back');sc.setPointerCapture(e.pointerId);e.preventDefault()});
+sc.addEventListener('pointermove',e=>{if(!dragging)return;const p=pAt(e.clientX);setP(p);if(p>=.92){dragging=false;doTear()}});
+const rel=()=>{if(!dragging)return;dragging=false;const p=parseFloat(tear.style.getPropertyValue('--p'))||0;
+  if(p>=.7)doTear();else{tear.classList.add('back');stub.style.transition='transform .45s cubic-bezier(.22,1,.36,1)';setP(0);setTimeout(()=>{tear.classList.remove('back');stub.style.transition='';tear.classList.add('idle')},460)}};
+sc.addEventListener('pointerup',rel);sc.addEventListener('pointercancel',rel);
+sc.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();doTear()}});
+sc.addEventListener('click',e=>{if(e.detail===0)doTear()}); /* กดผ่านคีย์บอร์ด/โปรแกรมอ่านหน้าจอ */
 
 /* ===== 2 โปรไฟล์ ===== */
 const PROF=[
