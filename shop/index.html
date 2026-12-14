@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f3efe8">
+<title>NetUs · เลือกแบบเว็บของขวัญ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;500&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3efe8;--ink:#1b1714;--mute:rgba(27,23,20,.6);--line:rgba(27,23,20,.12);--acc:#7a1f2b;--ease:cubic-bezier(.22,1,.36,1);
+  --se:"Noto Serif Thai",serif;--sa:"IBM Plex Sans Thai",system-ui,sans-serif;--it:"Cormorant Garamond",serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:400 16px/1.6 var(--sa);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+#viewport{width:100%;overflow:hidden}
+#stage{container-type:inline-size;width:100%;transform-origin:top left;position:relative}
+html[data-view="desktop"] #stage{width:1440px}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+header{display:flex;align-items:baseline;justify-content:space-between;padding:22px 22px 0}
+.brand{font:600 26px/1 var(--se);letter-spacing:-.01em}
+.brand i{font:italic 600 28px var(--it);color:var(--acc)}
+header small{color:var(--mute);font-size:13px}
+
+.wrap{display:grid;gap:0;padding:34px 22px 120px}
+.copy{display:flex;flex-direction:column}
+.eyebrow{font:500 12px/1.4 var(--sa);letter-spacing:.24em;text-transform:uppercase;color:var(--acc)}
+h1{font:600 clamp(30px,8.4cqw,64px)/1.28 var(--se);letter-spacing:-.01em;margin:12px 0 12px}
+.lead{color:var(--mute);margin:0;max-width:34em}
+
+/* แท็บเลือกแบบ */
+.tabs{position:relative;display:inline-flex;align-self:flex-start;margin:26px 0 0;padding:4px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.5)}
+.tabs .ind{position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;background:var(--ink);transition:transform .45s var(--ease),width .45s var(--ease)}
+.tabs button{position:relative;z-index:1;height:44px;padding:0 20px;border:0;background:none;border-radius:999px;font:500 15px var(--sa);color:var(--mute);cursor:pointer;transition:color .3s var(--ease),transform .15s var(--ease)}
+.tabs button:active{transform:scale(.96)}
+.tabs button[aria-selected="true"]{color:var(--bg)}
+
+/* โทรศัพท์ */
+.show{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:30px}
+.label{font:500 13px var(--sa);color:var(--mute);display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.label i{width:6px;height:6px;border-radius:50%;background:var(--acc);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+.phone{--w:min(76cqw,330px);position:relative;width:var(--w);border-radius:calc(var(--w)*.15);padding:calc(var(--w)*.035);
+  background:linear-gradient(150deg,#2b2622,#0f0d0b 60%,#26211d);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(27,23,20,.5),0 40px 70px -30px rgba(27,23,20,.55),0 18px 30px -18px rgba(27,23,20,.45);
+  transform:perspective(1400px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .6s var(--ease)}
+.phone .scr{position:relative;width:100%;aspect-ratio:390/844;border-radius:calc(var(--w)*.12);overflow:hidden;background:#000}
+.phone iframe{position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform-origin:0 0;opacity:1;transition:opacity .5s var(--ease)}
+.phone iframe.out{opacity:0}
+.phone .glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.14),transparent 32%);mix-blend-mode:screen}
+.phone .isl{position:absolute;left:50%;top:calc(var(--w)*.055);width:28%;height:calc(var(--w)*.075);transform:translateX(-50%);border-radius:999px;background:#000;z-index:2;pointer-events:none}
+.phone.turn{animation:turn .7s var(--ease)}
+@keyframes turn{40%{transform:perspective(1400px) rotateY(-14deg) scale(.97)}}
+.shadow{width:calc(min(76cqw,330px)*.8);height:18px;margin-top:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(27,23,20,.22),transparent)}
+
+/* รายละเอียดแต่ละแบบ */
+.detail{margin-top:26px}
+.pane{display:none}
+.pane.on{display:block}
+.pane h2{font:600 26px/1.35 var(--se);margin:0 0 4px;display:flex;align-items:center;gap:12px}
+.sw{display:inline-flex;gap:4px}.sw i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.pane>p{margin:0 0 16px;color:var(--mute)}
+.steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:6px;padding:11px 0;border-bottom:1px solid var(--line);opacity:0;transform:translateY(8px)}
+.pane.on .steps li{opacity:1;transform:none;transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--i)*50ms)}
+.steps b{font:italic 600 20px/1.3 var(--it);color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.chips span{font:400 13px var(--sa);padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.45)}
+.full{display:inline-flex;align-items:center;gap:10px;margin-top:22px;height:50px;padding:0 24px;border-radius:999px;border:1px solid var(--ink);color:var(--ink);text-decoration:none;font:500 15px var(--sa);transition:transform .15s var(--ease),background .3s var(--ease),color .3s var(--ease)}
+.full:active{transform:scale(.96)}
+.full svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}
+html[data-fx="pointer"] .full:hover{background:var(--ink);color:var(--bg)}
+html[data-fx="pointer"] .full:hover svg{transform:translate(2px,-2px)}
+
+footer{padding:18px 0 110px;color:var(--mute);font-size:13px;display:flex;justify-content:space-between;border-top:1px solid var(--line);margin:0 22px}
+
+/* คอม */
+@container (min-width:900px){
+  header{padding:34px 80px 0}
+  .wrap{grid-template-columns:1fr 420px;grid-template-rows:auto 1fr;column-gap:90px;padding:70px 80px 140px;align-items:start}
+  .copy{grid-column:1;grid-row:1}
+  .detail{grid-column:1;grid-row:2;margin-top:34px;max-width:560px}
+  .show{grid-column:2;grid-row:1/3;margin-top:0;position:sticky;top:40px}
+  .phone{--w:340px}
+  .shadow{width:270px}
+  footer{margin:0 80px}
+}
+
+/* สลับคอม/มือถือ */
+.device-toggle{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:100;display:flex;gap:2px;padding:4px;border-radius:999px;
+  background:rgba(20,20,22,.55);border:1px solid rgba(243,239,232,.12);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.4)}
+.device-toggle .pill{position:absolute;top:4px;bottom:4px;left:4px;width:52px;border-radius:999px;background:rgba(243,239,232,.1);border:1px solid rgba(243,239,232,.14);transition:transform .45s var(--ease)}
+html[data-view="mobile"] .device-toggle .pill{transform:translateX(54px)}
+.device-toggle button{position:relative;width:52px;height:40px;border:0;border-radius:999px;background:none;color:rgba(243,239,232,.55);display:grid;place-items:center;cursor:pointer;transition:color .3s var(--ease),transform .15s var(--ease)}
+.device-toggle button:active{transform:scale(.94)}
+.device-toggle button[aria-pressed="true"]{color:#f3efe8}
+.device-toggle svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}.steps li{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="stage">
+  <header><div class="brand">Net<i>Us</i></div><small>เว็บของขวัญสำหรับคนที่คุณรัก</small></header>
+  <main class="wrap">
+    <div class="copy">
+      <div class="eyebrow">เลือกแบบที่ใช่</div>
+      <h1>เว็บเล็กๆ ที่เล่าเรื่องของคุณสองคน</h1>
+      <p class="lead">แฟนเปิดลิงก์แล้วได้เล่น ได้ดู ได้ฟังเพลงของเรา ทุกแบบใส่รูป ข้อความ และเพลงของคุณเองได้ ลองแตะเล่นในจอได้เลย</p>
+      <div class="tabs" role="tablist" id="tabs"><span class="ind" id="ind"></span>
+        <button role="tab" data-t="gacha" aria-selected="true">ตู้กาชาปองความรัก</button>
+        <button role="tab" data-t="cinema" aria-selected="false">โรงหนังของเรา</button>
+      </div>
+    </div>
+
+    <div class="show">
+      <div class="label"><i></i>ตัวอย่างจริง แตะเล่นได้</div>
+      <div class="phone" id="phone"><div class="scr" id="scr"><iframe id="fr" title="ตัวอย่างเทมเพลต" allow="autoplay"></iframe><div class="glare"></div></div><div class="isl"></div></div>
+      <div class="shadow"></div>
+    </div>
+
+    <div class="detail">
+      <section class="pane on" data-p="gacha">
+        <h2>ตู้กาชาปองความรัก <span class="sw"><i style="background:#e23a4c"></i><i style="background:#ff9fb6"></i><i style="background:#ffd77a"></i></span></h2>
+        <p>สดใส น่ารักแบบของเล่น มีอะไรให้กดเล่นตลอดทาง</p>
+        <ol class="steps">
+          <li style="--i:0"><b>01</b>หยอดเหรียญ เพลงของคุณเริ่มเล่น</li>
+          <li style="--i:1"><b>02</b>หมุนตู้ เปิดแคปซูล 5 ลูก เจอรูปและข้อความ</li>
+          <li style="--i:2"><b>03</b>เข้าตู้ถ่ายรูป แฟลช 4 ช็อต ได้แถบรูปของคุณสองคน</li>
+          <li style="--i:3"><b>04</b>เกมจับคู่การ์ดจากรูปของคุณ</li>
+          <li style="--i:4"><b>05</b>แตะหัวใจรัวๆ จนแตก</li>
+          <li style="--i:5"><b>06</b>จดหมาย แล้วปิดท้ายด้วยคำถามที่กด "ไม่" ไม่ได้</li>
+        </ol>
+        <div class="chips"><span>รูป 9 รูป</span><span>หัวข้อ + ข้อความ 5 อัน</span><span>จดหมาย</span><span>คำถามสุดท้าย</span><span>เพลงของคุณ</span></div>
+        <a class="full" href="../gacha/" target="_blank" rel="noopener">เปิดดูเต็มจอ<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      </section>
+      <section class="pane" data-p="cinema">
+        <h2>โรงหนังของเรา <span class="sw"><i style="background:#0e1a33"></i><i style="background:#e0b54f"></i><i style="background:#f1ece2"></i></span></h2>
+        <p>น้ำเงินกรมกับทอง น่ารักแบบสมุดสแครปบุ๊ก เหมือนพาแฟนไปดูหนังเรื่องของคุณ</p>
+        <ol class="steps">
+          <li style="--i:0"><b>01</b>ฉีกตั๋วหนัง เพลงของคุณเริ่มเล่น</li>
+          <li style="--i:1"><b>02</b>ม่านเปิด ฉายคลิปหนังสั้นที่คุณตัดเอง</li>
+          <li style="--i:2"><b>03</b>บัตรขูดสีทอง ลุ้นของขวัญ</li>
+          <li style="--i:3"><b>04</b>ถังป๊อปคอร์น ซ่อนข้อความ 5 อัน</li>
+          <li style="--i:4"><b>05</b>เครดิตท้ายเรื่อง ชื่อคุณสองคนเป็นนักแสดงนำ</li>
+        </ol>
+        <div class="chips"><span>คลิปหนังสั้น 1 คลิป</span><span>ของขวัญในบัตรขูด</span><span>ข้อความ 5 อัน</span><span>เครดิต</span><span>เพลงของคุณ</span></div>
+        <a class="full" href="../cinema/" target="_blank" rel="noopener">เปิดดูเต็มจอ<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      </section>
+    </div>
+  </main>
+  <footer><span>NetUs</span><span>ตัวอย่างใช้รูปและข้อความจำลอง</span></footer>
+</div></div>
+<div class="grain"></div>
+<nav class="device-toggle" aria-label="มุมมอง"><span class="pill" aria-hidden="true"></span>
+  <button type="button" data-set="desktop" aria-label="มุมมองคอม" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="4.5" y="5.5" width="15" height="10" rx="1.2"/><path d="M2.5 18.5h19"/><path d="M10.5 18.5l.5-1h2l.5 1"/></svg></button>
+  <button type="button" data-set="mobile" aria-label="มุมมองมือถือ" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="7" y="2.75" width="10" height="18.5" rx="2.4"/><path d="M10.75 5.25h2.5"/><path d="M11.4 18.5h1.2"/></svg></button>
+</nav>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement,stage=$('#stage'),vp=$('#viewport');
+const SRC={gacha:'../gacha/index.html?preview=1',cinema:'../cinema/index.html?preview=1'};
+
+/* สลับคอม/มือถือ */
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;let saved=null;try{saved=localStorage.getItem('shop-view')}catch(e){}
+function fit(){if(root.dataset.view==='desktop'&&innerWidth<1440){const s=innerWidth/1440;stage.style.transform=`scale(${s})`;vp.style.height=stage.offsetHeight*s+'px'}else{stage.style.transform='';vp.style.height=''}fitPhone();moveInd()}
+function setView(v){root.dataset.view=v;root.dataset.fx=v==='desktop'?'pointer':'touch';$$('.device-toggle button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.set===v)));try{localStorage.setItem('shop-view',v)}catch(e){}fit()}
+$$('.device-toggle button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.set)));
+addEventListener('resize',fit);new ResizeObserver(fit).observe(stage);
+
+/* จอโทรศัพท์: ย่อหน้าเว็บขนาดมือถือ 390x844 ให้พอดีจอ */
+const fr=$('#fr'),scr=$('#scr'),phone=$('#phone');
+function fitPhone(){const k=scr.clientWidth/390;fr.style.transform=`scale(${k})`}
+
+/* แท็บ */
+const ind=$('#ind');let curT='gacha';
+function moveInd(){const b=$(`.tabs button[data-t="${curT}"]`);ind.style.width=b.offsetWidth+'px';ind.style.transform=`translateX(${b.offsetLeft}px)`}
+function pick(t,first){if(t===curT&&!first)return;curT=t;
+  $$('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===t)));moveInd();
+  $$('.pane').forEach(p=>p.classList.toggle('on',p.dataset.p===t));
+  if(first){fr.src=SRC[t];return}
+  phone.classList.remove('turn');void phone.offsetWidth;phone.classList.add('turn');
+  fr.classList.add('out');setTimeout(()=>{fr.src=SRC[t];fr.addEventListener('load',()=>fr.classList.remove('out'),{once:true})},280)}
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.t)));
+
+/* โทรศัพท์เอียงตามเมาส์ (โหมดคอม) */
+const show=$('.show');
+show.addEventListener('pointermove',e=>{if(root.dataset.fx!=='pointer')return;const r=phone.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;phone.style.setProperty('--ry',x*8+'deg');phone.style.setProperty('--rx',-y*6+'deg')});
+show.addEventListener('pointerleave',()=>{phone.style.setProperty('--ry','0deg');phone.style.setProperty('--rx','0deg')});
+
+setView(saved||(fine?'desktop':'mobile'));pick('gacha',true);
+document.fonts&&document.fonts.ready.then(fit);
+})();
+</script>
+</body>
+</html>
