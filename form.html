@@ -57,6 +57,8 @@ input:focus,textarea:focus{border-color:rgba(212,42,53,.8);box-shadow:0 0 0 4px 
 .btn.pri{background:var(--red);color:#fff;box-shadow:0 10px 30px rgba(212,42,53,.35)}
 .btn.ghost{flex:0 0 auto;padding:0 20px;background:transparent;color:var(--ink);border:1px solid var(--line)}
 .btn svg{width:16px;height:16px;fill:currentColor}
+.live{position:fixed;inset:0;z-index:100;background:#000}.live iframe{width:100%;height:100%;border:0;display:block}
+.live-x{position:fixed;left:12px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:101;height:38px;padding:0 16px;border-radius:999px;border:1px solid rgba(243,239,232,.25);background:rgba(11,11,12,.7);color:var(--ink);font:600 14px/1 var(--f);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);opacity:0;z-index:40;background:#1b1b1d;border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:14px;transition:all .35s var(--ease);pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .note{font-size:13px;color:var(--mute);margin:26px 0 0;text-align:center}
@@ -214,10 +216,10 @@ function collect(){
     moments:[0,1,2,3,4,5].map(i=>({photo:F(`m${i}photo`)[0]||null,date:V(`m${i}date`),title:V(`m${i}title`),text:V(`m${i}text`)})),
     reasons:V('reasons'),
     coupons:[0,1,2].map(i=>({t:V(`c${i}t`),s:V(`c${i}s`)})),
-    _files:Object.fromEntries(Object.entries(files))
   };
 }
-let st;function save(){clearTimeout(st);st=setTimeout(()=>put(collect()).catch(()=>{}),400)}
+const textOnly=d=>JSON.parse(JSON.stringify(d,(k,v)=>v instanceof Blob?null:v));
+let st;function save(){clearTimeout(st);st=setTimeout(()=>put(textOnly(collect())).catch(()=>{}),400)}
 $('#f').addEventListener('input',()=>{progress();save()});
 
 function progress(){
@@ -234,7 +236,6 @@ get().then(d=>{if(!d)return;
     else if(n==='hint1')v=(d.hints||[])[0];else if(n==='hint2')v=(d.hints||[])[1];
     else{const m=n.match(/^([sgmc])(\d)(\w+)$/);if(m){const arr={s:d.stories,g:d.songs,m:d.moments,c:d.coupons}[m[1]];v=arr&&arr[+m[2]]?arr[+m[2]][m[3]]:''}}
     if(typeof v==='string')el.value=v});
-  Object.entries(d._files||{}).forEach(([k,v])=>{if(v&&v.length&&$(`input[name="${k}"]`)){files[k]=v;showFiles(k)}});
   progress();
 }).catch(()=>{});
 
@@ -243,7 +244,12 @@ $('input[name=pin]').addEventListener('input',e=>{e.target.value=e.target.value.
 $('#go').addEventListener('click',async()=>{
   const pin=V('pin');if(pin&&pin.length!==4){toast('รหัสต้องมี 4 หลัก');$('input[name=pin]').focus();return}
   const b=$('#go'),h=b.innerHTML;b.innerHTML='<span class="sp"></span>กำลังเตรียมเว็บ';
-  try{await put(collect());location.href='index.html?preview=1'}catch(e){b.innerHTML=h;toast('บันทึกไม่ได้ ลองเลือกไฟล์ให้เล็กลง')}
+  window.__netusDraft=collect();save();
+  const L=document.createElement('div');L.className='live';
+  L.innerHTML='<iframe src="index.html?preview=1" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><button type="button" class="live-x">กลับไปแก้</button>';
+  document.body.appendChild(L);document.documentElement.style.overflow='hidden';
+  L.querySelector('.live-x').addEventListener('click',()=>{L.remove();document.documentElement.style.overflow='';b.innerHTML=h});
+  setTimeout(()=>{b.innerHTML=h},600);
 });
 $('#clear').addEventListener('click',async()=>{if(!confirm('ล้างทุกอย่างที่กรอกไว้?'))return;$('#f').reset();Object.keys(files).forEach(k=>{files[k]=[];showFiles(k)});await put(collect());progress();toast('ล้างแล้ว')});
 
