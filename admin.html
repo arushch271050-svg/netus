@@ -94,7 +94,7 @@ async function load(){
 }
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));filter=b.dataset.f;render()});
 
-function count(d){if(d.tpl==='cinema'){const p=(d.film||[]).filter(f=>f.photo).length;return `โรงหนัง · รูป ${p} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`}if(d.tpl==='gacha'){const p=(d.caps||[]).filter(c=>c.photo).length+(d.booth||[]).filter(Boolean).length;return `กาชาปอง · รูป ${p} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`}const c=(d.stories||[]).reduce((a,s)=>a+(s.clips||[]).filter(Boolean).length,0),p=(d.moments||[]).filter(m=>m.photo).length;return `คลิป ${c} · รูป ${p}`}
+function count(d){if(d.tpl==='cinema')return `โรงหนัง · ${d.clip?'มีคลิป':'ไม่มีคลิป'} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='gacha'){const p=(d.caps||[]).filter(c=>c.photo).length+(d.booth||[]).filter(Boolean).length;return `กาชาปอง · รูป ${p} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`}const c=(d.stories||[]).reduce((a,s)=>a+(s.clips||[]).filter(Boolean).length,0),p=(d.moments||[]).filter(m=>m.photo).length;return `คลิป ${c} · รูป ${p}`}
 function render(){
   const L=orders.filter(o=>filter==='all'||o.status===filter);
   if(!L.length){$('#list').innerHTML='<p class="empty">ยังไม่มีออเดอร์</p>';return}

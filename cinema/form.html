@@ -6,19 +6,19 @@
 <meta name="theme-color" content="#070b16">
 <title>โรงหนังของเรา · กรอกข้อมูล</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Sriracha&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#070b16;--card:#0e1a33;--ink:#f1ece2;--mute:rgba(241,236,226,.58);--line:rgba(216,195,160,.2);--red:#d8c3a0;--red2:#a88f66;--ease:cubic-bezier(.22,1,.36,1);--f:"IBM Plex Sans Thai",system-ui,sans-serif;--se:"Noto Serif Thai",serif}
+:root{--bg:#070b16;--card:#0e1a33;--ink:#f1ece2;--mute:rgba(241,236,226,.58);--line:rgba(224,181,79,.2);--red:#e0b54f;--red2:#b8892f;--ease:cubic-bezier(.22,1,.36,1);--f:"IBM Plex Sans Thai",system-ui,sans-serif;--se:"Sriracha",cursive}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:400 16px/1.6 var(--f);-webkit-tap-highlight-color:transparent;padding-bottom:120px;background-image:radial-gradient(120% 60% at 50% 0,#13254a,transparent 70%);background-attachment:fixed}
 .wrap{max-width:640px;margin:0 auto;padding:0 20px}
 header{padding:40px 0 4px}
-.eyebrow{font:500 13px/1.5 var(--f);color:var(--red)}
-h1{font:600 clamp(28px,7.5vw,38px)/1.35 var(--se);margin:6px 0 8px}
+.eyebrow{font:700 24px/1.2 "Caveat",var(--f);color:var(--red);transform:rotate(-2deg);display:inline-block}
+h1{font:400 clamp(28px,7.5vw,38px)/1.4 var(--se);margin:6px 0 8px}
 .lead{color:var(--mute);margin:0}
 .sec{margin-top:24px;border-radius:22px;padding:22px 18px;background:var(--card);border:1px solid var(--line);box-shadow:0 20px 40px -24px rgba(0,0,0,.8)}
-.sec h2{font:600 20px/1.45 var(--se);margin:0 0 4px}
+.sec h2{font:400 21px/1.45 var(--se);margin:0 0 4px}
 .sec .hint{font-size:14px;color:var(--mute);margin:0 0 6px}
 .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--red);color:#0b1328;font:600 14px/1 var(--f);margin-right:8px;vertical-align:2px}
 label{display:block;margin:14px 0 0}
@@ -27,22 +27,22 @@ label>span small{color:var(--mute);font-weight:400}
 input[type=text],input[type=url],textarea{width:100%;font:400 16px/1.55 var(--f);color:var(--ink);background:#0a142a;border:1px solid var(--line);border-radius:14px;padding:11px 14px;outline:none;-webkit-appearance:none;appearance:none;transition:border-color .2s,box-shadow .2s}
 textarea{min-height:96px;resize:vertical}
 input::placeholder,textarea::placeholder{color:rgba(241,236,226,.3)}
-input:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 4px rgba(216,195,160,.12)}
+input:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 4px rgba(224,181,79,.12)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .cap{border-top:1px solid var(--line);padding-top:16px;margin-top:18px;display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:start}
 .cap:first-of-type{border-top:0;margin-top:6px;padding-top:0}
 .cap h3{grid-column:1/-1;margin:0;font:500 15px var(--f);display:flex;align-items:center;gap:8px}
 .cap h3 i{font:italic 500 13px var(--se);color:var(--red);letter-spacing:.2em}
 .cap label{margin:0}.cap .txt label+label{margin-top:8px}
-.file{position:relative;display:block;border:1px dashed rgba(216,195,160,.45);border-radius:12px;aspect-ratio:4/5;overflow:hidden;background:#0a142a;cursor:pointer}
+.file{position:relative;display:block;border:1px dashed rgba(224,181,79,.45);border-radius:12px;aspect-ratio:4/5;overflow:hidden;background:#0a142a;cursor:pointer}
 .file input{position:absolute;inset:0;opacity:0;cursor:pointer;z-index:2}
 .file .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--red);font:500 13px/1.3 var(--f)}
 .file .ph svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;display:block;margin:0 auto 4px}
 .file img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .file.ok{border-style:solid}
-.mfile{position:relative;display:flex;align-items:center;gap:14px;margin-top:10px;border:1px dashed rgba(216,195,160,.45);border-radius:16px;padding:14px;background:#0a142a;cursor:pointer}
+.mfile{position:relative;display:flex;align-items:center;gap:14px;margin-top:10px;border:1px dashed rgba(224,181,79,.45);border-radius:16px;padding:14px;background:#0a142a;cursor:pointer}
 .mfile input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.mfile .ic{flex:0 0 42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(216,195,160,.12);color:var(--red)}
+.mfile .ic{flex:0 0 42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(224,181,79,.12);color:var(--red)}
 .mfile svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}
 .mfile b{display:block;font-weight:500}.mfile small{display:block;color:var(--mute);font-size:13px}
 .mfile.ok{border-style:solid}
@@ -51,7 +51,7 @@ input:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 4px rgba(216
 .sheet.on{opacity:1;pointer-events:auto}
 .sheet .card{width:min(100%,400px);background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px 22px;text-align:center}
 .sheet h2{font:600 22px/1.3 var(--f);margin:4px 0}.sheet .mute{color:var(--mute);margin:0 0 14px}
-.pbar{height:6px;border-radius:999px;background:rgba(216,195,160,.15);overflow:hidden}.pbar i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+.pbar{height:6px;border-radius:999px;background:rgba(224,181,79,.15);overflow:hidden}.pbar i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
 .code{font:600 30px var(--se);letter-spacing:.12em;color:var(--red);margin:14px 0 6px}
 .err{color:var(--red)}
 #shDone .btn,#shErr .btn{margin-top:14px;flex:none;width:100%}
@@ -59,9 +59,9 @@ input:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 4px rgba(216
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(7,11,22,.97) 60%,rgba(7,11,22,0))}
 .bar .wrap{display:flex;gap:10px;padding:0}
 .btn{flex:1;height:54px;border-radius:999px;border:0;font:500 17px/1 var(--f);cursor:pointer;transition:transform .12s,box-shadow .12s}
-.btn.pri{background:linear-gradient(135deg,#f3e6cc,#cdb084 55%,#e9d7b4);color:#0b1328;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.btn.pri{background:linear-gradient(110deg,#c99a3a,#f6d77a 45%,#d8a842);color:#0b1328;box-shadow:0 10px 24px rgba(0,0,0,.4)}
 .btn:active{transform:scale(.96)}
-.btn.ghost{flex:0 0 auto;padding:0 22px;background:rgba(216,195,160,.08);color:var(--ink);border:1px solid var(--line)}
+.btn.ghost{flex:0 0 auto;padding:0 22px;background:rgba(224,181,79,.08);color:var(--ink);border:1px solid var(--line)}
 .live{position:fixed;inset:0;z-index:100;background:var(--bg)}.live iframe{width:100%;height:100%;border:0;display:block}
 .live-x{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:101;height:44px;padding:0 18px;border-radius:999px;border:0;background:rgba(14,26,51,.9);border:1px solid var(--line);color:var(--ink);font:500 14px var(--f)}
 .toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);opacity:0;z-index:200;background:var(--ink);color:#0b1328;padding:10px 18px;border-radius:999px;font:500 14px var(--f);transition:.3s var(--ease);pointer-events:none}
@@ -75,7 +75,7 @@ input:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 4px rgba(216
 <header>
   <div class="eyebrow">เทมเพลตโรงหนังของเรา</div>
   <h1>สร้างหนังเรื่องของคุณสองคน</h1>
-  <p class="lead">เว้นว่างได้ ช่องที่ไม่กรอกจะใช้ตัวอย่าง กด "ดูก่อน" เพื่อลองดูทันที</p>
+  <p class="lead">ช่องที่เว้นว่างจะใช้ข้อความตัวอย่าง (ยกเว้นคลิปหนังสั้น ต้องอัป) กด "ดูก่อน" เพื่อลองดูทันที</p>
 </header>
 <form id="f" onsubmit="return false">
   <section class="sec"><h2><span class="n">1</span>ชื่อและตั๋ว</h2>
@@ -83,9 +83,10 @@ input:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 4px rgba(216
     <label><span>ไลน์ หรือเบอร์ของคุณ <small>(ร้านจะส่งลิงก์กลับให้ทางนี้)</small></span><input type="text" name="contact" placeholder="เช่น Line ID หรือ 08x-xxx-xxxx"></label>
     <div class="row"><label><span>ชื่อหนัง</span><input type="text" name="title" placeholder="Our Little Forever"></label><label><span>วันที่บนตั๋ว</span><input type="text" name="date" placeholder="14.02"></label></div>
   </section>
-  <section class="sec"><h2><span class="n">2</span>หนังสั้น 5 ฉาก</h2>
-    <p class="hint">ม่านเปิดแล้วรูปจะฉายทีละฉาก พร้อมคำบรรยายใต้ภาพ รูปแนวตั้งดูสวยสุดบนมือถือ</p>
-    <div id="caps"></div>
+  <section class="sec"><h2><span class="n">2</span>หนังสั้นของคุณ</h2>
+    <p class="hint">อัปคลิปที่ตัดเสร็จแล้ว 1 คลิป (แนวตั้งหรือแนวนอนก็ได้) ม่านเปิดแล้วจะฉายคลิปนี้พร้อมเสียงในคลิป ระหว่างนั้นเพลงพื้นหลังจะหยุดก่อน</p>
+    <label class="mfile" id="cfile"><input type="file" accept="video/*" name="clip"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4-2.5z"/></svg></span><span><b>เลือกคลิปหนังสั้น</b><small>MP4, MOV · คลิปยาวจะถูกย่อขนาดตอนส่ง</small></span></label>
+    <video id="cprev" controls playsinline hidden style="width:100%;max-height:60vh;margin-top:10px;border-radius:12px;background:#000"></video>
   </section>
   <section class="sec"><h2><span class="n">3</span>บัตรขูดลุ้นโชค</h2>
     <p class="hint">แฟนขูดแถบสีเงินแล้วเจอของขวัญ</p>
@@ -121,24 +122,20 @@ input:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 4px rgba(216
 <script src="../lib/supabase.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const IC='<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>';
-const SAMPLE=['บทแรก: วันที่เราเจอกันครั้งแรก','เดตแรกที่คุยกันจนร้านปิด','ทริปที่หลงทางทั้งวัน แต่หัวเราะทั้งวัน','วันธรรมดาที่มีเธอ ไม่เคยธรรมดาเลย','และเรื่องนี้ ยังไม่มีตอนจบ'];
 const PSAMPLE=['ขอบคุณที่อยู่ข้างกันเสมอ','ยิ้มของเธอคือฉากโปรดของเรา','เป็นนางเอกในทุกเรื่องของเรานะ','รักเธอมากกว่าป๊อปคอร์นทั้งโรง','อยากดูหนังกับเธอไปจนแก่'];
-$('#caps').innerHTML=SAMPLE.map((t,i)=>`<div class="cap"><h3><i>SCENE ${i+1}</i></h3>
-  <label class="file"><input type="file" accept="image/*" name="fp${i}"><div class="ph"><div>${IC}รูป</div></div></label>
-  <div class="txt"><label><textarea name="fc${i}" placeholder="คำบรรยาย เช่น ${t}" style="min-height:96px"></textarea></label></div></div>`).join('');
 $('#pops').innerHTML=PSAMPLE.map((t,i)=>`<label><span>ข้อความที่ ${i+1}</span><input type="text" name="pp${i}" placeholder="${t}"></label>`).join('');
 const files={};const KEY='cinema-draft';
 const V=n=>$(`[name="${n}"]`).value;
 function secs(t){t=String(t||'').trim();if(!t)return 0;const p=t.split(/[:.]/).map(Number);if(p.some(isNaN))return 0;return p.length>1?p[0]*60+p[1]:p[0]}
 function collect(){
   return{tpl:'cinema',to:V('to'),from:V('from'),title:V('title'),date:V('date'),prize:V('prize'),prizeNote:V('prizeNote'),credits:V('credits'),end:V('end'),
-    film:[0,1,2,3,4].map(i=>({cap:V('fc'+i),photo:files['fp'+i]||null})),
+    clip:files.clip||null,
     pops:[0,1,2,3,4].map(i=>V('pp'+i)),music:files.music||null,musicStart:secs(V('trackAt'))}}
 function save(){const d={};$$('#f input:not([type=file]),#f textarea').forEach(e=>d[e.name]=e.value);try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
 try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');$$('#f input:not([type=file]),#f textarea').forEach(e=>{if(typeof d[e.name]==='string')e.value=d[e.name]})}catch(e){}
 $('#f').addEventListener('input',save);
 document.addEventListener('change',e=>{const i=e.target;if(i.type!=='file')return;const f=i.files[0];if(!f)return;files[i.name]=f;
+  if(i.name==='clip'){const m=$('#cfile');m.classList.add('ok');m.querySelector('b').textContent=f.name;m.querySelector('small').textContent='แตะเพื่อเลือกใหม่';const v=$('#cprev');v.src=URL.createObjectURL(f);v.hidden=false;return}
   if(i.name==='music'){const m=$('#mfile');m.classList.add('ok');m.querySelector('b').textContent=f.name;m.querySelector('small').textContent='แตะเพื่อเลือกใหม่';const a=$('#mprev');a.src=URL.createObjectURL(f);a.hidden=false;return}
   const l=i.closest('.file');let img=l.querySelector('img');if(!img){img=new Image();l.appendChild(img)}img.src=URL.createObjectURL(f);l.classList.add('ok')});
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
@@ -150,7 +147,7 @@ $('#go').addEventListener('click',()=>{
   L.querySelector('.live-x').addEventListener('click',()=>{L.remove();document.documentElement.style.overflow=''})});
 $('#clear').addEventListener('click',()=>{if(!confirm('ล้างทุกอย่างที่กรอกไว้?'))return;$('#f').reset();Object.keys(files).forEach(k=>delete files[k]);
   $$('.file').forEach(l=>{l.classList.remove('ok');const i=l.querySelector('img');i&&i.remove()});
-  const m=$('#mfile');m.classList.remove('ok');m.querySelector('b').textContent='เลือกคลิป หรือไฟล์เพลง';m.querySelector('small').textContent='MP4, MOV, MP3, M4A';$('#mprev').hidden=true;save();toast('ล้างแล้ว')});
+  const m=$('#mfile');m.classList.remove('ok');m.querySelector('b').textContent='เลือกคลิป หรือไฟล์เพลง';m.querySelector('small').textContent='MP4, MOV, MP3, M4A';$('#mprev').hidden=true;const cm=$('#cfile');cm.classList.remove('ok');cm.querySelector('b').textContent='เลือกคลิปหนังสั้น';cm.querySelector('small').textContent='MP4, MOV · คลิปยาวจะถูกย่อขนาดตอนส่ง';$('#cprev').hidden=true;save();toast('ล้างแล้ว')});
 /* ===== ส่งให้ร้าน ===== */
 let MB=null;const mb=async()=>MB||(MB=await import('../lib/mediabunny.min.js'));
 /* ดึงแค่เสียงจากคลิป (AAC 160kbps) และตัดให้เริ่มที่ท่อนที่เลือก */
@@ -165,6 +162,21 @@ async function toAudio(file,start){
     await conv.execute();const b=new Blob([output.target.buffer],{type:'audio/mp4'});
     return b.size?{blob:b,cut:true}:{blob:file,cut:false};
   }catch(e){if(/ไม่มีเสียง/.test(e.message))throw e;console.warn('audio',e);return {blob:file,cut:false}}}
+/* ย่อคลิปหนังสั้น: เก็บเสียงในคลิปไว้ ด้านยาวไม่เกิน 1280 คุมขนาดไฟล์ไม่ให้เกิน ~45MB */
+async function shrinkClip(file,onP){
+  if(!('VideoEncoder' in window)||!('AudioEncoder' in window))return file;
+  try{const M=await mb();
+    const input=new M.Input({source:new M.BlobSource(file),formats:M.ALL_FORMATS});
+    const vt=await input.getPrimaryVideoTrack();if(!vt)throw new Error('ไฟล์นี้ไม่ใช่คลิปวิดีโอ');
+    const dur=await input.computeDuration();const w=vt.displayWidth,h=vt.displayHeight,k=Math.min(1,1280/Math.max(w,h));
+    const W=Math.round(w*k/2)*2,H=Math.round(h*k/2)*2;const br=Math.max(8e5,Math.min(4e6,45e6*8/Math.max(dur,1)-160e3));
+    if(file.size<20e6&&k===1)return file;
+    const output=new M.Output({format:new M.Mp4OutputFormat({fastStart:'in-memory'}),target:new M.BufferTarget()});
+    const conv=await M.Conversion.init({input,output,video:{width:W,height:H,fit:'fill',codec:'avc',bitrate:br,frameRate:30},audio:{codec:'aac',bitrate:128e3}});
+    if(!conv.isValid||(conv.discardedTracks||[]).length)return file;
+    conv.onProgress=p=>onP&&onP(p);await conv.execute();
+    const out=new Blob([output.target.buffer],{type:'video/mp4'});return out.size&&out.size<file.size?out:file;
+  }catch(e){if(/ไม่ใช่คลิป/.test(e.message))throw e;console.warn('clip',e);return file}}
 async function shrinkImage(file){
   try{const bmp=await createImageBitmap(file,{imageOrientation:'from-image'});
     const k=Math.min(1,2048/Math.max(bmp.width,bmp.height));if(k===1&&file.size<1.5e6)return file;
@@ -175,18 +187,19 @@ const sh=(t,p,pct)=>{if(t!=null)$('#shT').textContent=t;if(p!=null)$('#shP').tex
 let sending=false;
 async function send(){
   if(sending)return;
-  const miss=[];if(!V('to').trim()||!V('from').trim())miss.push('ชื่อของคุณสองคน');if(!V('contact').trim())miss.push('ไลน์ หรือเบอร์ของคุณ');
+  const miss=[];if(!V('to').trim()||!V('from').trim())miss.push('ชื่อของคุณสองคน');if(!V('contact').trim())miss.push('ไลน์ หรือเบอร์ของคุณ');if(!files.clip)miss.push('คลิปหนังสั้น');
   if(miss.length){toast('ยังไม่ได้กรอก: '+miss.join(', '));return}
   sending=true;$('#sheet').classList.add('on');$('#shDone').hidden=true;$('#shErr').hidden=true;$('#shE').textContent='กำลังส่ง';
   const d=collect(),id=(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)}));
   const jobs=[];
-  d.film.forEach((c,i)=>{if(c.photo)jobs.push({f:c.photo,k:'i',name:'f'+i,set:p=>{c.photo=p}})});
+  if(d.clip)jobs.push({f:d.clip,k:'v',name:'film',set:p=>{d.clip=p}});
   if(d.music)jobs.push({f:d.music,k:'a',name:'song',set:p=>{d.music=p}});
   try{
     const sb=window.supabase.createClient(NETUS.url,NETUS.key,{auth:{persistSession:false}});let n=0;
     for(const j of jobs){n++;let blob=j.f,ext;
       if(j.k==='a'){sh('เตรียมเพลง','กำลังดึงเสียงจากคลิป',(n-1)/jobs.length);const r=await toAudio(j.f,d.musicStart);blob=r.blob;if(r.cut)d.musicStart=0;
         ext=blob.type==='audio/mp4'?'m4a':((j.f.name.split('.').pop()||'mp4').toLowerCase())}
+      else if(j.k==='v'){sh('เตรียมคลิป','กำลังย่อขนาดคลิป อาจใช้เวลาสักครู่',(n-1)/jobs.length);blob=await shrinkClip(j.f,p=>sh(null,`กำลังย่อขนาดคลิป ${Math.round(p*100)}%`,null));ext=blob.type==='video/mp4'?'mp4':((j.f.name.split('.').pop()||'mp4').toLowerCase())}
       else{blob=await shrinkImage(j.f);ext=blob.type==='image/jpeg'?'jpg':((j.f.name.split('.').pop()||'jpg').toLowerCase())}
       sh(`ส่งไฟล์ ${n}/${jobs.length}`,'อย่าปิดหน้านี้ระหว่างส่ง',(n-.4)/jobs.length);
       const path=`orders/${id}/${j.name}.${ext}`;
