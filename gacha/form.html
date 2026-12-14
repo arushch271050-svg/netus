@@ -40,6 +40,21 @@ input:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 4px rgba(226
 .file .ph svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;display:block;margin:0 auto 4px}
 .file img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .file.ok{border-style:solid}
+.mfile{position:relative;display:flex;align-items:center;gap:14px;margin-top:10px;border:1.5px dashed rgba(226,58,76,.5);border-radius:16px;padding:14px;background:#fff8f5;cursor:pointer}
+.mfile input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.mfile .ic{flex:0 0 42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(226,58,76,.12);color:var(--red)}
+.mfile svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6}
+.mfile b{display:block;font-weight:500}.mfile small{display:block;color:var(--mute);font-size:13px}
+.mfile.ok{border-style:solid}
+#mprev{width:100%;margin-top:10px}
+.sheet{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(59,29,37,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .3s}
+.sheet.on{opacity:1;pointer-events:auto}
+.sheet .card{width:min(100%,400px);background:#fff;border-radius:24px;padding:26px 22px;text-align:center}
+.sheet h2{font:600 22px/1.3 var(--f);margin:4px 0}.sheet .mute{color:var(--mute);margin:0 0 14px}
+.pbar{height:8px;border-radius:999px;background:#fbe1e4;overflow:hidden}.pbar i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+.code{font:600 30px var(--f);letter-spacing:.12em;color:var(--red);margin:14px 0 6px}
+.err{color:var(--red)}
+#shDone .btn,#shErr .btn{margin-top:14px;flex:none;width:100%}
 .four{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(255,241,234,.97) 60%,rgba(255,241,234,0))}
 .bar .wrap{display:flex;gap:10px;padding:0}
@@ -63,6 +78,7 @@ input:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 4px rgba(226
 <form id="f" onsubmit="return false">
   <section class="sec"><h2><span class="n">1</span>ชื่อ</h2>
     <div class="row"><label><span>ชื่อแฟน</span><input type="text" name="to" placeholder="ที่รัก"></label><label><span>ชื่อคุณ</span><input type="text" name="from" placeholder="เรา"></label></div>
+    <label><span>ไลน์ หรือเบอร์ของคุณ <small>(ร้านจะส่งลิงก์กลับให้ทางนี้)</small></span><input type="text" name="contact" placeholder="เช่น Line ID หรือ 08x-xxx-xxxx"></label>
   </section>
   <section class="sec"><h2><span class="n">2</span>กาชาปอง 5 ลูก</h2>
     <p class="hint">หมุนตู้ 1 ครั้งได้ 1 ลูก เปิดแล้วเจอรูป หัวข้อ และข้อความ</p>
@@ -83,14 +99,23 @@ input:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 4px rgba(226
     <label><span>ข้อความหน้าจบ</span><input type="text" name="end" placeholder="รักเธอที่สุด"></label>
   </section>
   <section class="sec"><h2><span class="n">6</span>เพลง</h2>
-    <p class="hint">ไปที่ YouTube กดแชร์ แล้วคัดลอกลิงก์มาวาง เพลงเริ่มทันทีที่แฟนแตะหยอดเหรียญ และเล่นในเว็บ ไม่เด้งออกไป</p>
-    <label><span>ลิงก์ YouTube</span><input type="url" name="trackUrl" placeholder="https://youtu.be/…" inputmode="url"></label>
+    <p class="hint">อัปคลิปวิดีโอเพลง หรือไฟล์เพลง เว็บจะดึงแค่เสียงมาใช้ ไม่มีโฆษณา เพลงเริ่มทันทีที่แฟนแตะหยอดเหรียญ</p>
+    <label class="mfile" id="mfile"><input type="file" accept="video/*,audio/*" name="music"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><span><b>เลือกคลิป หรือไฟล์เพลง</b><small>MP4, MOV, MP3, M4A</small></span></label>
+    <audio id="mprev" controls playsinline hidden></audio>
     <label><span>เริ่มเล่นที่ <small>(นาที:วินาที เช่น 1:05 ให้เริ่มตรงท่อนฮุก)</small></span><input type="text" name="trackAt" placeholder="0:00" inputmode="numeric"></label>
   </section>
 </form>
 </div>
-<div class="bar"><div class="wrap"><button class="btn ghost" id="clear" type="button">ล้าง</button><button class="btn pri" id="go" type="button">ดูก่อน</button></div></div>
+<div class="bar"><div class="wrap"><button class="btn ghost" id="clear" type="button">ล้าง</button><button class="btn ghost" id="go" type="button">ดูก่อน</button><button class="btn pri" id="send" type="button">ส่งให้ร้าน</button></div></div>
+<div class="sheet" id="sheet"><div class="card">
+  <div class="eyebrow" id="shE">กำลังส่ง</div><h2 id="shT">เตรียมไฟล์</h2><p class="mute" id="shP">อย่าปิดหน้านี้ระหว่างส่ง</p>
+  <div class="pbar"><i id="shB"></i></div>
+  <div id="shDone" hidden><div class="code" id="shCode"></div><p class="mute">ร้านจะตรวจ แล้วส่งลิงก์ให้คุณทางแชต</p><button class="btn pri" id="shOk" type="button">เรียบร้อย</button></div>
+  <div id="shErr" hidden><p class="err" id="shErrT"></p><button class="btn pri" id="shRetry" type="button">ลองส่งอีกครั้ง</button><button class="btn ghost" id="shClose" type="button">ปิด</button></div>
+</div></div>
 <div class="toast" id="toast"></div>
+<script src="../config.js"></script>
+<script src="../lib/supabase.js"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const PAL=['#ff9fb6','#8fdcc5','#ffd77a','#c3b1ff','#9fd3ff'];
@@ -103,25 +128,78 @@ $('#booth').innerHTML=[0,1,2,3].map(i=>`<label class="file"><input type="file" a
 const files={};const KEY='gacha-draft';
 const V=n=>$(`[name="${n}"]`).value;
 function secs(t){t=String(t||'').trim();if(!t)return 0;const p=t.split(/[:.]/).map(Number);if(p.some(isNaN))return 0;return p.length>1?p[0]*60+p[1]:p[0]}
-const startFromUrl=u=>{const m=String(u).match(/[?&]t=(\d+)/);return m?+m[1]:0};
-function collect(){const u=V('trackUrl').trim();
-  return{to:V('to'),from:V('from'),letter:V('letter'),question:V('question'),yes:V('yes'),no:V('no'),end:V('end'),
+function collect(){
+  return{tpl:'gacha',to:V('to'),from:V('from'),letter:V('letter'),question:V('question'),yes:V('yes'),no:V('no'),end:V('end'),
     caps:[0,1,2,3,4].map(i=>({title:V('ct'+i),text:V('cx'+i),photo:files['cp'+i]||null})),
-    booth:[0,1,2,3].map(i=>files['bp'+i]||null),trackUrl:u,trackStart:V('trackAt').trim()?secs(V('trackAt')):startFromUrl(u)}}
+    booth:[0,1,2,3].map(i=>files['bp'+i]||null),music:files.music||null,musicStart:secs(V('trackAt'))}}
 function save(){const d={};$$('#f input:not([type=file]),#f textarea').forEach(e=>d[e.name]=e.value);try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
 try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');$$('#f input:not([type=file]),#f textarea').forEach(e=>{if(typeof d[e.name]==='string')e.value=d[e.name]})}catch(e){}
 $('#f').addEventListener('input',save);
 document.addEventListener('change',e=>{const i=e.target;if(i.type!=='file')return;const f=i.files[0];if(!f)return;files[i.name]=f;
+  if(i.name==='music'){const m=$('#mfile');m.classList.add('ok');m.querySelector('b').textContent=f.name;m.querySelector('small').textContent='แตะเพื่อเลือกใหม่';const a=$('#mprev');a.src=URL.createObjectURL(f);a.hidden=false;return}
   const l=i.closest('.file');let img=l.querySelector('img');if(!img){img=new Image();l.appendChild(img)}img.src=URL.createObjectURL(f);l.classList.add('ok')});
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
-$('#go').addEventListener('click',()=>{const u=V('trackUrl').trim();if(u&&!/(youtube\.com|youtu\.be)/.test(u)){toast('ลิงก์เพลงต้องเป็นลิงก์ YouTube');return}
+$('#go').addEventListener('click',()=>{
   window.__gachaDraft=collect();save();
   const L=document.createElement('div');L.className='live';
   L.innerHTML='<iframe src="index.html?preview=1" allow="autoplay; encrypted-media"></iframe><button type="button" class="live-x">กลับไปแก้</button>';
   document.body.appendChild(L);document.documentElement.style.overflow='hidden';
   L.querySelector('.live-x').addEventListener('click',()=>{L.remove();document.documentElement.style.overflow=''})});
 $('#clear').addEventListener('click',()=>{if(!confirm('ล้างทุกอย่างที่กรอกไว้?'))return;$('#f').reset();Object.keys(files).forEach(k=>delete files[k]);
-  $$('.file').forEach(l=>{l.classList.remove('ok');const i=l.querySelector('img');i&&i.remove()});save();toast('ล้างแล้ว')});
+  $$('.file').forEach(l=>{l.classList.remove('ok');const i=l.querySelector('img');i&&i.remove()});
+  const m=$('#mfile');m.classList.remove('ok');m.querySelector('b').textContent='เลือกคลิป หรือไฟล์เพลง';m.querySelector('small').textContent='MP4, MOV, MP3, M4A';$('#mprev').hidden=true;save();toast('ล้างแล้ว')});
+/* ===== ส่งให้ร้าน ===== */
+let MB=null;const mb=async()=>MB||(MB=await import('../lib/mediabunny.min.js'));
+/* ดึงแค่เสียงจากคลิป (AAC 160kbps) และตัดให้เริ่มที่ท่อนที่เลือก */
+async function toAudio(file,start){
+  if(!('AudioEncoder' in window))return {blob:file,cut:false};
+  try{const M=await mb();
+    const input=new M.Input({source:new M.BlobSource(file),formats:M.ALL_FORMATS});
+    const at=await input.getPrimaryAudioTrack();if(!at)throw new Error('ไฟล์นี้ไม่มีเสียง');
+    const output=new M.Output({format:new M.Mp4OutputFormat({fastStart:'in-memory'}),target:new M.BufferTarget()});
+    const opt={input,output,video:{discard:true},audio:{codec:'aac',bitrate:160e3}};if(start>0)opt.trim={start};
+    const conv=await M.Conversion.init(opt);if(!conv.isValid)return {blob:file,cut:false};
+    await conv.execute();const b=new Blob([output.target.buffer],{type:'audio/mp4'});
+    return b.size?{blob:b,cut:true}:{blob:file,cut:false};
+  }catch(e){if(/ไม่มีเสียง/.test(e.message))throw e;console.warn('audio',e);return {blob:file,cut:false}}}
+async function shrinkImage(file){
+  try{const bmp=await createImageBitmap(file,{imageOrientation:'from-image'});
+    const k=Math.min(1,2048/Math.max(bmp.width,bmp.height));if(k===1&&file.size<1.5e6)return file;
+    const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
+    c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+    const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.88));return b&&b.size<file.size?b:file}catch(e){return file}}
+const sh=(t,p,pct)=>{if(t!=null)$('#shT').textContent=t;if(p!=null)$('#shP').textContent=p;if(pct!=null)$('#shB').style.width=Math.round(pct*100)+'%'};
+let sending=false;
+async function send(){
+  if(sending)return;
+  const miss=[];if(!V('to').trim()||!V('from').trim())miss.push('ชื่อของคุณสองคน');if(!V('contact').trim())miss.push('ไลน์ หรือเบอร์ของคุณ');
+  if(miss.length){toast('ยังไม่ได้กรอก: '+miss.join(', '));return}
+  sending=true;$('#sheet').classList.add('on');$('#shDone').hidden=true;$('#shErr').hidden=true;$('#shE').textContent='กำลังส่ง';
+  const d=collect(),id=(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)}));
+  const jobs=[];
+  d.caps.forEach((c,i)=>{if(c.photo)jobs.push({f:c.photo,k:'i',name:'c'+i,set:p=>{c.photo=p}})});
+  d.booth.forEach((b,i)=>{if(b)jobs.push({f:b,k:'i',name:'b'+i,set:p=>{d.booth[i]=p}})});
+  if(d.music)jobs.push({f:d.music,k:'a',name:'song',set:p=>{d.music=p}});
+  try{
+    const sb=window.supabase.createClient(NETUS.url,NETUS.key,{auth:{persistSession:false}});let n=0;
+    for(const j of jobs){n++;let blob=j.f,ext;
+      if(j.k==='a'){sh('เตรียมเพลง','กำลังดึงเสียงจากคลิป',(n-1)/jobs.length);const r=await toAudio(j.f,d.musicStart);blob=r.blob;if(r.cut)d.musicStart=0;
+        ext=blob.type==='audio/mp4'?'m4a':((j.f.name.split('.').pop()||'mp4').toLowerCase())}
+      else{blob=await shrinkImage(j.f);ext=blob.type==='image/jpeg'?'jpg':((j.f.name.split('.').pop()||'jpg').toLowerCase())}
+      sh(`ส่งไฟล์ ${n}/${jobs.length}`,'อย่าปิดหน้านี้ระหว่างส่ง',(n-.4)/jobs.length);
+      const path=`orders/${id}/${j.name}.${ext}`;
+      const {error}=await sb.storage.from('media').upload(path,blob,{contentType:blob.type||j.f.type,upsert:false});
+      if(error)throw new Error(/size|large|exceed/i.test(error.message)?`ไฟล์ ${j.f.name} ใหญ่เกินที่ระบบรับได้`:error.message);
+      j.set(path)}
+    sh('สร้างออเดอร์','เกือบเสร็จแล้ว',1);
+    const data=JSON.parse(JSON.stringify(d,(k,v)=>v instanceof Blob?null:v));
+    const {data:no,error}=await sb.rpc('submit_order',{p_id:id,p_data:data,p_contact:V('contact')});
+    if(error)throw new Error(error.message);
+    $('#shE').textContent='ส่งแล้ว';sh('ร้านได้รับแล้ว','เลขออเดอร์ของคุณ',1);$('#shCode').textContent=String(no).toUpperCase();$('#shDone').hidden=false;
+  }catch(e){$('#shE').textContent='ส่งไม่สำเร็จ';sh('ลองอีกครั้งได้','',null);$('#shErrT').textContent=String(e.message||e);$('#shErr').hidden=false}
+  finally{sending=false}}
+$('#send').addEventListener('click',send);$('#shRetry').addEventListener('click',send);
+$('#shClose').addEventListener('click',()=>$('#sheet').classList.remove('on'));$('#shOk').addEventListener('click',()=>$('#sheet').classList.remove('on'));
 </script>
 </body>
 </html>
