@@ -442,14 +442,19 @@ html[data-view="mobile"] .device-toggle .pill{transform:translateX(54px)}
   <button type="button" data-set="mobile" aria-label="มุมมองมือถือ" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="7" y="2.75" width="10" height="18.5" rx="2.4"/><path d="M10.75 5.25h2.5"/><path d="M11.4 18.5h1.2"/></svg></button>
 </nav>
 
+<script src="config.js"></script>
 <script>
 /* ===== โหมดดูตัวอย่างของลูกค้า: อ่านสิ่งที่กรอกในหน้า form.html จากเครื่องนี้ ===== */
 const PREVIEW=/[?&]preview\b/.test(location.search);
 function loadDraft(){return new Promise(res=>{try{const o=indexedDB.open('netus',1);o.onupgradeneeded=()=>o.result.createObjectStore('kv');
   o.onsuccess=()=>{const t=o.result.transaction('kv').objectStore('kv').get('draft');t.onsuccess=()=>res(t.result||null);t.onerror=()=>res(null)};o.onerror=()=>res(null)}catch(e){res(null)}})}
 (async()=>{
+/* ลิงก์ของแฟน: ?o=รหัสออเดอร์ */
+const OCODE=(location.search.match(/[?&]o=([\w-]+)/)||[])[1];
+async function loadOrder(code){try{const N=window.NETUS;const r=await fetch(`${N.url}/rest/v1/rpc/get_order`,{method:'POST',headers:{apikey:N.key,Authorization:'Bearer '+N.key,'Content-Type':'application/json'},body:JSON.stringify({p_code:code})});const j=await r.json();return Array.isArray(j)&&j[0]?j[0].data:false}catch(e){return false}}
 let draft=null;try{if(PREVIEW&&window.parent!==window&&window.parent.__netusDraft)draft=window.parent.__netusDraft}catch(e){}
 if(PREVIEW&&!draft)draft=await loadDraft();
+if(OCODE){draft=await loadOrder(OCODE);if(!draft){document.body.innerHTML='<div style="min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px;font-family:IBM Plex Sans Thai,system-ui,sans-serif;color:#f3efe8;background:#0b0b0c"><div><div style="font:700 28px/1 IBM Plex Sans Thai,sans-serif">Net<span style="color:#d42a35">Us</span></div><p style="color:rgba(243,239,232,.6);margin-top:16px">ลิงก์นี้หมดอายุแล้ว หรือยังไม่เปิดใช้งาน</p></div></div>';return}}
 /* ===== ข้อมูลของลูกค้า (ฟอร์มจะเขียนส่วนนี้) ===== */
 const DATA={
   from:"ภูมิ",to:"มายด์",since:"2025-02-14",pin:"1402",
@@ -481,7 +486,7 @@ const DATA={
   coupons:[{t:"นวดหลัง 30 นาที",s:"ใช้ได้ทุกวัน ไม่มีวันหมดอายุ"},{t:"เลือกร้านข้าวเองหนึ่งครั้ง",s:"เราไม่บ่นสักคำ"},{t:"ขอโทษก่อนทุกเรื่อง",s:"ใช้ได้ตอนงอน"}],
   track:"media/song.mp3"
 };
-const URLS=[];const u=b=>{const x=URL.createObjectURL(b);URLS.push(x);return x};
+const URLS=[];const u=b=>{if(typeof b==='string')return /^(https?:|blob:|media\/)/.test(b)?b:`${(window.NETUS||{}).url}/storage/v1/object/public/media/${b}`;const x=URL.createObjectURL(b);URLS.push(x);return x};
 if(draft){
   document.documentElement.classList.add('preview');
   const d=draft,has=v=>v!==undefined&&v!==null&&String(v).trim()!=='';
