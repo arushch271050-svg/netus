@@ -122,9 +122,12 @@ html[data-view="desktop"] .hero{min-height:700px}
 .ep video{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .6s var(--ease)}
 .ep video.ok{opacity:1}
 .ep .n{position:absolute;left:14px;bottom:6px;font:300 54px/1 var(--serif);color:rgba(243,239,232,.9);text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.ep .rec:empty,.ep .done{display:none}.ep.seen .done{display:block;position:absolute;left:14px;top:10px;font-size:12px;color:var(--ink);background:rgba(11,11,12,.7);border-radius:999px;padding:2px 10px}.ep.seen.first .done{display:none}.ep:not(.first) .rec{display:none}
+.ep.first .th{box-shadow:0 0 0 2px var(--gold),0 14px 40px rgba(212,42,53,.35)}
 .ep .rec{position:absolute;top:10px;left:10px;font-size:12px;color:#fff;background:var(--gold);border-radius:999px;padding:2px 10px}
 .ep.first .th{border-color:rgba(212,42,53,.7)}
-.ep b{display:block;font:500 18px/1.35 var(--serif);margin-top:12px}
+.ep .pt{display:block;margin-top:12px;font-size:13px;color:var(--gold);letter-spacing:.02em}
+.ep b{display:block;font:500 18px/1.35 var(--serif);margin-top:2px}
 .ep small{color:var(--mute);font-size:14px}
 .rnav{display:none;gap:8px}
 .rnav button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
@@ -132,7 +135,7 @@ html[data-view="desktop"] .hero{min-height:700px}
   .hero .copy{padding:0 64px 70px}
   .hero .bar{padding:24px 64px}
   .rowh{padding:20px 64px 18px}.rail{padding:4px 64px 24px}
-  .ep{flex-basis:calc((100% - 28px)/3)}
+  .ep{flex-basis:calc((100% - 42px)/4)}
   .rnav{display:flex}
 }
 
@@ -249,6 +252,7 @@ h2.sec{font:500 24px var(--serif);margin:48px 0 6px}
 .sk-p p{margin:14px 0 0;color:var(--mute);font-size:14px;text-align:center}
 .fin{position:absolute;inset:0;z-index:7;display:grid;place-items:center;background:rgba(0,0,0,.82);opacity:0;pointer-events:none;transition:opacity .9s var(--ease);perspective:1200px}
 .fin.on{opacity:1;pointer-events:auto}
+.nx{text-align:center;padding:0 8%}.nx .eyebrow{display:block}.nx .eyebrow+.eyebrow{margin-top:18px;color:var(--ink)}.nx h2{font:500 clamp(24px,4.5vw,42px)/1.25 var(--serif);margin:6px 0 26px}.nxb{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .fin .env{width:min(56vh,380px);transform:translateY(60vh) rotate(-4deg);transition:transform 1.1s var(--ease) .3s}
 #scr.rot .fin .env{width:min(56vw,380px)}
 .fin.on .env{transform:none}
@@ -280,7 +284,7 @@ html[data-view="mobile"] .device-toggle .pill{transform:translateX(54px)}
   .hero .copy{padding:0 64px 70px}
   .hero .bar{padding:24px 64px}
   .rowh{padding:20px 64px 18px}.rail{padding:4px 64px 24px}
-  .ep{flex-basis:calc((100% - 28px)/3)}
+  .ep{flex-basis:calc((100% - 42px)/4)}
   .rnav{display:flex}
 
 .page{padding:6px 64px 0}.page .head{padding:40px 0 50px}
@@ -403,6 +407,7 @@ html[data-view="mobile"] .device-toggle .pill{transform:translateX(54px)}
     <div class="sk-p" id="skp"><div><div class="bars"><i></i><i></i><i></i></div><p>กำลังฟังจังหวะเพลงและเรียงคลิป</p></div></div>
     <div class="fin" id="fin"><div class="t">มีอะไรบางอย่างฝากไว้ให้เธอ</div>
       <button class="env" id="envF" aria-label="เปิดซองจดหมาย"><div class="back"></div><div class="paper"></div><div class="front"></div><div class="flap"></div><div class="seal" id="sealF"></div></button></div>
+    <div class="fin nx" id="nxt"><div><span class="eyebrow">จบตอนนี้แล้ว · ตอนต่อไป</span><span class="eyebrow" id="nxtNo"></span><h2 id="nxtT"></h2><div class="nxb"><button class="btn pri tap" id="nxtGo"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg>ดูตอนต่อไป</button><button class="btn sec tap" data-close>ไว้ทีหลัง</button></div></div></div>
     <div class="read" id="read"><button class="pbtn tap" data-close aria-label="ปิด"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="eg">ตัวอย่าง</span><div id="readBody"></div></div>
     <canvas id="dust"></canvas>
     <button class="pbtn glass tap" data-close aria-label="ปิด"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -425,12 +430,14 @@ const DATA={
   from:"ภูมิ",to:"มายด์",since:"2025-02-14",pin:"1402",
   hints:["ลองนึกถึงวันครบรอบของเราดูสิ วันกับเดือน 4 หลัก","จำไม่ได้จริงเหรอ วันที่ทั้งโลกให้ดอกไม้กันไง"],
   stories:[
-    {title:"ตอนแรกที่เจอกัน",desc:"วันธรรมดาวันหนึ่ง ที่กลายเป็นวันที่ดีที่สุด",thumb:5,clips:[5,2,4,1,3,6],
-     caps:["รู้ไหม วันนั้นเราตื่นเต้นมาก","แอบมองเธอตั้งนาน","จนเธอหันมายิ้มให้","ตั้งแต่วันนั้น ทุกวันก็สดใสขึ้น","ขอบคุณที่เข้ามานะ"]},
-    {title:"ทริปทะเลครั้งแรก",desc:"ลมแรง แดดร้อน แต่มีเธออยู่ข้างๆ",thumb:1,clips:[1,3,4,2,6,5],
-     caps:["ทริปแรกของเราสองคน","เธอบอกว่าไม่ชอบแดด","แต่ก็เดินเล่นริมทะเลทั้งวัน","อยากไปอีกเยอะๆ นะ"]},
-    {title:"ครบรอบ 1 ปี",desc:"365 วันที่มีเธอ",thumb:6,clips:[6,4,5,2,1,3],
-     caps:["หนึ่งปีแล้วนะ","มีทั้งวันที่หัวเราะ และวันที่ทะเลาะกัน","แต่เราก็ยังจับมือกันไว้","ปีหน้า ปีต่อไป ก็อยู่ด้วยกันนะ"]}
+    {part:"ต้นเรื่อง",title:"วันแรกที่เจอกัน",desc:"วันธรรมดาวันหนึ่ง ที่กลายเป็นวันที่ดีที่สุด",thumb:5,clips:[5,2,4,1,3,6],
+     caps:["รู้ไหม วันนั้นเราตื่นเต้นมาก","แอบมองเธอตั้งนาน","จนเธอหันมายิ้มให้","แล้วเรื่องของเราก็เริ่มขึ้น"]},
+    {part:"กลางเรื่อง",title:"จากเธอกับเรา กลายเป็นเรา",desc:"เดตแรก ทริปแรก และอะไรอีกหลายอย่างที่เป็นครั้งแรก",thumb:1,clips:[1,3,4,2,6,5],
+     caps:["เดตแรกคุยกันจนร้านปิด","ทริปทะเลครั้งแรกของเรา","เธอบอกว่าไม่ชอบแดด แต่เดินเล่นทั้งวัน","ตั้งแต่ตอนนั้น คำว่าเรา ก็ชัดขึ้นทุกวัน"]},
+    {part:"ปลายเรื่อง",title:"วันที่ไม่ง่าย",desc:"มีทะเลาะ มีงอน แต่ไม่เคยปล่อยมือ",thumb:3,clips:[3,2,6,4,1,5],
+     caps:["บางวันเราก็เหนื่อย","บางวันเราก็ทะเลาะกัน","แต่สุดท้าย เราก็กลับมาจับมือกันเสมอ","และนั่นทำให้รู้ว่า เธอคือคนนั้น"]},
+    {part:"ตอนจบ",title:"ครบรอบ 1 ปี",desc:"365 วันที่มีเธอ และของขวัญที่รอเธออยู่",thumb:6,clips:[6,4,5,2,1,3],
+     caps:["หนึ่งปีแล้วนะ","ทุกตอนที่ผ่านมา มีเธออยู่ในทุกฉาก","ปีหน้า ปีต่อไป ก็อยู่ด้วยกันนะ","มีอะไรอยากให้เธอเปิดดู"]}
   ],
   endLetter:["ถึงมายด์","ขอบคุณที่อยู่ข้างกันมาตลอดหนึ่งปีนะ ไม่ว่าวันไหนจะเหนื่อยแค่ไหน แค่ได้เห็นเธอยิ้มก็หายเหนื่อยแล้ว","สัญญาว่าจะดูแลเธอให้ดีกว่าเดิมทุกวัน","รักนะ","ภูมิ"],
   letter:["ถึงมายด์ที่รัก","ไม่รู้จะเริ่มยังไงดี เลยขอเริ่มจากคำว่าขอบคุณ ขอบคุณที่ใจดีกับเราเสมอ แม้ในวันที่เราไม่น่ารักเลย","ทุกครั้งที่เราท้อ เธอเป็นคนแรกที่บอกว่า ไม่เป็นไรนะ เดี๋ยวก็ผ่านไป แล้วมันก็ผ่านไปจริงๆ เพราะมีเธอ","ปีนี้เราอยากพาเธอไปเที่ยวให้มากกว่าเดิม อยากกินข้าวด้วยกันทุกเย็น และอยากเป็นคนที่เธอเลือกทุกวัน","รักเธอที่สุด","ภูมิ"],
@@ -604,11 +611,18 @@ function roll(el,val,width){
 
 /* ===== 4 ภาพยนตร์ ===== */
 const S=DATA.stories;
-$('#heroT').textContent=S[0].title;$('#heroD').textContent=S[0].desc;
-$('#rail').innerHTML=S.map((s,i)=>`<button class="ep tap ${i===0?'first':''}" data-s="${i}" data-st><div class="th sk"><span class="eg">ตัวอย่าง</span>${i===0?'<span class="rec">แนะนำให้ดูก่อน</span>':''}<video muted playsinline preload="metadata" src="media/clip${s.thumb}.mp4#t=3"></video><span class="n">${i+1}</span></div><b>${esc(s.title)}</b><small>${esc(s.desc)}</small></button>`).join('');
+const WK='netus-seen';let seen=[];try{seen=JSON.parse(localStorage.getItem(WK)||'[]')}catch(e){}
+const nextEp=()=>{const i=S.findIndex((_,k)=>!seen.includes(k));return i<0?0:i};
+$('#rail').innerHTML=S.map((s,i)=>`<button class="ep tap" data-s="${i}" data-st><div class="th sk"><span class="eg">ตัวอย่าง</span><span class="rec"></span><span class="done">ดูแล้ว</span><video muted playsinline preload="metadata" src="media/clip${s.thumb}.mp4#t=3"></video><span class="n">${i+1}</span></div><span class="pt">ตอนที่ ${i+1} · ${esc(s.part||'')}</span><b>${esc(s.title)}</b><small>${esc(s.desc)}</small></button>`).join('');
 $$('.ep video').forEach(v=>v.addEventListener('loadeddata',()=>{v.classList.add('ok');v.parentNode.classList.remove('sk')}));
 $('#rail').addEventListener('click',e=>{const b=e.target.closest('.ep');if(b)startPlayer(+b.dataset.s)});
-$('#heroPlay').addEventListener('click',()=>startPlayer(0));
+function markRail(){const n=nextEp(),all=seen.length>=S.length;
+  $$('.ep').forEach((b,i)=>{b.classList.toggle('first',i===n);b.classList.toggle('seen',seen.includes(i));b.querySelector('.rec').textContent=all?'ดูอีกครั้ง':i===0?'เริ่มดูตอนนี้':'ดูตอนนี้ต่อเลย'});
+  $('#heroT').textContent=`ตอนที่ ${n+1} · ${S[n].title}`;$('#heroD').textContent=S[n].desc;$('#heroPlay').lastChild.textContent=n?`ดูตอนที่ ${n+1} ต่อ`:'รับชม';
+  const b=$$('.ep')[n],rl=$('#rail');if(b&&n)rl.scrollTo({left:b.offsetLeft-rl.offsetLeft-22,behavior:'smooth'})}
+function setSeen(i){if(!seen.includes(i)){seen.push(i);try{localStorage.setItem(WK,JSON.stringify(seen))}catch(e){}}markRail()}
+markRail();
+$('#heroPlay').addEventListener('click',()=>startPlayer(nextEp()));
 $$('[data-r]').forEach(b=>b.addEventListener('click',()=>{const r=$('#rail');r.scrollBy({left:+b.dataset.r*r.clientWidth*.8,behavior:'smooth'})}));
 const days=Math.max(1,Math.floor((Date.now()-new Date(DATA.since+'T00:00:00'))/864e5));
 roll($('#days'),0,String(days).length);
@@ -640,17 +654,17 @@ function buildEdit(st,beats,dur){
 
 /* ===== เครื่องเล่น ===== */
 const P=$('#player'),scr=$('#scr'),vids=[...scr.querySelectorAll('video')],aud=$('#aud');
-let segs=[],curSeg=-1,front=0,raf=0,story=null,capT=[],ended=false;
+let epi=0,segs=[],curSeg=-1,front=0,raf=0,story=null,capT=[],ended=false;
 const orient=()=>scr.classList.toggle('rot',innerHeight>innerWidth);
 addEventListener('resize',()=>{if(P.classList.contains('on'))orient()});
 function prep(i,v){const s=segs[i];if(!s)return;const src=`media/clip${s.clip}.mp4`;if(!v.src.endsWith(src))v.src=src;try{v.currentTime=s.off}catch(e){}v.dataset.seg=i}
 async function startPlayer(si){
-  story=S[si];ended=false;
+  story=S[si];epi=si;ended=false;
   aud.currentTime=0;const pr=aud.play();if(pr)pr.then(()=>aud.pause()).catch(()=>{}); /* ปลดล็อกเสียงบน iPhone ภายในการแตะ */
   P.classList.add('on');orient();
-  $('#fin').classList.remove('on');$('#read').classList.remove('on');resetEnv($('#envF'));
+  $('#fin').classList.remove('on');$('#nxt').classList.remove('on');$('#read').classList.remove('on');resetEnv($('#envF'));
   $('#skp').classList.remove('off');$('#chap').classList.remove('off');$('#cap').classList.remove('on');$('#prog').style.width='0';
-  $('#chapNo').textContent=`เรื่องที่ ${si+1}`;$('#chapT').textContent=story.title;
+  $('#chapNo').textContent=`ตอนที่ ${si+1} · ${story.part||''}`;$('#chapT').textContent=story.title;
   try{if(screen.orientation&&screen.orientation.lock){await P.requestFullscreen?.();await screen.orientation.lock('landscape')}}catch(e){}
   orient();
   let info;try{info=await getBeats()}catch(e){info={beats:Array.from({length:110},(_,i)=>i*60/92),dur:64.6}}
@@ -678,7 +692,10 @@ function tick(){
   if(!ended&&(aud.ended||t>=D-.08)){ended=true;finale();return}
   raf=requestAnimationFrame(tick);
 }
-function finale(){$('#cap').classList.remove('on');vids.forEach(v=>v.pause());$('#fin').classList.add('on')}
+function finale(){$('#cap').classList.remove('on');vids.forEach(v=>v.pause());setSeen(epi);
+  if(epi<S.length-1){const n=S[epi+1];$('#nxtNo').textContent=`ตอนที่ ${epi+2} · ${n.part||''}`;$('#nxtT').textContent=n.title;$('#nxt').classList.add('on')}
+  else $('#fin').classList.add('on')}
+$('#nxtGo').addEventListener('click',()=>startPlayer(epi+1));
 function closePlayer(){
   cancelAnimationFrame(raf);aud.pause();vids.forEach(v=>v.pause());
   try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}
