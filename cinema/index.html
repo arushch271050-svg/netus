@@ -101,7 +101,8 @@ html.preview .tag{visibility:hidden}
 .hall.open .cur.r{transform:translateX(82%) scaleX(.35)}
 .valance{position:absolute;left:0;right:0;top:0;height:9%;z-index:6;background:repeating-radial-gradient(ellipse at 50% 0,#1b3266 0 30%,#0c1938 31% 60%) 0 0/8cqw 100%;border-bottom:2px solid var(--ch2);box-shadow:0 8px 20px rgba(0,0,0,.5)}
 .beam{position:absolute;left:50%;bottom:-6%;width:120cqw;height:90%;transform:translateX(-50%);z-index:4;opacity:0;transition:opacity 1.6s;pointer-events:none;
-  background:conic-gradient(from 168deg at 50% 100%,transparent 0deg,rgba(210,220,255,.10) 10deg,rgba(230,235,255,.16) 12deg,rgba(210,220,255,.10) 14deg,transparent 24deg);mix-blend-mode:screen}
+  background:conic-gradient(from 168deg at 50% 100%,transparent 0deg,rgba(210,220,255,.10) 10deg,rgba(230,235,255,.16) 12deg,rgba(210,220,255,.10) 14deg,transparent 24deg)}
+.hall.playing .beam{opacity:0}
 .hall.open .beam{opacity:1}
 .seats{position:absolute;left:-5%;right:-5%;bottom:0;height:22%;z-index:7;display:flex;gap:1.2cqw;align-items:flex-end;justify-content:center;pointer-events:none}
 .seats i{flex:0 0 9cqw;height:72%;border-radius:2.4cqw 2.4cqw 0 0;background:linear-gradient(180deg,#0f1d3d,#050a16);box-shadow:inset 0 2px 0 rgba(224,181,79,.18)}
@@ -406,14 +407,15 @@ else{const FIMG=DATA.film.map((f,i)=>f.photo?src(f.photo):still(i));
   FIMG.forEach((u,i)=>{const im=new Image();im.src=u;im.style.setProperty('--dx',(i%2?-2:2)+'%');im.style.setProperty('--dy',(i%3-1)*1.5+'%');film.appendChild(im)})}
 async function playClip(){try{vid.muted=muted;await vid.play();$('#tapPlay').hidden=true}catch(e){$('#tapPlay').hidden=false}}
 $('#tapPlay').addEventListener('click',playClip);
+$('#scr').addEventListener('click',()=>{if(vid&&started&&vid.paused&&!vid.ended)playClip()});
 $('#openCur').addEventListener('click',async e=>{const b=e.currentTarget;b.classList.add('hide');
   /* ปลดล็อกวิดีโอให้เล่นมีเสียงได้ (มือถือต้องเริ่มจากการแตะ) แล้วหยุดรอไว้ก่อน */
-  if(vid){vid.muted=true;const u=vid.play();u&&u.then(()=>{if(!started){vid.pause();vid.currentTime=0}}).catch(()=>{})}
+  if(vid){vid.muted=muted;const u=vid.play();vid.pause();u&&u.catch(()=>{})}
   SFX.curtain();$('#hall').classList.add('open');setReel(0);fadeTo(vid?.15:.35,1200);
   await wait(1800);$('#scr').classList.add('lit');await wait(900);
   const L=$('#leader');L.classList.add('on','run');for(const n of [3,2,1]){$('#ldN').textContent=n;SFX.tick();await wait(1000)}L.classList.remove('on','run');
   setReel(1);film.classList.add('on');
-  if(vid){aud.pause();started=true;P.style.transition='width .3s linear';try{vid.currentTime=0}catch(e){}await playClip();b.style.display='none';return}
+  if(vid){aud.pause();started=true;$('#hall').classList.add('playing');P.style.transition='width .3s linear';try{vid.currentTime=0}catch(e){}await playClip();b.style.display='none';return}
   fadeTo(.85,1500);const imgs=[...film.querySelectorAll('img')],cap=$('#cap'),per=4600,tot=imgs.length*per;
   P.style.transition=`width ${tot}ms linear`;requestAnimationFrame(()=>P.style.width='100%');
   for(let i=0;i<imgs.length;i++){imgs.forEach((im,k)=>im.classList.toggle('on',k===i));cap.classList.remove('on');await wait(500);cap.textContent=DATA.film[i].cap;cap.classList.add('on');await wait(per-500)}
