@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#070b16">
+<title>โรงหนังของเรา</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Serif+Thai:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b16;--navy:#0e1a33;--navy2:#15274d;--ink:#f1ece2;--mute:rgba(241,236,226,.6);--line:rgba(216,195,160,.16);
+  --ch:#d8c3a0;--ch2:#b39b74;--sil:#c9ccd3;--ease:cubic-bezier(.22,1,.36,1);
+  --serif:"Cormorant Garamond","Noto Serif Thai",serif;--th:"Noto Serif Thai",serif;--sans:"IBM Plex Sans Thai",system-ui,sans-serif;
+  --foil:linear-gradient(110deg,#a8916c 0%,#e9dcc0 22%,#b8a07a 40%,#f4ead6 52%,#a99271 70%,#dccbaa 88%,#b09873 100%)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+body{font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+#stage{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100svh;transform-origin:0 0;container-type:size;overflow:hidden;
+  background:radial-gradient(120% 70% at 50% 0%,#14244a 0%,#0b1430 38%,var(--bg) 75%)}
+html[data-view="desktop"] #stage{width:1440px;height:900px}
+.grain{position:absolute;inset:0;pointer-events:none;z-index:90;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+canvas#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:80}
+.sc{position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(64px + env(safe-area-inset-top)) 6cqw calc(86px + env(safe-area-inset-bottom));
+  opacity:0;visibility:hidden;transform:translateX(5cqw);transition:opacity .7s var(--ease),transform .8s var(--ease),visibility 0s .8s}
+.sc.on{opacity:1;visibility:visible;transform:none;transition:opacity .8s var(--ease) .2s,transform .9s var(--ease) .2s,visibility 0s}
+.sc.gone{transform:translateX(-5cqw)}
+.eyebrow{font:500 12px/1.4 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--ch);text-align:center}
+h2{font:600 clamp(24px,6.4cqmin,46px)/1.3 var(--th);letter-spacing:-.01em;margin:8px 0 6px;text-align:center}
+.sub{color:var(--mute);margin:0;text-align:center;font-size:15px}
+.btn{position:relative;height:52px;padding:0 30px;border-radius:999px;border:1px solid rgba(216,195,160,.45);background:rgba(14,26,51,.55);color:var(--ink);font:500 16px var(--sans);letter-spacing:.02em;cursor:pointer;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.4);transition:transform .18s var(--ease),opacity .4s,border-color .3s}
+.btn:active{transform:scale(.96)}
+.btn.gold{border-color:transparent;background:var(--foil);background-size:200% 100%;color:#1b1407;font-weight:500;animation:sheen 6s linear infinite}
+@keyframes sheen{to{background-position:-200% 0}}
+.btn.hide{opacity:0;pointer-events:none}
+.hint{display:flex;align-items:center;gap:10px;justify-content:center;font:400 14px var(--sans);color:var(--mute);letter-spacing:.04em}
+.hint i{width:5px;height:5px;border-radius:50%;background:var(--ch);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(2);opacity:.3}}
+.top{position:absolute;left:0;right:0;top:0;z-index:70;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 18px 0;pointer-events:none}
+.top>*{pointer-events:auto}
+.tag{padding:4px 12px;border-radius:999px;border:1px solid rgba(216,195,160,.5);color:var(--ch);font:500 12px var(--sans);letter-spacing:.06em}
+html.preview .tag{visibility:hidden}
+.reel{display:flex;gap:7px;opacity:0;transition:opacity .6s}.reel.on{opacity:1}
+.reel i{width:6px;height:6px;border-radius:50%;border:1px solid rgba(216,195,160,.5);transition:all .5s var(--ease)}
+.reel i.on{background:var(--ch);border-color:var(--ch);width:20px;border-radius:4px}
+.mus{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(14,26,51,.6);color:var(--ch);display:grid;place-items:center;visibility:hidden;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.mus.on{visibility:visible}.mus svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.mus .x{display:none}.mus.muted .x{display:block}.mus.muted .w{display:none}
+
+/* ===== 0: ตั๋ว ===== */
+.ticket{position:relative;width:min(84cqw,62cqh,620px);aspect-ratio:2.25;margin:26px 0 22px;display:flex;perspective:1400px;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+.tk{position:relative;height:100%;background:linear-gradient(160deg,#18305e,#10224a 55%,#0c1a3a);overflow:hidden;transform-style:preserve-3d;transition:transform .6s var(--ease)}
+.tk::before{content:"";position:absolute;inset:0;background:radial-gradient(220px circle at var(--x,30%) var(--y,30%),rgba(233,220,192,.22),transparent 70%);pointer-events:none}
+.tk .fr{position:absolute;inset:7%;border:1px solid rgba(216,195,160,.55);pointer-events:none}
+.tk .fr::after{content:"";position:absolute;inset:4px;border:1px solid rgba(216,195,160,.22)}
+.main{flex:1;border-radius:14px 0 0 14px;-webkit-mask:radial-gradient(circle at 100% 0,#0000 14px,#000 14.5px) top/100% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 14px,#000 14.5px) bottom/100% 51% no-repeat;mask:radial-gradient(circle at 100% 0,#0000 14px,#000 14.5px) top/100% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 14px,#000 14.5px) bottom/100% 51% no-repeat}
+.stub{flex:0 0 27%;border-radius:0 14px 14px 0;cursor:grab;touch-action:none;transform-origin:0% 100%;
+  -webkit-mask:radial-gradient(circle at 0 0,#0000 14px,#000 14.5px) top/100% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 14px,#000 14.5px) bottom/100% 51% no-repeat;mask:radial-gradient(circle at 0 0,#0000 14px,#000 14.5px) top/100% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 14px,#000 14.5px) bottom/100% 51% no-repeat}
+.perf{position:absolute;left:73%;top:16px;bottom:16px;width:0;border-left:2px dotted rgba(216,195,160,.45);z-index:3;pointer-events:none;transition:opacity .3s}
+.foil{background:var(--foil);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 7s linear infinite}
+.main .in{position:absolute;inset:12% 9%;display:flex;flex-direction:column;justify-content:center}
+.main .k{font:500 calc(min(84cqw,62cqh,620px)*.022) var(--sans);letter-spacing:.32em;color:var(--ch2)}
+.main .t{font:600 calc(min(84cqw,62cqh,620px)*.068)/1.15 var(--serif);margin:.25em 0 .2em;letter-spacing:-.005em}
+.main .n{font:500 calc(min(84cqw,62cqh,620px)*.03)/1.4 var(--th);color:var(--ink);opacity:.85}
+.main .meta{display:flex;gap:7%;margin-top:6%;font:400 calc(min(84cqw,62cqh,620px)*.021)/1.4 var(--sans);color:var(--mute);letter-spacing:.12em}
+.main .meta b{display:block;font:600 calc(min(84cqw,62cqh,620px)*.03) var(--serif);color:var(--ch);letter-spacing:.04em}
+.stub .in{position:absolute;inset:12% 12%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.stub .ad{font:600 calc(min(84cqw,62cqh,620px)*.034)/1 var(--serif);letter-spacing:.2em;writing-mode:vertical-rl;transform:rotate(180deg)}
+.stub .no{margin-top:10%;font:500 calc(min(84cqw,62cqh,620px)*.02) var(--sans);color:var(--mute);letter-spacing:.2em}
+.stub.torn{transition:transform 1.1s cubic-bezier(.5,0,.75,.6),opacity 1.1s;transform:translate(10cqw,70cqh) rotate(38deg)!important;opacity:0}
+.ticket.ripped .perf{opacity:0}
+.ticket.ripped .tk.main{animation:settle .7s var(--ease)}
+@keyframes settle{30%{transform:rotate(-2deg)}}
+.tear-arrow{position:absolute;right:4%;top:-30px;font:500 12px var(--sans);color:var(--ch);letter-spacing:.16em;display:flex;align-items:center;gap:6px}
+.tear-arrow svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4;animation:nudge 1.4s var(--ease) infinite}
+@keyframes nudge{50%{transform:translateY(5px)}}
+
+/* ===== 1: ม่าน ===== */
+.hall{position:absolute;inset:0;overflow:hidden}
+.scr{position:absolute;left:50%;top:22%;width:min(86cqw,120cqh);aspect-ratio:16/9;transform:translateX(-50%);background:#0a0f1c;box-shadow:0 0 0 1px rgba(216,195,160,.2);overflow:hidden}
+@container (orientation:portrait){.scr{top:24%;width:92cqw;aspect-ratio:4/5}}
+.scr.lit{background:#e9e4da;box-shadow:0 0 120px 10px rgba(200,210,240,.18),0 0 0 1px rgba(216,195,160,.3);transition:background 1.4s,box-shadow 1.4s}
+.cur{position:absolute;top:0;bottom:0;width:51%;z-index:5;transition:transform 2.4s cubic-bezier(.6,0,.2,1);
+  background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 30%,rgba(0,0,0,.45)),repeating-linear-gradient(90deg,#0c1938 0,#1b3266 3.2cqw,#0e1d42 5.4cqw,#09142e 7cqw);box-shadow:inset 0 -30px 40px rgba(0,0,0,.6)}
+.cur.l{left:0;transform-origin:0 0;border-right:1px solid rgba(216,195,160,.35)}
+.cur.r{right:0;transform-origin:100% 0;border-left:1px solid rgba(216,195,160,.35)}
+.cur::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:linear-gradient(180deg,#b39b74,#7d6a4c);opacity:.9}
+.hall.open .cur.l{transform:translateX(-82%) scaleX(.35)}
+.hall.open .cur.r{transform:translateX(82%) scaleX(.35)}
+.valance{position:absolute;left:0;right:0;top:0;height:9%;z-index:6;background:repeating-radial-gradient(ellipse at 50% 0,#1b3266 0 30%,#0c1938 31% 60%) 0 0/8cqw 100%;border-bottom:2px solid var(--ch2);box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.beam{position:absolute;left:50%;bottom:-6%;width:120cqw;height:90%;transform:translateX(-50%);z-index:4;opacity:0;transition:opacity 1.6s;pointer-events:none;
+  background:conic-gradient(from 168deg at 50% 100%,transparent 0deg,rgba(210,220,255,.10) 10deg,rgba(230,235,255,.16) 12deg,rgba(210,220,255,.10) 14deg,transparent 24deg);mix-blend-mode:screen}
+.hall.open .beam{opacity:1}
+.seats{position:absolute;left:-5%;right:-5%;bottom:0;height:22%;z-index:7;display:flex;gap:1.2cqw;align-items:flex-end;justify-content:center;pointer-events:none}
+.seats i{flex:0 0 9cqw;height:72%;border-radius:2.4cqw 2.4cqw 0 0;background:linear-gradient(180deg,#0f1d3d,#050a16);box-shadow:inset 0 2px 0 rgba(216,195,160,.18)}
+.seats i:nth-child(odd){height:66%}
+.dim{position:absolute;inset:0;z-index:3;background:#000;opacity:.0;transition:opacity 2s;pointer-events:none}
+.hall.open .dim{opacity:.35}
+#s1 .cta{position:absolute;left:0;right:0;bottom:calc(84px + env(safe-area-inset-bottom));z-index:9;display:flex;flex-direction:column;align-items:center;gap:12px}
+#s1 .ttl{position:absolute;left:0;right:0;top:calc(60px + env(safe-area-inset-top));z-index:9;transition:opacity .8s}
+.hall.open~.ttl{opacity:0}
+
+/* ===== 2: ฉาย ===== */
+.film{position:absolute;inset:0;opacity:0;transition:opacity .8s}
+.film.on{opacity:1}
+.film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity 1.1s var(--ease),transform 6s linear;filter:sepia(.12) contrast(1.05)}
+.film img.on{opacity:1;transform:scale(1) translate(var(--dx,0),var(--dy,0))}
+.film::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55));pointer-events:none;animation:flick .12s steps(2) infinite}
+@keyframes flick{50%{opacity:.85}}
+.cap{position:absolute;left:6%;right:6%;bottom:7%;z-index:3;text-align:center;font:500 clamp(14px,3.6cqmin,24px)/1.55 var(--th);color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.8);opacity:0;transform:translateY(8px);transition:all .7s var(--ease)}
+.cap.on{opacity:1;transform:none}
+.leader{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:#cfc8bb;opacity:0;pointer-events:none;transition:opacity .4s}
+.leader.on{opacity:1}
+.leader svg{width:58%;height:auto;overflow:visible}
+.leader .sw{fill:none;stroke:rgba(0,0,0,.28);stroke-width:200;stroke-dasharray:629;stroke-dashoffset:629}
+.leader.run .sw{animation:sweep 1s linear infinite}
+@keyframes sweep{to{stroke-dashoffset:0}}
+.leader text{font:600 120px var(--serif);fill:#1b1b1b}
+.endcard{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:#05080f;opacity:0;transition:opacity 1.2s;pointer-events:none}
+.endcard.on{opacity:1}
+.endcard span{font:italic 500 clamp(28px,8cqmin,64px) var(--serif);letter-spacing:.08em}
+.pbar{position:absolute;left:0;bottom:0;height:2px;z-index:6;width:0;background:var(--ch)}
+
+/* ===== 3: บัตรขูด ===== */
+.scratch{position:relative;width:min(82cqw,70cqh*1.55,560px);aspect-ratio:1.55;margin:24px 0 16px;border-radius:18px;overflow:hidden;
+  background:linear-gradient(160deg,#18305e,#0d1d40);box-shadow:0 0 0 1px rgba(216,195,160,.35),0 30px 50px rgba(0,0,0,.5)}
+.scratch .prize{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8%}
+.scratch .prize small{font:500 12px var(--sans);letter-spacing:.3em;color:var(--ch)}
+.scratch .prize b{font:600 clamp(22px,6cqmin,40px)/1.35 var(--th);margin:.3em 0}
+.scratch .prize p{margin:0;color:var(--mute);font-size:14px}
+.scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;transition:opacity .8s}
+.scratch.done canvas{opacity:0;pointer-events:none}
+
+/* ===== 4: ป๊อปคอร์น ===== */
+.pop{position:relative;width:min(88cqw,560px);height:min(56cqh,480px);margin-top:10px}
+.bucket{position:absolute;left:50%;bottom:0;width:min(36cqw,190px);aspect-ratio:.8;transform:translateX(-50%);cursor:pointer;transition:transform .2s var(--ease)}
+.bucket:active{transform:translateX(-50%) scale(.96)}
+.bucket .b{position:absolute;inset:18% 0 0;clip-path:polygon(0 0,100% 0,86% 100%,14% 100%);background:repeating-linear-gradient(90deg,#0f2049 0 14%,#d8c3a0 14% 22%);box-shadow:inset 0 -20px 30px rgba(0,0,0,.4)}
+.bucket .b::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35),transparent 30%,rgba(255,255,255,.12) 55%,rgba(0,0,0,.3))}
+.bucket .rim{position:absolute;left:-3%;right:-3%;top:15%;height:7%;border-radius:4px;background:var(--foil);background-size:200% 100%}
+.bucket .lab{position:absolute;left:50%;top:48%;transform:translateX(-50%);font:600 12px var(--serif);letter-spacing:.3em;color:#0f2049;background:var(--ch);padding:3px 8px;border-radius:2px;white-space:nowrap}
+.kn{position:absolute;width:40px;height:36px;margin:-18px 0 0 -20px;transition:left .9s cubic-bezier(.2,.9,.3,1),top .9s cubic-bezier(.2,1.5,.4,1),transform .9s var(--ease);cursor:pointer;z-index:3}
+.kn svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+.kn.msg{z-index:4}
+.kn:not(.msg){pointer-events:none}
+.kn.msg::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px solid rgba(216,195,160,.7);animation:ring 1.8s ease-out infinite}
+@keyframes ring{from{transform:scale(.6);opacity:1}to{transform:scale(1.4);opacity:0}}
+.kn.read{opacity:.45}.kn.read::after{display:none}
+.note{position:absolute;inset:0;z-index:60;display:grid;place-items:center;background:rgba(3,6,14,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.note:not(.on){pointer-events:none}
+.note.on{opacity:1;visibility:visible;transition:opacity .4s}
+.note .card{width:min(80cqw,380px);padding:34px 28px 26px;border-radius:20px;text-align:center;background:linear-gradient(160deg,#18305e,#0d1d40);box-shadow:0 0 0 1px rgba(216,195,160,.4),0 30px 60px rgba(0,0,0,.6);
+  transform-origin:var(--ox,50%) var(--oy,50%);transform:scale(.2);opacity:0;transition:transform .55s var(--ease),opacity .3s}
+.note.on .card{transform:none;opacity:1}
+.note small{font:500 12px var(--sans);letter-spacing:.3em;color:var(--ch)}
+.note p{font:500 clamp(19px,5cqmin,26px)/1.6 var(--th);margin:12px 0 20px;white-space:pre-line}
+.left{font:400 14px var(--sans);color:var(--mute);margin-top:14px;text-align:center}
+
+/* ===== 5: เครดิต ===== */
+#s5{justify-content:flex-start;padding:0;overflow:hidden}
+.roll{position:absolute;left:0;right:0;top:100%;text-align:center;padding:0 8cqw}
+.roll.go{transition:transform var(--dur,30s) linear;transform:translateY(calc(-100% - 100cqh))}
+.roll h3{font:500 12px var(--sans);letter-spacing:.32em;color:var(--ch);margin:46px 0 8px;text-transform:uppercase}
+.roll p{margin:0;font:500 clamp(20px,5.2cqmin,34px)/1.5 var(--th)}
+.roll .big{font:italic 600 clamp(34px,9cqmin,72px)/1.2 var(--serif);margin-top:10px}
+.fin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:0 8cqw;text-align:center;opacity:0;pointer-events:none;transition:opacity 1.4s}
+.fin.on{opacity:1;pointer-events:auto}
+.fin h2{font-size:clamp(26px,7cqmin,52px)}
+
+/* สลับคอม/มือถือ */
+.device-toggle{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:100;display:flex;gap:2px;padding:4px;border-radius:999px;
+  background:rgba(14,22,42,.6);border:1px solid rgba(243,239,232,.12);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.4)}
+.device-toggle .pill{position:absolute;top:4px;bottom:4px;left:4px;width:52px;border-radius:999px;background:rgba(243,239,232,.1);border:1px solid rgba(243,239,232,.14);transition:transform .45s var(--ease)}
+html[data-view="mobile"] .device-toggle .pill{transform:translateX(54px)}
+.device-toggle button{position:relative;width:52px;height:40px;border:0;border-radius:999px;background:none;color:rgba(243,239,232,.55);display:grid;place-items:center;cursor:pointer;transition:color .3s var(--ease),transform .15s var(--ease)}
+.device-toggle button:active{transform:scale(.94)}
+.device-toggle button[aria-pressed="true"]{color:#f3efe8}
+.device-toggle svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+html.preview .device-toggle{display:none}
+html.preview #s1 .cta{bottom:calc(30px + env(safe-area-inset-bottom))}
+html.preview .sc{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}.sc{transform:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="fx"></canvas>
+  <div class="top"><span class="tag">ตัวอย่าง</span><div class="reel" id="reel"></div>
+    <button class="mus" id="mus" aria-label="เปิด/ปิดเพลง"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></div>
+
+  <!-- 0: ตั๋ว -->
+  <section class="sc on" id="s0">
+    <div class="eyebrow">Tonight only</div>
+    <h2>คุณได้รับบัตรชมภาพยนตร์ 1 ใบ</h2>
+    <div class="ticket" id="ticket">
+      <div class="perf"></div>
+      <div class="tk main"><div class="fr"></div><div class="in">
+        <div class="k">ROOM 14 · PREMIERE</div>
+        <div class="t foil" id="tkTitle"></div>
+        <div class="n" id="tkNames"></div>
+        <div class="meta"><span>DATE<b id="tkDate"></b></span><span>SEAT<b>A1 · A2</b></span><span>TIME<b>20:00</b></span></div>
+      </div></div>
+      <div class="tk stub" id="stub"><div class="fr"></div><div class="in"><div class="ad foil">ADMIT TWO</div><div class="no">No. 0214</div></div>
+      </div>
+      <div class="tear-arrow">ฉีกตรงนี้<svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></div>
+    </div>
+    <div class="hint"><i></i>ลากต้นขั้วตั๋วลง หรือแตะเพื่อฉีก</div>
+  </section>
+
+  <!-- 1: ม่าน + 2: ฉาย (ใช้ห้องเดียวกัน) -->
+  <section class="sc" id="s1">
+    <div class="hall" id="hall">
+      <div class="scr" id="scr"><div class="film" id="film"></div><div class="cap" id="cap"></div>
+        <div class="leader" id="leader"><svg viewBox="-110 -110 220 220"><circle r="100" fill="none" stroke="#222" stroke-width="2"/><circle r="84" fill="none" stroke="#222" stroke-width="1"/><path d="M-110 0H110M0 -110V110" stroke="#222" stroke-width="1"/><circle class="sw" r="100" transform="rotate(-90)"/><text id="ldN" text-anchor="middle" dy="40">3</text></svg></div>
+        <div class="endcard" id="endcard"><span>The End</span></div><div class="pbar" id="pbar"></div></div>
+      <div class="dim"></div><div class="beam"></div>
+      <div class="cur l"></div><div class="cur r"></div><div class="valance"></div>
+      <div class="seats"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="ttl"><div class="eyebrow">Now showing</div><h2 id="hallT"></h2></div>
+    <div class="cta"><button class="btn gold" id="openCur">เปิดม่าน</button><button class="btn hide" id="n2">ไปต่อ</button></div>
+  </section>
+
+  <!-- 3: บัตรขูด -->
+  <section class="sc" id="s3">
+    <div class="eyebrow">Intermission</div>
+    <h2>บัตรลุ้นโชคระหว่างพักครึ่ง</h2>
+    <p class="sub">ใช้นิ้วขูดแถบสีเงินให้ทั่ว</p>
+    <div class="scratch" id="scratch"><div class="prize"><small>YOU WON</small><b id="prize"></b><p id="prizeNote"></p></div><canvas id="sc"></canvas></div>
+    <button class="btn hide" id="n3">ไปต่อ</button>
+  </section>
+
+  <!-- 4: ป๊อปคอร์น -->
+  <section class="sc" id="s4">
+    <div class="eyebrow">Concession</div>
+    <h2>ป๊อปคอร์นถังนี้มีข้อความซ่อนอยู่</h2>
+    <p class="sub" id="popSub">แตะถังป๊อปคอร์น</p>
+    <div class="pop" id="pop"><div class="bucket" id="bucket"><div class="b"><span class="lab">POPCORN</span></div><div class="rim"></div></div></div>
+    <div class="left" id="left"></div>
+    <button class="btn hide" id="n4">ดูเครดิตท้ายเรื่อง</button>
+  </section>
+
+  <!-- 5: เครดิต -->
+  <section class="sc" id="s5">
+    <div class="roll" id="roll"></div>
+    <div class="fin" id="fin"><div class="eyebrow">Thank you for watching</div><h2 id="finT"></h2><p class="sub" id="finS"></p><button class="btn gold" id="again">ดูอีกรอบ</button></div>
+  </section>
+
+  <div class="note" id="note"><div class="card"><small id="noteK"></small><p id="noteP"></p><button class="btn" id="noteX">เก็บไว้</button></div></div>
+  <div class="grain"></div>
+</div>
+<nav class="device-toggle" aria-label="มุมมอง"><span class="pill" aria-hidden="true"></span>
+  <button type="button" data-set="desktop" aria-label="มุมมองคอม" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="4.5" y="5.5" width="15" height="10" rx="1.2"/><path d="M2.5 18.5h19"/><path d="M10.5 18.5l.5-1h2l.5 1"/></svg></button>
+  <button type="button" data-set="mobile" aria-label="มุมมองมือถือ" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="7" y="2.75" width="10" height="18.5" rx="2.4"/><path d="M10.75 5.25h2.5"/><path d="M11.4 18.5h1.2"/></svg></button>
+</nav>
+<audio id="aud" preload="auto" playsinline></audio>
+<script src="../config.js"></script>
+<script>
+(async()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement,stage=$('#stage');
+const PREVIEW=/[?&]preview/.test(location.search),OCODE=(location.search.match(/[?&]o=([\w-]+)/)||[])[1];
+if(PREVIEW||OCODE)root.classList.add('preview');
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ===== มุมมองคอม/มือถือ ===== */
+function fit(){if(root.dataset.view==='desktop'){const s=Math.min(innerWidth/1440,innerHeight/900);stage.style.transform=`translate(${(innerWidth-1440*s)/2}px,${(innerHeight-900*s)/2}px) scale(${s})`}else stage.style.transform='';sizeFx()}
+function setView(v){root.dataset.view=v;root.dataset.fx=v==='desktop'?'pointer':'touch';$$('.device-toggle button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.set===v)));try{localStorage.setItem('view',v)}catch(e){}fit()}
+$$('.device-toggle button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.set)));
+let saved=null;try{saved=localStorage.getItem('view')}catch(e){}
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const scale=()=>root.dataset.view==='desktop'?Math.min(innerWidth/1440,innerHeight/900):1;
+
+/* ===== ข้อมูลตัวอย่าง ===== */
+const DATA={
+  title:'Our Little Forever',to:'ที่รัก',from:'เรา',date:'14.02',
+  film:[
+    {photo:null,cap:'บทแรก: วันที่เราเจอกันครั้งแรก'},
+    {photo:null,cap:'เดตแรกที่คุยกันจนร้านปิด'},
+    {photo:null,cap:'ทริปที่หลงทางทั้งวัน แต่หัวเราะทั้งวัน'},
+    {photo:null,cap:'วันธรรมดาที่มีเธอ ไม่เคยธรรมดาเลย'},
+    {photo:null,cap:'และเรื่องนี้ ยังไม่มีตอนจบ'}],
+  prize:'ดินเนอร์ 1 มื้อ ร้านไหนก็ได้',prizeNote:'ใช้ได้ตลอดไป ไม่มีวันหมดอายุ',
+  pops:['ขอบคุณที่อยู่ข้างกันเสมอ','ยิ้มของเธอคือฉากโปรดของเรา','เป็นนางเอกในทุกเรื่องของเรานะ','รักเธอมากกว่าป๊อปคอร์นทั้งโรง','อยากดูหนังกับเธอไปจนแก่'],
+  credits:'กำกับโดย|ความรัก\nเขียนบทโดย|ทุกวันที่มีกัน\nถ่ายทำที่|ทุกที่ที่เราไปด้วยกัน\nขอบคุณ|ความอดทนของเธอ',
+  end:'ขอบคุณที่ดูหนังเรื่องนี้กับเรา',
+  music:null,musicStart:0
+};
+function applyDraft(d){if(!d)return;['title','to','from','date','prize','prizeNote','credits','end'].forEach(k=>{if(d[k]&&String(d[k]).trim())DATA[k]=d[k]});
+  (d.film||[]).forEach((f,i)=>{if(!DATA.film[i])return;if(f.photo)DATA.film[i].photo=f.photo;if(f.cap&&f.cap.trim())DATA.film[i].cap=f.cap});
+  (d.pops||[]).forEach((p,i)=>{if(p&&p.trim())DATA.pops[i]=p});if(d.music){DATA.music=d.music;DATA.musicStart=+d.musicStart||0}}
+if(PREVIEW){let d=null;try{d=window.parent&&window.parent.__cinemaDraft}catch(e){}applyDraft(d)}
+if(OCODE){let d=false;try{const N=window.NETUS;const r=await fetch(`${N.url}/rest/v1/rpc/get_order`,{method:'POST',headers:{apikey:N.key,Authorization:'Bearer '+N.key,'Content-Type':'application/json'},body:JSON.stringify({p_code:OCODE})});const j=await r.json();d=Array.isArray(j)&&j[0]?j[0].data:false}catch(e){}
+  if(!d){document.body.innerHTML='<div style="position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;font:500 17px \'Noto Serif Thai\',serif;color:#f1ece2;background:#070b16"><p>ลิงก์นี้หมดอายุแล้ว หรือยังไม่เปิดใช้งาน</p></div>';return}
+  applyDraft(d)}
+const pub=p=>/^(https?:|data:|blob:)/.test(p)?p:`${window.NETUS.url}/storage/v1/object/public/media/${p}`;
+const src=b=>typeof b==='string'?pub(b):URL.createObjectURL(b);
+/* ภาพจำลองแบบเฟรมหนัง (วาดเอง) */
+function still(i){const sk=[['#1c3566','#0b1530'],['#3a3355','#121a33'],['#20465a','#0b1a2a'],['#4a3b33','#161a2c'],['#2b2f55','#0a0f22']][i%5];
+  const sh=[`<circle cx="620" cy="250" r="120" fill="#e9dcc0" opacity=".85"/><path d="M0 560 Q300 430 600 520 T1200 480 V800 H0Z" fill="#081022"/>`,
+    `<circle cx="600" cy="360" r="200" fill="#d8c3a0" opacity=".25"/><rect x="460" y="300" width="70" height="200" rx="30" fill="#081022"/><rect x="670" y="290" width="70" height="210" rx="30" fill="#081022"/>`,
+    `<path d="M0 520 L300 300 L520 470 L760 260 L1200 560 V800 H0Z" fill="#081022"/><circle cx="900" cy="180" r="60" fill="#e9dcc0" opacity=".8"/>`,
+    `<rect x="380" y="330" width="440" height="230" rx="12" fill="#081022"/><circle cx="520" cy="280" r="50" fill="#e9dcc0" opacity=".5"/><circle cx="690" cy="280" r="50" fill="#e9dcc0" opacity=".5"/>`,
+    `<path d="M600 520 C 420 400 380 250 500 220 C 560 205 590 250 600 270 C 610 250 640 205 700 220 C 820 250 780 400 600 520Z" fill="#d8c3a0" opacity=".75"/>`][i%5];
+  let st='';for(let k=0;k<60;k++)st+=`<circle cx="${(k*197)%1200}" cy="${(k*73)%330}" r="${1+(k%3)*.7}" fill="#fff" opacity="${.2+(k%5)*.1}"/>`;
+  const s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sk[0]}"/><stop offset="1" stop-color="${sk[1]}"/></linearGradient></defs><rect width="1200" height="800" fill="url(#g)"/>${st}${sh}<text x="600" y="90" text-anchor="middle" font-family="serif" font-size="28" fill="#d8c3a0" opacity=".6" letter-spacing="8">SCENE ${i+1} · ตัวอย่าง</text></svg>`;
+  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)}
+
+/* ===== เสียง ===== */
+let AC=null;const ac=()=>AC||(AC=new (window.AudioContext||window.webkitAudioContext)());
+function noise(t,d,v,type='highpass',f=1000,f2){const a=ac(),b=a.createBuffer(1,Math.max(1,a.sampleRate*d),a.sampleRate),ch=b.getChannelData(0);for(let i=0;i<ch.length;i++)ch[i]=(Math.random()*2-1)*Math.pow(1-i/ch.length,1.5);
+  const s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();fl.type=type;fl.frequency.setValueAtTime(f,a.currentTime+t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,a.currentTime+t+d);g.gain.value=v;s.buffer=b;s.connect(fl).connect(g).connect(a.destination);s.start(a.currentTime+t)}
+function tone(f,t,d,type='sine',v=.12){const a=ac(),o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,a.currentTime+t);g.gain.linearRampToValueAtTime(v,a.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+d);o.connect(g).connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+d+.05)}
+const SFX={tear(){for(let i=0;i<7;i++)noise(i*.035,.05,.28,'bandpass',2200+i*200)},
+  curtain(){noise(0,2.4,.12,'lowpass',300,1400)},
+  tick(){noise(0,.03,.18,'highpass',3000)},
+  scr(){noise(0,.04,.06,'highpass',5000)},
+  pop(){tone(220,0,.08,'triangle',.18);noise(0,.05,.25,'bandpass',900)},
+  chime(){[784,988,1319].forEach((f,i)=>tone(f,i*.09,.9,'sine',.08))},
+  win(){[523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.1,1.2,'sine',.07))}};
+
+/* ===== ประกายเงิน ===== */
+const cv=$('#fx'),cx=cv.getContext('2d');let parts=[],run=false;
+function sizeFx(){const r=stage.getBoundingClientRect(),d=devicePixelRatio;cv.width=stage.clientWidth*d;cv.height=stage.clientHeight*d}
+const toStage=(x,y)=>{const r=stage.getBoundingClientRect(),s=scale();return [(x-r.left)/s,(y-r.top)/s]};
+function sparkle(x,y,n=40,sp=1){for(let i=0;i<n;i++){const a=Math.random()*6.28,v=(1+Math.random()*5)*sp;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.5,l:1,s:1+Math.random()*2.6,c:Math.random()<.5?'233,220,192':'210,216,230'})}if(!run){run=true;requestAnimationFrame(tick)}}
+function tick(){const d=devicePixelRatio;cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.l>0);
+  for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.vx*=.98;p.l-=.012;const s=p.s*d*(1+p.l);cx.fillStyle=`rgba(${p.c},${p.l})`;
+    cx.beginPath();cx.moveTo(p.x*d,p.y*d-s*2);cx.quadraticCurveTo(p.x*d,p.y*d,p.x*d+s*2,p.y*d);cx.quadraticCurveTo(p.x*d,p.y*d,p.x*d,p.y*d+s*2);cx.quadraticCurveTo(p.x*d,p.y*d,p.x*d-s*2,p.y*d);cx.quadraticCurveTo(p.x*d,p.y*d,p.x*d,p.y*d-s*2);cx.fill()}
+  if(parts.length)requestAnimationFrame(tick);else{run=false;cx.clearRect(0,0,cv.width,cv.height)}}
+addEventListener('resize',fit);
+[stage,...$$('.sc')].forEach(el=>el.addEventListener('scroll',()=>{el.scrollTop=0;el.scrollLeft=0}));
+setView(PREVIEW||OCODE?'mobile':(saved||(fine?'desktop':'mobile')));
+
+
+/* ===== ฉาก ===== */
+let cur=0;$('#reel').innerHTML='<i></i>'.repeat(5);
+function go(n){const a=$('#s'+cur),b=$('#s'+n);a.classList.remove('on');a.classList.add('gone');setTimeout(()=>a.classList.remove('gone'),900);b.classList.add('on');cur=n;
+  $('#reel').classList.toggle('on',n>0);const map={1:0,3:2,4:3,5:4};$$('#reel i').forEach((d,i)=>d.classList.toggle('on',i===(map[n]??-1)));}
+const setReel=i=>$$('#reel i').forEach((d,k)=>d.classList.toggle('on',k===i));
+
+/* ===== เพลง ===== */
+const aud=$('#aud');let muted=false;const ST=DATA.music?DATA.musicStart:0;
+aud.src=DATA.music?src(DATA.music):'../media/song.mp3';
+aud.addEventListener('ended',()=>{aud.currentTime=ST;aud.play().catch(()=>{})});
+function music(){$('#mus').classList.add('on');aud.volume=.8;const sk=()=>{try{if(ST)aud.currentTime=ST}catch(e){}};if(aud.readyState>=1)sk();else aud.addEventListener('loadedmetadata',sk,{once:true});aud.play().catch(()=>{})}
+$('#mus').addEventListener('click',()=>{muted=!muted;$('#mus').classList.toggle('muted',muted);aud.muted=muted});
+function fadeTo(v,ms){const s=aud.volume,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/ms);aud.volume=s+(v-s)*k;if(k<1)requestAnimationFrame(f)})(t0)}
+
+/* ===== 0: ตั๋ว ===== */
+$('#tkTitle').textContent=DATA.title;$('#tkNames').textContent=`${DATA.from} & ${DATA.to}`;$('#tkDate').textContent=DATA.date;$('#hallT').textContent=DATA.title;
+const ticket=$('#ticket'),stub=$('#stub');
+ticket.addEventListener('pointermove',e=>{$$('.tk').forEach(t=>{const r=t.getBoundingClientRect();t.style.setProperty('--x',(e.clientX-r.left)/scale()+'px');t.style.setProperty('--y',(e.clientY-r.top)/scale()+'px')});
+  if(root.dataset.fx==='pointer'&&!torn){const r=ticket.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;$$('.tk').forEach(t=>t.style.transform=`rotateY(${dx*8}deg) rotateX(${-dy*8}deg)`)}});
+ticket.addEventListener('pointerleave',()=>{if(!torn)$$('.tk').forEach(t=>t.style.transform='')});
+let torn=false,drag=null;
+stub.addEventListener('pointerdown',e=>{if(torn)return;stub.setPointerCapture(e.pointerId);drag={y:e.clientY,m:0};stub.style.transition='none'});
+stub.addEventListener('pointermove',e=>{if(!drag)return;const dy=Math.max(0,(e.clientY-drag.y)/scale());drag.m=dy;const k=Math.min(dy,80);stub.style.transform=`rotate(${k*.18}deg)`;if(dy>70)tear()});
+stub.addEventListener('pointerup',()=>{if(!drag)return;const m=drag.m;drag=null;if(torn)return;if(m<6)tear();else{stub.style.transition='transform .5s cubic-bezier(.3,1.6,.5,1)';stub.style.transform=''}});
+async function tear(){if(torn)return;torn=true;drag=null;ac().resume&&ac().resume();music();SFX.tear();try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}
+  ticket.classList.add('ripped');stub.style.transition='';stub.style.transform='';stub.classList.add('torn');$('.tear-arrow').style.opacity=0;
+  const r=ticket.getBoundingClientRect();const [x,y]=toStage(r.left+r.width*.73,r.top+r.height/2);sparkle(x,y,50,1.1);
+  await wait(1500);go(1)}
+
+/* ===== 1-2: ม่าน + ฉาย ===== */
+const film=$('#film');const FIMG=DATA.film.map((f,i)=>f.photo?src(f.photo):still(i));
+FIMG.forEach((u,i)=>{const im=new Image();im.src=u;im.style.setProperty('--dx',(i%2?-2:2)+'%');im.style.setProperty('--dy',(i%3-1)*1.5+'%');film.appendChild(im)});
+$('#openCur').addEventListener('click',async e=>{const b=e.currentTarget;b.classList.add('hide');SFX.curtain();$('#hall').classList.add('open');setReel(0);fadeTo(.35,1200);
+  await wait(1800);$('#scr').classList.add('lit');await wait(900);
+  const L=$('#leader');L.classList.add('on','run');for(const n of [3,2,1]){$('#ldN').textContent=n;SFX.tick();await wait(1000)}L.classList.remove('on','run');
+  fadeTo(.85,1500);setReel(1);film.classList.add('on');const imgs=[...film.querySelectorAll('img')],cap=$('#cap'),P=$('#pbar'),per=4600,tot=imgs.length*per;
+  P.style.transition=`width ${tot}ms linear`;requestAnimationFrame(()=>P.style.width='100%');
+  for(let i=0;i<imgs.length;i++){imgs.forEach((im,k)=>im.classList.toggle('on',k===i));cap.classList.remove('on');await wait(500);cap.textContent=DATA.film[i].cap;cap.classList.add('on');await wait(per-500)}
+  cap.classList.remove('on');$('#endcard').classList.add('on');SFX.chime();await wait(1600);$('#n2').classList.remove('hide')});
+$('#n2').addEventListener('click',()=>go(3));
+
+/* ===== 3: บัตรขูด ===== */
+$('#prize').textContent=DATA.prize;$('#prizeNote').textContent=DATA.prizeNote;
+const sc=$('#sc'),sx=sc.getContext('2d',{willReadFrequently:true});let scDone=false,lastS=0,lastP=null;
+function paintFoil(){const w=sc.width=sc.clientWidth*2,h=sc.height=sc.clientHeight*2;if(!w)return;const g=sx.createLinearGradient(0,0,w,h);
+  [['#9aa0ab',0],['#e4e7ec',.25],['#a9aeb8',.45],['#f2f3f6',.55],['#9ea3ad',.75],['#d6d9df',1]].forEach(([c,o])=>g.addColorStop(o,c));sx.globalCompositeOperation='source-over';sx.fillStyle=g;sx.fillRect(0,0,w,h);
+  sx.fillStyle='rgba(60,66,80,.55)';sx.font=`600 ${h*.09}px "Cormorant Garamond",serif`;sx.textAlign='center';sx.fillText('SCRATCH  HERE',w/2,h/2+h*.03);
+  for(let i=0;i<400;i++){sx.fillStyle=`rgba(255,255,255,${Math.random()*.25})`;sx.fillRect(Math.random()*w,Math.random()*h,2,2)}}
+function scratchAt(e){const r=sc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*sc.width,y=(e.clientY-r.top)/r.height*sc.height;
+  sx.globalCompositeOperation='destination-out';sx.lineCap='round';sx.lineWidth=sc.width*.13;sx.beginPath();const L=lastP||[x,y];sx.moveTo(L[0],L[1]);sx.lineTo(x+.1,y);sx.stroke();lastP=[x,y];
+  const t=performance.now();if(t-lastS>60){SFX.scr();lastS=t}}
+let scr=false;
+sc.addEventListener('pointerdown',e=>{if(scDone)return;scr=true;sc.setPointerCapture(e.pointerId);scratchAt(e)});
+sc.addEventListener('pointermove',e=>{if(scr&&!scDone){scratchAt(e);if(Math.random()<.08)check()}});
+sc.addEventListener('pointerup',()=>{scr=false;lastP=null;check()});
+function check(){if(scDone)return;const d=sx.getImageData(0,0,sc.width,sc.height).data;let c=0,n=0;for(let i=3;i<d.length;i+=64){n++;if(d[i]===0)c++}
+  if(c/n>.5){scDone=true;$('#scratch').classList.add('done');SFX.win();const r=$('#scratch').getBoundingClientRect();const [x,y]=toStage(r.left+r.width/2,r.top+r.height/2);sparkle(x,y,80,1.4);$('#n3').classList.remove('hide')}}
+$('#n3').addEventListener('click',()=>go(4));
+new MutationObserver(()=>{if($('#s3').classList.contains('on')&&!scDone)setTimeout(paintFoil,50)}).observe($('#s3'),{attributes:true,attributeFilter:['class']});
+
+/* ===== 4: ป๊อปคอร์น ===== */
+const KSVG='<svg viewBox="0 0 40 36"><g fill="#f4ead6"><circle cx="13" cy="15" r="9"/><circle cx="24" cy="11" r="9"/><circle cx="28" cy="22" r="8"/><circle cx="15" cy="25" r="8"/><circle cx="21" cy="19" r="8"/></g><g fill="#fff" opacity=".7"><circle cx="11" cy="12" r="3"/><circle cx="23" cy="8" r="3"/></g><g fill="#c9a96e" opacity=".55"><circle cx="20" cy="29" r="3"/><circle cx="30" cy="27" r="2.4"/></g></svg>';
+const POS=[[16,26],[50,14],[84,26],[22,56],[78,54]];let popped=false,readN=0;
+$('#left').textContent='';
+$('#bucket').addEventListener('click',async()=>{if(popped)return;popped=true;$('#popSub').textContent='แตะป๊อปคอร์นที่มีวงแหวน เพื่ออ่านข้อความ';
+  const pop=$('#pop'),bk=$('#bucket').getBoundingClientRect(),pr=pop.getBoundingClientRect();
+  for(let i=0;i<16;i++){const k=document.createElement('div');const msg=i<DATA.pops.length;k.className='kn'+(msg?' msg':'');k.innerHTML=KSVG;
+    k.style.left='50%';k.style.top='78%';k.style.transform='scale(.4)';pop.appendChild(k);
+    const p=msg?POS[i]:[8+Math.random()*84,12+Math.random()*52];
+    setTimeout(()=>{k.style.left=p[0]+'%';k.style.top=p[1]+'%';k.style.transform=`scale(${msg?1.25:.7+Math.random()*.4}) rotate(${Math.random()*80-40}deg)`;SFX.pop()},i*110);
+    if(msg)k.addEventListener('click',()=>openNote(k,i));}
+  $('#left').textContent=`เหลืออีก ${DATA.pops.length} ข้อความ`});
+function openNote(k,i){const r=k.getBoundingClientRect(),[x,y]=toStage(r.left+r.width/2,r.top+r.height/2),sw=stage.clientWidth,sh=stage.clientHeight;
+  const c=$('#note .card');c.style.setProperty('--ox',(x-(sw-c.offsetWidth)/2)+'px');c.style.setProperty('--oy',(y-(sh-c.offsetHeight)/2)+'px');
+  $('#noteK').textContent=`ข้อความที่ ${i+1}`;$('#noteP').textContent=DATA.pops[i];$('#note').classList.add('on');SFX.chime();sparkle(x,y,24,.8);
+  if(!k.classList.contains('read')){k.classList.add('read');readN++}
+  $('#left').textContent=readN<DATA.pops.length?`เหลืออีก ${DATA.pops.length-readN} ข้อความ`:'อ่านครบแล้ว';if(readN>=DATA.pops.length)$('#n4').classList.remove('hide')}
+$('#noteX').addEventListener('click',()=>$('#note').classList.remove('on'));
+$('#n4').addEventListener('click',()=>{go(5);credits()});
+
+/* ===== 5: เครดิต ===== */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function credits(){const R=$('#roll');let h=`<h3>${esc(DATA.title)}</h3><p class="big">${esc(DATA.title)}</p><h3>นำแสดงโดย</h3><p>${esc(DATA.from)}</p><p>${esc(DATA.to)}</p>`;
+  DATA.credits.split('\n').filter(l=>l.trim()).forEach(l=>{const [a,b]=l.split('|');h+=b!==undefined?`<h3>${esc(a)}</h3><p>${esc(b)}</p>`:`<p>${esc(a)}</p>`});
+  h+=`<h3>ฉายครั้งแรก</h3><p>${esc(DATA.date)}</p>`;R.innerHTML=h;R.classList.remove('go');void R.offsetWidth;
+  const dur=Math.max(16,R.offsetHeight/48);R.style.setProperty('--dur',dur+'s');R.classList.add('go');
+  setTimeout(()=>{$('#fin').classList.add('on');SFX.win();sparkle(stage.clientWidth/2,stage.clientHeight*.45,90,1.5);fadeTo(.4,3000)},dur*1000-1500)}
+$('#finT').textContent=DATA.end;$('#finS').textContent=`${DATA.from} & ${DATA.to}`;
+$('#again').addEventListener('click',()=>location.reload());
+})();
+</script>
+</body>
+</html>
