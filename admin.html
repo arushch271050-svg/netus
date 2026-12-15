@@ -6,6 +6,12 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0b0b0c">
 <title>Net1ove · หลังบ้าน</title>
+<link rel="manifest" href="admin.webmanifest">
+<link rel="apple-touch-icon" href="media/admin-icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Net1ove">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -76,6 +82,7 @@ input:focus{border-color:rgba(212,42,53,.8)}
   <div id="app" hidden>
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h1>ออเดอร์</h1><button class="btn gh" id="shopQR" type="button">QR หน้าร้าน</button></div><p class="mute">ตรวจงาน เลือกแพ็กเกจ แล้วกดอนุมัติ เพื่อได้การ์ด QR (และลิงก์) ส่งให้ลูกค้า</p>
     <div class="tabs" id="tabs"><button data-f="web" class="on">สั่งจากเว็บ<span class="bd" id="bdWeb"></span></button><button data-f="pending">รอตรวจ</button><button data-f="approved">อนุมัติแล้ว</button><button data-f="rejected">ไม่ผ่าน</button><button data-f="all">ทั้งหมด</button><button data-f="hidden">ซ่อนไว้</button></div>
+    <div class="payqr" id="pushBox"><div style="flex:1"><b style="font-size:15px">แจ้งเตือนเด้งเข้ามือถือ</b><div class="mute" id="pushT">กำลังตรวจ…</div></div><button class="btn gh" id="pushBtn" type="button" hidden>เปิดแจ้งเตือน</button><button class="btn gh" id="pushTest" type="button" hidden>ทดสอบ</button></div>
     <div class="payqr" id="payqr"><img id="pqImg" alt="" hidden><div style="flex:1"><b style="font-size:15px">QR รับเงิน (กสิกร)</b><div class="mute" id="pqT">ลูกค้าเห็นรูปนี้ตอนสั่งซื้อ</div></div><label class="btn gh">เปลี่ยนรูป<input type="file" accept="image/*" id="pqF"></label></div>
     <div id="list"></div>
   </div>
@@ -180,7 +187,7 @@ async function drawShop(){const url=base+'shop/';
   g.save();g.shadowColor='rgba(27,23,20,.18)';g.shadowBlur=40;g.shadowOffsetY=14;g.fillStyle='#fff';rr(g,bx,by,box,box,40);g.fill();g.restore();
   const ox=Math.round(bx+(box-qs)/2),oy=Math.round(by+(box-qs)/2);g.fillStyle='#111';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))g.fillRect(ox+k*cell,oy+r*cell,cell,cell);
   g.fillStyle=INK;g.font='700 52px '+F;g.fillText('สแกนเพื่อดูแบบทั้งหมด',W/2,by+box+110);
-  g.globalAlpha=.6;g.font='500 32px '+F;g.fillText('เลือกแบบที่ชอบ แล้วแคปหน้าจอส่งมาในไลน์',W/2,by+box+165);g.globalAlpha=1;
+  g.globalAlpha=.6;g.font='500 32px '+F;g.fillText('เลือกแบบที่ชอบ กด "สั่งซื้อแบบนี้" สั่งในเว็บได้เลย',W/2,by+box+165);g.globalAlpha=1;
   g.fillStyle=AC;g.font='600 30px '+F;g.fillText(url.replace(/^https?:\/\//,'').replace(/\/$/,''),W/2,H-120);return c}
 $('#shopQR').addEventListener('click',async()=>showQR(await drawShop(),'net1ove-shop-qr.png'));
 async function showQR(c,fname){
@@ -250,7 +257,31 @@ $('#pqF').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)re
   let b=f;try{const bm=await createImageBitmap(f),k=Math.min(1,1400/Math.max(bm.width,bm.height)),c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(bm,0,0,c.width,c.height);b=await new Promise(r=>c.toBlob(r,'image/jpeg',.92))||f}catch(err){}
   const {error}=await sb.storage.from('media').upload(PQ,b,{contentType:'image/jpeg',upsert:true,cacheControl:'60'});e.target.value='';
   if(error){toast(error.message);return}toast('เปลี่ยน QR รับเงินแล้ว');pqShow()});
-const _show=show;show=async function(){await _show();live();pqShow()};
+// ---- แจ้งเตือนเด้งเข้ามือถือ (ซินสั่ง 15 ธ.ค.): Web Push ผ่าน Edge Function notify ----
+const FN=NETUS.url+'/functions/v1/notify';
+const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const b64u=s=>{const p='='.repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0))};
+let swReg=null;
+async function pushState(){const T=$('#pushT'),B=$('#pushBtn'),X=$('#pushTest');B.hidden=X.hidden=true;
+  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){
+    T.textContent=isIOS&&!standalone?'iPhone/iPad: ต้องเปิดหลังบ้านจากไอคอนบนหน้าจอโฮมก่อน (กดปุ่มแชร์ใน Safari → "เพิ่มไปยังหน้าจอโฮม" แล้วเปิดจากไอคอนนั้น ล็อกอินอีกครั้ง)':'เบราว์เซอร์นี้ไม่รองรับแจ้งเตือน';return}
+  try{swReg=await navigator.serviceWorker.register('admin-sw.js',{scope:'./admin.html'})}catch(e){T.textContent='เปิดแจ้งเตือนไม่ได้ ('+e.message+')';return}
+  const sub=await swReg.pushManager.getSubscription();
+  if(Notification.permission==='denied'){T.textContent='เครื่องนี้ปิดแจ้งเตือนของหลังบ้านไว้ ต้องไปเปิดในตั้งค่าของเครื่อง';return}
+  if(sub&&Notification.permission==='granted'){T.textContent='เปิดแล้วในเครื่องนี้ — ออเดอร์/สลิป/ข้อความใหม่จะเด้งขึ้นจอ';X.hidden=false;await saveSub(sub);return}
+  T.textContent='ยังไม่เปิดในเครื่องนี้';B.hidden=false}
+async function saveSub(sub){const j=sub.toJSON();await sb.from('push_subs').upsert({endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,label:navigator.userAgent.slice(0,120)})}
+$('#pushBtn').addEventListener('click',async()=>{const B=$('#pushBtn');B.disabled=true;
+  try{const perm=await Notification.requestPermission();if(perm!=='granted'){toast('ไม่ได้อนุญาตแจ้งเตือน');return}
+    const {key}=await (await fetch(FN)).json();if(!key){toast('ระบบแจ้งเตือนยังไม่พร้อม');return}
+    const sub=await swReg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(key)});
+    await saveSub(sub);toast('เปิดแจ้งเตือนแล้ว');}catch(e){toast('เปิดไม่สำเร็จ: '+e.message)}finally{B.disabled=false;pushState()}});
+$('#pushTest').addEventListener('click',async()=>{const {data}=await sb.auth.getSession();
+  const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+data.session.access_token},body:JSON.stringify({title:'ทดสอบแจ้งเตือน Net1ove',body:'ถ้าเห็นข้อความนี้ แปลว่าใช้ได้แล้ว',tag:'test'})});
+  const j=await r.json().catch(()=>({}));toast(r.ok?`ส่งแล้ว (${j.sent||0} เครื่อง)`:'ส่งไม่สำเร็จ')});
+navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='reload')load()});
+const _show=show;show=async function(){await _show();live();pqShow();pushState()};
 })();
 </script>
 </body>
