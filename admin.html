@@ -55,7 +55,7 @@ input:focus{border-color:rgba(212,42,53,.8)}
 
   <div id="app" hidden>
     <h1>ออเดอร์</h1><p class="mute">ตรวจงาน เลือกแพ็กเกจ แล้วกดอนุมัติ เพื่อได้ลิงก์ส่งให้ลูกค้า</p>
-    <div class="tabs" id="tabs"><button data-f="pending" class="on">รอตรวจ</button><button data-f="approved">อนุมัติแล้ว</button><button data-f="rejected">ไม่ผ่าน</button><button data-f="all">ทั้งหมด</button></div>
+    <div class="tabs" id="tabs"><button data-f="pending" class="on">รอตรวจ</button><button data-f="approved">อนุมัติแล้ว</button><button data-f="rejected">ไม่ผ่าน</button><button data-f="all">ทั้งหมด</button><button data-f="hidden">ซ่อนไว้</button></div>
     <div id="list"></div>
   </div>
 </div>
@@ -88,7 +88,7 @@ async function show(){$('#login').hidden=true;$('#app').hidden=false;$('#out').h
 sb.auth.getSession().then(({data})=>{if(data.session)show()});
 
 async function load(){
-  const {data,error}=await sb.from('orders').select('id,code,created_at,status,plan,approved_at,expires_at,purged_at,contact,data').order('created_at',{ascending:false});
+  const {data,error}=await sb.from('orders').select('id,code,created_at,status,plan,approved_at,expires_at,purged_at,contact,data,hidden').order('created_at',{ascending:false});
   if(error){toast(error.message);return}
   orders=data;render();
 }
@@ -96,15 +96,15 @@ $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 
 function count(d){if(d.tpl==='vip')return `วันเกิด VIP · ${{lover:'แฟน',family:'ครอบครัว',friend:'เพื่อน'}[d.rel]||''} · รูป ${(d.photos||[]).filter(p=>p&&p.photo).length} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='wish')return `วันเกิด · ${{lover:'แฟน',family:'ครอบครัว',friend:'เพื่อน'}[d.rel]||''} · ${d.photo?'มีรูป':'ไม่มีรูป'} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='ocean')return `มหาสมุทร · รูป ${(d.photos||[]).filter(p=>p&&p.photo).length} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='cinema')return `โรงหนัง · ${d.clip?'มีคลิป':'ไม่มีคลิป'} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='gacha'){const p=(d.caps||[]).filter(c=>c.photo).length+(d.booth||[]).filter(Boolean).length;return `กาชาปอง · รูป ${p} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`}const c=(d.stories||[]).reduce((a,s)=>a+(s.clips||[]).filter(Boolean).length,0),p=(d.moments||[]).filter(m=>m.photo).length;return `คลิป ${c} · รูป ${p}`}
 function render(){
-  const L=orders.filter(o=>filter==='all'||o.status===filter);
-  if(!L.length){$('#list').innerHTML='<p class="empty">ยังไม่มีออเดอร์</p>';return}
+  const L=orders.filter(o=>filter==='hidden'?o.hidden:!o.hidden&&(filter==='all'||o.status===filter));
+  if(!L.length){$('#list').innerHTML='<p class="empty">'+(filter==='hidden'?'ไม่มีออเดอร์ที่ซ่อนไว้':'ยังไม่มีออเดอร์')+'</p>';return}
   $('#list').innerHTML=L.map(o=>{const d=o.data||{},no=o.id.slice(0,8).toUpperCase();
     const st={pending:'รอตรวจ',approved:'อนุมัติแล้ว',rejected:'ไม่ผ่าน'}[o.status];
     const exp=o.status==='approved'?(o.plan==='premium'?'พรีเมียม · เก็บถาวร':(o.purged_at?'ลบไฟล์แล้ว':`ปกติ · หมดอายุ ${fmt(o.expires_at)}`)):'';
     return `<div class="card" data-id="${o.id}"><div class="h"><div><b>${esc(d.from)}${d.to?' ถึง '+esc(d.to):''}</b><div class="mute">#${no} · ${fmt(o.created_at)}</div><div class="mute">ติดต่อ: ${esc(o.contact)} · ${count(d)}</div>${exp?`<div class="mute">${exp}</div>`:''}</div><span class="tag ${o.status}">${st}</span></div>
     ${o.status==='approved'?`<div class="link"><input readonly value="${esc(linkOf(o))}"><button class="btn pri" data-a="copy">คัดลอก</button></div>`:''}
     ${o.status==='pending'?`<div class="plan"><label><input type="radio" name="p${o.id}" value="normal" checked>ปกติ · 30 วัน</label><label><input type="radio" name="p${o.id}" value="premium">พรีเมียม · ถาวร</label></div>`:''}
-    <div class="acts"><button class="btn gh" data-a="view">ดูงาน</button>${o.status==='pending'?'<button class="btn pri" data-a="ok">อนุมัติ + ออกลิงก์</button><button class="btn gh" data-a="no">ไม่ผ่าน</button>':''}${o.status!=='pending'?'<button class="btn gh" data-a="back">กลับไปรอตรวจ</button>':''}</div></div>`}).join('');
+    <div class="acts"><button class="btn gh" data-a="view">ดูงาน</button>${o.status==='pending'?'<button class="btn pri" data-a="ok">อนุมัติ + ออกลิงก์</button><button class="btn gh" data-a="no">ไม่ผ่าน</button>':''}${o.status!=='pending'&&!o.hidden?'<button class="btn gh" data-a="back">กลับไปรอตรวจ</button>':''}${o.hidden?'<button class="btn gh" data-a="show">เอากลับมา</button>':(o.status==='approved'?'<button class="btn gh" data-a="hide">ซ่อน</button>':'')}</div></div>`}).join('');
 }
 
 $('#list').addEventListener('click',async e=>{
@@ -115,11 +115,14 @@ $('#list').addEventListener('click',async e=>{
   if(a==='ok'){const plan=card.querySelector('input[type=radio]:checked').value;const now=new Date();patch={status:'approved',plan,approved_at:now.toISOString(),expires_at:plan==='premium'?null:new Date(now.getTime()+30*864e5).toISOString()}}
   if(a==='no')patch={status:'rejected'};
   if(a==='back')patch={status:'pending',approved_at:null,expires_at:null};
+  if(a==='hide')patch={hidden:true};
+  if(a==='show')patch={hidden:false};
   b.disabled=true;
   const {error}=await sb.from('orders').update(patch).eq('id',o.id);
   if(error){toast(error.message);b.disabled=false;return}
   Object.assign(o,patch);
   if(a==='ok'){filter='approved';$$('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.f==='approved'));toast('อนุมัติแล้ว คัดลอกลิงก์ส่งลูกค้าได้เลย')}
+  if(a==='hide')toast('ซ่อนแล้ว ดูได้ที่แท็บ "ซ่อนไว้"');if(a==='show')toast('เอากลับมาแล้ว');
   render();
 });
 })();

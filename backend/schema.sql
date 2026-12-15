@@ -46,3 +46,6 @@ create policy media_anon_upload on storage.objects for insert to anon, authentic
 drop policy if exists media_owner_all on storage.objects;
 create policy media_owner_all on storage.objects for all to authenticated
   using (bucket_id='media') with check (bucket_id='media');
+
+-- 15 ธ.ค. 2026: ซ่อนออเดอร์ในหลังบ้าน (แค่ซ่อน ไม่ลบ ไม่กระทบลิงก์)
+alter table public.orders add column if not exists hidden boolean not null default false;
