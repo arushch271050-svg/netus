@@ -43,6 +43,19 @@ html.preview .tag{visibility:hidden}
 .lock{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:50px 6cqw calc(78px + env(safe-area-inset-bottom));
   background:radial-gradient(ellipse at 50% 30%,rgba(4,20,44,.35),rgba(1,6,15,.78));transition:opacity 1s var(--ease),visibility 0s 1s}
 .lock.off{opacity:0;visibility:hidden}
+.lock:not(.off){transition:opacity 1s var(--ease),visibility 0s}
+.cover{position:absolute;inset:0;z-index:31;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(13cqh + env(safe-area-inset-top)) 6cqw calc(96px + env(safe-area-inset-bottom));cursor:pointer;
+  transition:opacity 1s var(--ease),visibility 0s 1s}
+.cover.off{opacity:0;visibility:hidden;pointer-events:none}
+.cover .t{text-align:center;opacity:0;transform:translateY(14px);animation:cvIn 1.8s var(--ease) .4s forwards}
+.cover h1{margin:6px 0 0;font:italic 500 clamp(44px,13cqmin,104px)/1 var(--it);letter-spacing:-.01em;color:var(--ink);text-shadow:0 0 40px rgba(127,233,255,.35)}
+.cover .t .eyebrow{font-size:clamp(15px,3.6cqmin,20px);color:var(--pearl);letter-spacing:.12em}
+.cover .go{padding:11px 22px;border-radius:999px;font:500 15px var(--sa);opacity:0;animation:cvIn 1.4s var(--ease) 1.6s forwards,breathe 2.8s ease-in-out 3s infinite}
+@keyframes cvIn{to{opacity:1;transform:none}}
+@keyframes breathe{50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 26px rgba(127,233,255,.35)}}
+html.preview .cover{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+.met{position:absolute;left:0;top:0;z-index:3;width:clamp(90px,18cqmin,170px);height:1.5px;border-radius:2px;pointer-events:none;transform-origin:100% 50%;
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(200,235,255,.5) 60%,#fff);filter:drop-shadow(0 0 4px rgba(190,230,255,.9))}
 .lock .to{font:italic 500 clamp(20px,4.4cqmin,26px) var(--it);color:var(--pearl)}
 .dots{display:flex;gap:16px;margin:min(18px,2cqh) 0 min(12px,1.4cqh)}
 .dots i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(127,233,255,.6);transition:background .2s,box-shadow .2s,transform .2s var(--ease)}
@@ -136,7 +149,11 @@ html.preview .device-toggle{display:none}
   <div class="top"><span class="tag">ตัวอย่าง</span><span class="count glass" id="count">ฟองความทรงจำ <b id="cn">0</b>/<span id="ct">12</span></span>
     <button class="mus" id="mus" aria-label="เปิด/ปิดเพลง"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></div>
 
-  <section class="lock" id="lock">
+  <section class="cover" id="cover" role="button" aria-label="แตะเพื่อเปิด">
+    <div class="t"><div class="eyebrow">a message in a bottle</div><h1>Deep Blue Love</h1></div>
+    <div class="go glass">แตะขวดเพื่อเปิดจดหมาย</div>
+  </section>
+  <section class="lock off" id="lock">
     <div class="eyebrow">Deep Blue Love</div>
     <div class="to" id="lockTo"></div>
     <h2>ใส่รหัส 4 หลัก เพื่อดำลงไป</h2>
@@ -260,8 +277,20 @@ const SURF=16;
 const surfG=new THREE.PlaneGeometry(320,320,110,110);surfG.rotateX(-Math.PI/2);
 const surface=new THREE.Mesh(surfG,new THREE.MeshPhongMaterial({color:'#0b2c52',emissive:'#021022',specular:'#dff0ff',shininess:70,flatShading:true,side:THREE.DoubleSide,transparent:true,opacity:.94}));
 surface.position.y=SURF;scene.add(surface);
+/* ขวดจดหมายลอยบนคลื่น */
+const bottle=new THREE.Group();scene.add(bottle);
+{const pr=[[0,0],[.3,0],[.33,.06],[.33,.86],[.28,1.02],[.13,1.18],[.12,1.42],[.145,1.46],[.13,1.5]].map(([x,y])=>new THREE.Vector2(x,y));
+  const glass=new THREE.Mesh(new THREE.LatheGeometry(pr,40),new THREE.MeshPhongMaterial({color:'#a8ecff',emissive:'#0c3550',specular:'#ffffff',shininess:140,transparent:true,opacity:.32,side:THREE.DoubleSide,depthWrite:false}));
+  const rim=new THREE.Mesh(new THREE.LatheGeometry(pr.map(v=>new THREE.Vector2(v.x*1.02,v.y)),40),rimMat('#c8f6ff',0,.9,2.4));
+  const paper=new THREE.Mesh(new THREE.CylinderGeometry(.19,.19,.72,24),new THREE.MeshPhongMaterial({color:'#fff1da',emissive:'#ffcf8a',emissiveIntensity:.35}));paper.position.y=.46;
+  const ribbon=new THREE.Mesh(new THREE.TorusGeometry(.195,.022,8,32),new THREE.MeshBasicMaterial({color:'#e0566f'}));ribbon.rotation.x=Math.PI/2;ribbon.position.y=.46;
+  const cork=new THREE.Mesh(new THREE.CylinderGeometry(.13,.11,.2,16),new THREE.MeshPhongMaterial({color:'#9b6a42',emissive:'#2a160a'}));cork.position.y=1.52;
+  const body=new THREE.Group();body.add(glass,rim,paper,ribbon,cork);body.position.y=-.75;const inner=new THREE.Group();inner.add(body);inner.rotation.z=-1.25;inner.rotation.x=.25;
+  const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:TX_SOFT,color:'#ffd9a8',transparent:true,opacity:.55,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));halo.scale.set(2.4,2.4,1);
+  const glint=new THREE.PointLight('#ffd6a0',1,4,2);glint.position.y=.5;
+  bottle.add(inner,halo,glint);bottle.userData={halo,glint,paper,lift:0};bottle.scale.setScalar(2.6);bottle.position.set(0,SURF+.35,16)}
 const moonGlint=new THREE.DirectionalLight('#cfe4ff',1.1);moonGlint.position.set(0,12,-100);scene.add(moonGlint);
-const moonDisc=new THREE.Sprite(new THREE.SpriteMaterial({map:TX_SOFT,color:'#fff4e0',transparent:true,depthWrite:false,fog:false}));moonDisc.scale.set(26,26,1);moonDisc.position.set(-28,SURF+70,-170);scene.add(moonDisc);
+const moonDisc=new THREE.Sprite(new THREE.SpriteMaterial({map:TX_SOFT,color:'#fff4e0',transparent:true,depthWrite:false,fog:false}));moonDisc.scale.set(26,26,1);moonDisc.position.set(-30,SURF+32,-170);scene.add(moonDisc);
 const moonCore=new THREE.Mesh(new THREE.CircleGeometry(4.2,48),new THREE.MeshBasicMaterial({color:'#fff6e6',fog:false}));moonCore.position.copy(moonDisc.position);scene.add(moonCore);
 const stars=(()=>{const n=500,g=new THREE.BufferGeometry(),p=new Float32Array(n*3);for(let i=0;i<n;i++){p[i*3]=(Math.random()-.5)*400;p[i*3+1]=SURF+12+Math.random()*120;p[i*3+2]=-60-Math.random()*200}
   g.setAttribute('position',new THREE.BufferAttribute(p,3));const pt=new THREE.Points(g,new THREE.PointsMaterial({map:TX_SOFT,size:1.1,color:'#dcecff',transparent:true,opacity:.8,depthWrite:false,fog:false}));scene.add(pt);return pt})();
@@ -365,7 +394,7 @@ cv.addEventListener('wheel',e=>{e.preventDefault();ctl.tr=THREE.MathUtils.clamp(
 
 /* ===== แตะ ===== */
 const ray=new THREE.Raycaster(),mv=new THREE.Vector2();
-let mode='lock',seen=0,clamOpen=false,busy=false;
+let mode='cover',seen=0,clamOpen=false,busy=false;
 function tap(e){if(busy)return;const r=cv.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,cam);
   if(mode==='explore'){const h=ray.intersectObjects(hitOrbs,false)[0];if(h){openCard(h.object.userData.orb,e);return}
     if(ray.intersectObjects(hitClam,false)[0])toast(`เปิดฟองความทรงจำให้ครบก่อนนะ (${seen}/${N})`)}
@@ -418,7 +447,8 @@ function loop(){const dt=Math.min(clock.getDelta(),.05);T+=dt;const now=performa
   /* หิมะทะเล ลอยขึ้นช้าๆ */
   {const p=snow.geometry.attributes.position,s=snow.geometry.userData.sp;for(let i=0;i<p.count;i++){let y=p.getY(i)+s[i]*dt*.18;if(y>SURF-.5)y=-20;p.setY(i,y);p.setX(i,p.getX(i)+Math.sin(T*.3+i)*dt*.04)}p.needsUpdate=true}
   {const p=bubbles.geometry.attributes.position,s=bubbles.geometry.userData.sp;for(let i=0;i<p.count;i++){let y=p.getY(i)+s[i]*dt*1.6;if(y>SURF-.5)y=-6;p.setY(i,y);p.setX(i,p.getX(i)+Math.sin(T*2+i)*dt*.12)}p.needsUpdate=true}
-  {const up=cam.position.y>SURF-9&&(mode==='lock'||mode==='diving');surface.visible=stars.visible=moonDisc.visible=moonCore.visible=up}
+  if(bottle.visible){const u=bottle.userData;bottle.position.y=SURF+.35+Math.sin(T*1.1)*.18+u.lift;bottle.rotation.z=Math.sin(T*.9)*.12;bottle.rotation.x=Math.cos(T*.7)*.08;bottle.rotation.y+=u.lift?dt*1.6:0;u.halo.material.opacity=(.45+Math.sin(T*2)*.15)*(1+u.lift*.6)}
+  {const up=cam.position.y>SURF-9&&(mode==='cover'||mode==='opening'||mode==='lock'||mode==='diving');surface.visible=stars.visible=moonDisc.visible=moonCore.visible=up}
   rays.forEach(m=>{m.material.opacity=.045+Math.sin(T*.6+m.userData.ph)*.03;m.lookAt(cam.position.x,m.position.y,cam.position.z)});
   glowDots.material.opacity=.55+Math.sin(T*1.3)*.25;
   kelp.forEach(l=>{const u=l.userData,p=l.geometry.attributes.position;for(let k=0;k<u.seg;k++){const t=k/(u.seg-1);p.setXYZ(k,u.x+Math.sin(T*.8+u.ph+t*2)*t*.9,-6+t*u.h,u.z+Math.cos(T*.7+u.ph+t*2)*t*.6)}p.needsUpdate=true});
@@ -467,6 +497,7 @@ $('#skip').addEventListener('click',()=>{if(mode!=='lock')return;unlockAudio();m
 
 /* ===== ดำลงไป ===== */
 const sm=t=>t<=0?0:t>=1?1:t*t*(3-2*t),V3=(x,y,z)=>new THREE.Vector3(x,y,z);
+const P_COVER=()=>V3(Math.sin(T*.12)*.6,SURF+2.3+Math.sin(T*.5)*.15,30),L_COVER=V3(0,SURF+1.4,-60);
 const P_LOCK=()=>V3(Math.sin(T*.15)*1.2,SURF+5.5+Math.sin(T*.6)*.25,30),L_LOCK=V3(0,SURF+2,-60);
 async function startDive(){$('#lock').classList.add('off');SFX.whoosh();
   const r0=baseR();ctl.r=ctl.tr=r0;ctl.th=1.5;ctl.ph=1.25;
@@ -485,7 +516,18 @@ async function startDive(){$('#lock').classList.add('off');SFX.whoosh();
   $('#count').classList.add('on');$('#hint3d').classList.add('on');setTimeout(()=>{if(mode==='explore')$('#hint3d').classList.remove('on')},6500)}
 
 /* เริ่ม: ตอนล็อก ลอยอยู่เหนือผิวทะเลตอนกลางคืน เห็นดวงจันทร์ */
-camOverride=()=>{cam.position.copy(P_LOCK());cam.lookAt(L_LOCK);scene.fog.density=.006};
+camOverride=()=>{cam.position.copy(P_COVER());cam.lookAt(L_COVER);scene.fog.density=.006};
+$('#cover').addEventListener('click',async()=>{if(mode!=='cover')return;mode='opening';unlockAudio();SFX.chime();try{navigator.vibrate&&navigator.vibrate(10)}catch(e){}
+  $('#cover').classList.add('off');const u=bottle.userData,t0=performance.now(),D=RM?400:1900,look=new THREE.Vector3();
+  camOverride=()=>{const k=Math.min(1,(performance.now()-t0)/D),e=sm(k);u.lift=Math.sin(Math.min(1,k*1.4)*Math.PI/2)*1.4;bottle.scale.setScalar(2.6*(1-sm((k-.55)/.45)*.999));
+    cam.position.lerpVectors(P_COVER(),P_LOCK(),e);cam.lookAt(look.lerpVectors(L_COVER,L_LOCK,e))};
+  setTimeout(()=>SFX.pop(),D*.3);await wait(D*.6);$('#lock').classList.remove('off');await wait(D*.4);
+  bottle.visible=false;mode='lock';camOverride=()=>{cam.position.copy(P_LOCK());cam.lookAt(L_LOCK);scene.fog.density=.006}});
+/* ดาวตก */
+(function meteor(){setTimeout(meteor,RM?1e9:2200+Math.random()*3800);if(document.hidden||!(mode==='cover'||mode==='lock'||mode==='opening'))return;
+  const w=stage.clientWidth,h=stage.clientHeight,m=document.createElement('i');m.className='met';stage.appendChild(m);
+  const x=w*(.35+Math.random()*.6),y=h*(.03+Math.random()*.22),dx=-(w*.35+Math.random()*w*.25),dy=-dx*.42,a=Math.atan2(dy,dx)*180/Math.PI,L=m.offsetWidth;
+  m.animate([{transform:`translate(${x-L}px,${y}px) rotate(${a}deg) scaleX(.2)`,opacity:0},{opacity:1,offset:.15},{transform:`translate(${x-L+dx}px,${y+dy}px) rotate(${a}deg) scaleX(1)`,opacity:0}],{duration:1100+Math.random()*500,easing:'cubic-bezier(.3,.6,.4,1)'}).onfinish=()=>m.remove()})();
 let saved=null;try{saved=localStorage.getItem('view')}catch(e){}
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 setView(PREVIEW||OCODE||EMBED?'mobile':(saved||(fine?'desktop':'mobile')));
