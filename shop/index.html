@@ -110,6 +110,7 @@ footer{padding:18px 0 110px;color:var(--mute);font-size:13px;display:flex;justif
 
 /* คอม */
 @container (max-width:560px){.tabs{display:flex;align-self:stretch}.tabs button{flex:1 1 auto;min-width:0;padding:0 6px;font-size:12.5px;white-space:nowrap}}
+@container (max-width:560px){.tabs.t4 button{white-space:normal;line-height:1.15;padding:0 4px}}
 @container (max-width:380px){.tabs button{white-space:normal;line-height:1.15;font-size:12px}}
 @container (min-width:900px){
   header{padding:34px 80px 0}
@@ -150,7 +151,7 @@ html[data-view="mobile"] .device-toggle .pill{transform:translateX(54px)}
     <div class="grid">
       <a class="cat main" href="#general" style="--i:0">
         <svg viewBox="0 0 48 48"><path d="M24 38s-13-7.6-13-17a7 7 0 0 1 13-3.6A7 7 0 0 1 37 21c0 9.4-13 17-13 17z"/><path d="M38 7v6M35 10h6M9 33v4M7 35h4"/></svg>
-        <b>ทั่วไป</b><small>Everyday</small><span class="meta">3 แบบ<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <b>ทั่วไป</b><small>Everyday</small><span class="meta">4 แบบ<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       <a class="cat main" href="#birthday" style="--i:1">
         <svg viewBox="0 0 48 48"><path d="M10 40h28M12 40V27h24v13M12 32c3 2 5 2 8 0s5-2 8 0 5 2 8 0"/><path d="M24 27v-6"/><path d="M24 15c-1.8 2-1.8 3.6 0 4.4 1.8-.8 1.8-2.4 0-4.4z"/></svg>
         <b>วันเกิด</b><small>Birthday</small><span class="meta">2 แบบ<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
@@ -172,13 +173,14 @@ html[data-view="mobile"] .device-toggle .pill{transform:translateX(54px)}
   <main class="wrap view" id="general">
     <div class="copy">
       <button type="button" class="back" id="back"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>ทุกโอกาส</button>
-      <div class="eyebrow" id="catE">หมวดทั่วไป · 3 แบบ</div>
+      <div class="eyebrow" id="catE">หมวดทั่วไป · 4 แบบ</div>
       <h1 class="h1s" id="catH">ใช้ได้ทุกโอกาส</h1>
       <p class="lead" id="catL">ทุกแบบใส่รูป ข้อความ และเพลงของคุณเองได้ ลองแตะเล่นในจอได้เลย</p>
       <div class="tabs" role="tablist" id="tabs"><span class="ind" id="ind"></span>
         <button role="tab" data-t="gacha" aria-selected="true">Love Gachapon</button>
         <button role="tab" data-t="cinema" aria-selected="false">Our Little Theater</button>
         <button role="tab" data-t="ocean" aria-selected="false">Deep Blue Love</button>
+        <button role="tab" data-t="bloom" aria-selected="false">Words in Bloom</button>
         <button role="tab" data-t="wish" aria-selected="false">Make a Wish</button>
         <button role="tab" data-t="vip" aria-selected="false">The VIP Night</button>
       </div>
@@ -245,6 +247,20 @@ html[data-view="mobile"] .device-toggle .pill{transform:translateX(54px)}
         <div class="chips"><span>ส่งให้ แฟน / ครอบครัว / เพื่อน</span><span>ชื่อ + อายุบนเค้ก</span><span>รูป 1 รูป + ข้อความ</span><span>การ์ดวันเกิด</span><span>เพลงของคุณ</span></div>
         <a class="full" href="../wish/" target="_blank" rel="noopener">เปิดดูเต็มจอ<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
       </section>
+      <section class="pane" data-p="bloom">
+        <h2>Words in Bloom <span class="sw"><i style="background:#050706"></i><i style="background:#8ff0c2"></i><i style="background:#c9ffe4"></i></span></h2>
+        <p>ช่อดอกไม้ 3 ช่อที่เรียงจากคำว่า "ฉันรักเธอ" กว่า 100 ภาษา ตัวหนังสือเรืองแสงบนพื้นดำ</p>
+        <ol class="steps">
+          <li style="--i:0"><b>01</b>ดึงโบแกะห่อช่อดอกไม้ เพลงของคุณเริ่มเล่น</li>
+          <li style="--i:1"><b>02</b>ช่อก่อตัวจากคำว่ารักทีละคำ ตัวนับคำและภาษาวิ่งขึ้น</li>
+          <li style="--i:2"><b>03</b>ถ่างนิ้วซูมอ่านคำ แตะคำเพื่อดูว่าเป็นภาษาอะไร</li>
+          <li style="--i:3"><b>04</b>ตามหาข้อความของคุณที่ซ่อนเรืองแสงอยู่ในช่อ</li>
+          <li style="--i:4"><b>05</b>เป่าหรือปัดนิ้ว ให้กลีบตัวหนังสือปลิวไปเป็นช่อถัดไป</li>
+          <li style="--i:5"><b>06</b>3 ช่อรวมในแจกัน การ์ดพิมพ์ทีละตัว บันทึกเป็นวอลเปเปอร์ได้</li>
+        </ol>
+        <div class="chips"><span>เลือก 3 ช่อ จาก 8 แบบ</span><span>ข้อความซ่อนในช่อ</span><span>การ์ดในแจกัน</span><span>เพลงของคุณ</span></div>
+        <a class="full" href="../bloom/" target="_blank" rel="noopener">เปิดดูเต็มจอ<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      </section>
       <section class="pane" data-p="vip">
         <h2>The VIP Night <span class="sw"><i style="background:#0a0908"></i><i style="background:#d4af6a"></i><i style="background:#f1dca4"></i></span></h2>
         <p>ปาร์ตี้วันเกิดดำทองสุดหรู ส่งให้แฟน ครอบครัว หรือเพื่อนก็ได้ คำในเว็บเปลี่ยนตามคนที่เลือก</p>
@@ -271,7 +287,7 @@ html[data-view="mobile"] .device-toggle .pill{transform:translateX(54px)}
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const root=document.documentElement,stage=$('#stage'),vp=$('#viewport');
-const SRC={gacha:'../gacha/index.html',cinema:'../cinema/index.html?embed=1',ocean:'../ocean/index.html?embed=1',wish:'../wish/index.html?embed=1',vip:'../vip/index.html?embed=1'};
+const SRC={gacha:'../gacha/index.html',cinema:'../cinema/index.html?embed=1',ocean:'../ocean/index.html?embed=1',wish:'../wish/index.html?embed=1',vip:'../vip/index.html?embed=1',bloom:'../bloom/index.html?embed=1'};
 
 /* สลับคอม/มือถือ */
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;let saved=null;try{saved=localStorage.getItem('shop-view')}catch(e){}
@@ -302,7 +318,7 @@ show.addEventListener('pointermove',e=>{if(root.dataset.fx!=='pointer')return;co
 show.addEventListener('pointerleave',()=>{phone.style.setProperty('--ry','0deg');phone.style.setProperty('--rx','0deg')});
 
 /* หมวด: #general #birthday ... ไม่มี hash = หน้าเลือกหมวด (ปุ่มย้อนกลับของเบราว์เซอร์ใช้ได้) */
-const CATS={general:{e:'หมวดทั่วไป · 3 แบบ',h:'ใช้ได้ทุกโอกาส',l:'ทุกแบบใส่รูป ข้อความ และเพลงของคุณเองได้ ลองแตะเล่นในจอได้เลย',t:['gacha','cinema','ocean']},
+const CATS={general:{e:'หมวดทั่วไป · 4 แบบ',h:'ใช้ได้ทุกโอกาส',l:'ทุกแบบใส่รูป ข้อความ และเพลงของคุณเองได้ ลองแตะเล่นในจอได้เลย',t:['gacha','cinema','ocean','bloom']},
   birthday:{e:'หมวดวันเกิด · 2 แบบ',h:'เค้กวันเกิดให้คนพิเศษ',l:'ส่งให้แฟน ครอบครัว หรือเพื่อนก็ได้ ใส่ชื่อ อายุ รูป และเพลงเอง ลองแตะเล่นในจอได้เลย',t:['wish','vip']}};
 const cats=$('#cats'),gen=$('#general');let cur=null,curC=null;
 function route(){const h=location.hash.slice(1),c=CATS[h]?h:null;const nx=c?gen:cats;if(nx===cur&&c===curC)return;
@@ -310,7 +326,7 @@ function route(){const h=location.hash.slice(1),c=CATS[h]?h:null;const nx=c?gen:
   if(cur&&cur!==nx&&nx.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)nx.animate([{opacity:0,transform:`translateX(${fwd?28:-28}px)`},{opacity:1,transform:'none'}],{duration:520,easing:'cubic-bezier(.22,1,.36,1)'});
   if(cur)scrollTo(0,0);cur=nx;
   if(c&&c!==curC){curC=c;const C=CATS[c];$('#catE').textContent=C.e;$('#catH').textContent=C.h;$('#catL').textContent=C.l;
-    $$('.tabs button').forEach(b=>{const on=C.t.includes(b.dataset.t);b.hidden=!on;b.classList.toggle('new',on&&b.dataset.t!==C.t[0]&&!tapped.has(b.dataset.t));b.style.setProperty('--d',(C.t.indexOf(b.dataset.t)*.35)+'s')});
+    $('#tabs').classList.toggle('t4',C.t.length>3);$$('.tabs button').forEach(b=>{const on=C.t.includes(b.dataset.t);b.hidden=!on;b.classList.toggle('new',on&&b.dataset.t!==C.t[0]&&!tapped.has(b.dataset.t));b.style.setProperty('--d',(C.t.indexOf(b.dataset.t)*.35)+'s')});
     pick(C.t[0],true)}
   if(c){fitPhone();moveInd()}
   fit()}
