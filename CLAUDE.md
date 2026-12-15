@@ -19,7 +19,7 @@
   แล้ว Claude ต้อง: อัปเดตไฟล์นี้ให้ครบ → push → ส่งข้อความสั้นๆ ให้บังก๊อปไปพิมพ์ในห้องใหม่
 - ข้อความสำหรับห้องใหม่ (ก๊อปไปใช้ได้เลย):
   ```
-  งานนี้คือเว็บ NetUs ใน repo arushch271050-svg/netus
+  งานนี้คือเว็บ NetUs ใน repo net1ove/netus
   ให้ใช้ branch claude/surprise-website-for-partner-gvgzj4 (เว็บจริงรันจาก branch นี้)
   ก่อนทำอะไร อ่านไฟล์ CLAUDE.md ใน branch นั้นให้จบ แล้วทำตามกฎในนั้นทุกข้อ
   อ่านเสร็จแล้วสรุปสั้นๆ ว่าเข้าใจอะไรบ้าง แล้วรอคำสั่ง
@@ -72,13 +72,13 @@
 | `backend/purge-function.ts` | โค้ด Edge Function ลบไฟล์อัตโนมัติ (สำเนาไว้ดู) |
 
 **ลิงก์:**
-- เทมเพลตตัวอย่าง: https://arushch271050-svg.github.io/netus/
-- ฟอร์มลูกค้า: https://arushch271050-svg.github.io/netus/form.html
-- หลังบ้าน: https://arushch271050-svg.github.io/netus/admin.html
-- ลิงก์ของแฟน: `https://arushch271050-svg.github.io/netus/?o=<code>`
+- เทมเพลตตัวอย่าง: https://net1ove.github.io/netus/
+- ฟอร์มลูกค้า: https://net1ove.github.io/netus/form.html
+- หลังบ้าน: https://net1ove.github.io/netus/admin.html
+- ลิงก์ของแฟน: `https://net1ove.github.io/netus/?o=<code>`
 
 **Hosting:** GitHub Pages จาก branch `claude/surprise-website-for-partner-gvgzj4` โฟลเดอร์ root
-- push แล้วรอ build: `gh api "repos/arushch271050-svg/netus/actions/runs?per_page=1"` จนได้ `completed success`
+- push แล้วรอ build: `gh api "repos/net1ove/netus/actions/runs?per_page=1"` จนได้ `completed success`
 - จาก sandbox เปิด `*.github.io` ไม่ได้ → ให้บังเปิดเช็กเอง
 
 ## 4. ดีไซน์ (บังเลือกแล้ว ห้ามเปลี่ยนเองจนกว่าจะสั่ง)
@@ -230,7 +230,7 @@
 - ⚠️ ใน storage มีออเดอร์จริง gacha 1 อัน (0d3a6887…, approved 14 ธ.ค.) — ไม่ใช่ของทดสอบ ห้ามลบ
 
 ## 12. หน้าร้านรวมเทมเพลต (`shop/`) — ซินสั่ง 14 ธ.ค. 2026
-- ลิงก์: https://arushch271050-svg.github.io/netus/shop/ (ไม่ได้วางที่ root เพราะ root คือเทมเพลต NetUs แรก ลิงก์ `?o=` เดิมจะพัง)
+- ลิงก์: https://net1ove.github.io/netus/shop/ (ไม่ได้วางที่ root เพราะ root คือเทมเพลต NetUs แรก ลิงก์ `?o=` เดิมจะพัง)
 - ซินเลือก: โชว์แค่ **ตู้กาชาปอง + โรงหนัง** (15 ธ.ค. เพิ่ม Deep Blue Love เป็นแท็บที่ 3) (ไม่โชว์ NetUs แอปดูหนัง) · **ยังไม่ใส่ปุ่มสั่ง/ช่องทางติดต่อ** · **ยังไม่ใส่ราคา**
 - ดีไซน์ตามสกิล luxury-web: พื้นครีม `#f3efe8` ตัวหนังสือ `#1b1714` สีเน้นไวน์ `#7a1f2b` · Noto Serif Thai + IBM Plex Sans Thai + Cormorant (ตัวเลข)
 - ของพระเอก = โทรศัพท์ที่เล่นเทมเพลตจริงในจอ (iframe `<tpl>/index.html?preview=1` ขนาด 390×844 ย่อให้พอดี แตะเล่นได้) · แท็บสลับแบบ (ตัวชี้เลื่อน) โทรศัพท์หมุนนิดตอนสลับ · เอียงตามเมาส์ในโหมดคอม
@@ -305,3 +305,11 @@
 - `#stage` ใช้ `overflow:clip` + รีเซ็ต scroll (เคยเจอ: เบราว์เซอร์เลื่อนกล่องเวทีตอนโฟกัส/คลิก ทำให้ฉากมืดกับลูกโป่งเลื่อน)
 - ตรวจแล้ว 15 ธ.ค.: เล่นจบทุกฉาก 390×844, 1000×583 (iPad), 1440×900 และโหมดคอมบนมือถือ ไม่มี error · ส่งจริง (เลือก "เพื่อน" อายุ 21) → admin → อนุมัติ → ลิงก์: คำเปลี่ยนตามผู้รับ เพลงเริ่มจากวินาทีที่ตั้ง รูปในลูกโป่งขึ้น · `?o=nope` ขึ้นหมดอายุ → ลบออเดอร์ทดสอบแล้ว · ยังไม่ได้ลองบน iPhone จริง
 - หน้าร้าน: การ์ดหมวด "วันเกิด" เปิดแล้ว (1 แบบ) → `shop/#birthday` · ในหน้าร้านโค้ดหมวดอยู่ใน `CATS` (shop/index.html) เพิ่มหมวด = เพิ่มใน CATS + เปลี่ยนการ์ด `.cat.soon` เป็น `<a class="cat main" href="#ชื่อหมวด">`
+
+## 15. เปลี่ยนชื่อบัญชี GitHub เป็น `net1ove` (บังสั่ง 15 ธ.ค. 2026)
+- บังอยากเอา "arushch271050-svg" ออกจากลิงก์ → เปลี่ยนชื่อบัญชี GitHub เอง (ชื่อ netus, netlove ไม่ว่าง → ได้ **net1ove** = เลข 1 แทนตัว l)
+- ลิงก์ใหม่ทั้งหมด `https://net1ove.github.io/netus/...` · repo `net1ove/netus` · **ลิงก์เก่า arushch271050-svg.github.io ถือว่าใช้ไม่ได้** (บังบอกว่ายังไม่เคยส่งลิงก์ให้ลูกค้า)
+- ตัวอย่างในหน้าร้านไม่กระทบ (โหลดออเดอร์ด้วยรหัสจาก Supabase) · ในโค้ดไม่มีชื่อบัญชีเขียนไว้
+- **ห้องใหม่ต้องเปิดด้วย repo `net1ove/netus`** (เซสชันเก่าที่ผูก arushch271050-svg/netus เช็ก build/Pages ผ่าน gh api ไม่ได้แล้ว)
+- เคยดู Vercel: แพ็กฟรี (Hobby) ห้ามใช้เชิงพาณิชย์ (ข้อ 4 ของเงื่อนไข Vercel) → ไม่ได้ใช้ · environment "สร้างเว็ปแฟน" เพิ่ม host `vercel.com` ไว้แล้ว (ไว้อ่านเอกสาร)
+- ⚠️ หลังเปลี่ยนชื่อ Pages ต้องให้บังเปิดเช็กเองว่า net1ove.github.io/netus/ ขึ้น (sandbox เปิด github.io ไม่ได้)
