@@ -143,6 +143,9 @@ html[data-fx="pointer"] .cat.main:hover .meta svg{transform:translateX(3px)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
 .chips span{font:400 13px var(--sa);padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.6)}
 .full{display:inline-flex;align-items:center;gap:10px;margin-top:22px;height:50px;padding:0 24px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font:500 15px var(--sa);transition:transform .15s var(--ease),background .3s var(--ease),color .3s var(--ease)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.acts .full{margin-top:0}
+.buy{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 24px;border-radius:999px;background:#c22b3d;color:#fff8ec;text-decoration:none;font:600 15px var(--sa);box-shadow:0 10px 24px -12px rgba(194,43,61,.75);transition:transform .15s var(--ease)}
+.buy:active{transform:scale(.96)}.buy svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .full:active{transform:scale(.96)}
 .full svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}
 html[data-fx="pointer"] .full:hover{background:var(--gold);color:#2a1a0e}
@@ -366,7 +369,7 @@ html.intro .device-toggle,html.intro .snd{opacity:0;pointer-events:none}
           <li style="--i:5"><b>06</b>จดหมาย แล้วปิดท้ายด้วยคำถามที่กด "ไม่" ไม่ได้</li>
         </ol>
         <div class="chips"><span>รูป 9 รูป</span><span>หัวข้อ + ข้อความ 5 อัน</span><span>จดหมาย</span><span>คำถามสุดท้าย</span><span>เพลงของคุณ</span></div>
-        <a class="full" href="../gacha/" target="_blank" rel="noopener">เปิดดูเต็มจอ<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        <div class="acts"><a class="buy" href="../order.html?tpl=gacha">สั่งซื้อแบบนี้<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="full" href="../gacha/" target="_blank" rel="noopener">เปิดดูเต็มจอ<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
       </section>
       <section class="pane" data-p="cinema">
         <h2>Our Little Theater <span class="sw"><i style="background:#0e1a33"></i><i style="background:#e0b54f"></i><i style="background:#f1ece2"></i></span></h2>
@@ -379,7 +382,7 @@ html.intro .device-toggle,html.intro .snd{opacity:0;pointer-events:none}
           <li style="--i:4"><b>05</b>เครดิตท้ายเรื่อง ชื่อคุณสองคนเป็นนักแสดงนำ</li>
         </ol>
         <div class="chips"><span>คลิปหนังสั้น 1 คลิป</span><span>ของขวัญในบัตรขูด</span><span>ข้อความ 5 อัน</span><span>เครดิต</span><span>เพลงของคุณ</span></div>
-        <a class="full" href="../cinema/" target="_blank" rel="noopener">เปิดดูเต็มจอ<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        <div class="acts"><a class="buy" href="../order.html?tpl=cinema">สั่งซื้อแบบนี้<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="full" href="../cinema/" target="_blank" rel="noopener">เปิดดูเต็มจอ<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
       </section>
       <section class="pane" data-p="ocean">
         <h2>Deep Blue Love <span class="sw"><i style="background:#01060f"></i><i style="background:#7fe9ff"></i><i style="background:#ffd6e7"></i></span></h2>
@@ -393,7 +396,7 @@ html.intro .device-toggle,html.intro .snd{opacity:0;pointer-events:none}
           <li style="--i:5"><b>06</b>ฝูงปลาเรืองแสงว่ายเป็นรูปหัวใจ</li>
         </ol>
         <div class="chips"><span>รหัส 4 หลัก + คำใบ้</span><span>รูป 12 รูป + ข้อความ</span><span>จดหมาย</span><span>ข้อความตอนจบ</span><span>เพลงของคุณ</span></div>
-        <a class="full" href="../ocean/" target="_blank" rel="noopener">เปิดดูเต็มจอ<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        <div class="acts"><a class="buy" href="../order.html?tpl=ocean">สั่งซื้อแบบนี้<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="full" href="../ocean/" target="_blank" rel="noopener">เปิดดูเต็มจอ<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
       </section>
       <section class="pane" data-p="wish">
         <h2>Make a Wish <span class="sw"><i style="background:#5b3a2e"></i><i style="background:#f6b3c3"></i><i style="background:#e8637d"></i></span></h2>
@@ -406,7 +409,7 @@ html.intro .device-toggle,html.intro .snd{opacity:0;pointer-events:none}
           <li style="--i:4"><b>05</b>เปิดกล่องเค้ก เจอการ์ดวันเกิด</li>
         </ol>
         <div class="chips"><span>ส่งให้ แฟน / ครอบครัว / เพื่อน</span><span>ชื่อ + อายุบนเค้ก</span><span>รูป 1 รูป + ข้อความ</span><span>การ์ดวันเกิด</span><span>เพลงของคุณ</span></div>
-        <a class="full" href="../wish/" target="_blank" rel="noopener">เปิดดูเต็มจอ<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        <div class="acts"><a class="buy" href="../order.html?tpl=wish">สั่งซื้อแบบนี้<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="full" href="../wish/" target="_blank" rel="noopener">เปิดดูเต็มจอ<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
       </section>
       <section class="pane" data-p="bloom">
         <h2>Words in Bloom <span class="sw"><i style="background:#050706"></i><i style="background:#8ff0c2"></i><i style="background:#c9ffe4"></i></span></h2>
@@ -419,7 +422,7 @@ html.intro .device-toggle,html.intro .snd{opacity:0;pointer-events:none}
           <li style="--i:4"><b>05</b>3 ช่อรวมในแจกัน การ์ดมีข้อความของคุณ บันทึกเป็นวอลเปเปอร์ได้</li>
         </ol>
         <div class="chips"><span>เลือก 3 ช่อ จาก 8 แบบ</span><span>หมุนดู 3D</span><span>ข้อความ + การ์ดในแจกัน</span><span>เพลงของคุณ</span></div>
-        <a class="full" href="../bloom/" target="_blank" rel="noopener">เปิดดูเต็มจอ<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        <div class="acts"><a class="buy" href="../order.html?tpl=bloom">สั่งซื้อแบบนี้<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="full" href="../bloom/" target="_blank" rel="noopener">เปิดดูเต็มจอ<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
       </section>
       <section class="pane" data-p="vip">
         <h2>The VIP Night <span class="sw"><i style="background:#0a0908"></i><i style="background:#d4af6a"></i><i style="background:#f1dca4"></i></span></h2>
@@ -432,7 +435,7 @@ html.intro .device-toggle,html.intro .snd{opacity:0;pointer-events:none}
           <li style="--i:4"><b>05</b>การ์ดอวยพรพิมพ์ทีละตัว</li>
         </ol>
         <div class="chips"><span>ส่งให้ แฟน / ครอบครัว / เพื่อน</span><span>ชื่อ + อายุ</span><span>รูป 5 รูป + ข้อความ</span><span>การ์ดอวยพร</span><span>เพลงของคุณ</span></div>
-        <a class="full" href="../vip/" target="_blank" rel="noopener">เปิดดูเต็มจอ<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+        <div class="acts"><a class="buy" href="../order.html?tpl=vip">สั่งซื้อแบบนี้<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="full" href="../vip/" target="_blank" rel="noopener">เปิดดูเต็มจอ<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
       </section>
     </div>
   </main>
@@ -592,7 +595,7 @@ function openCat(a){if(opening)return;opening=true;a.classList.add('open');play(
 $$('.cat.soon').forEach(d=>d.addEventListener('click',()=>{play('tick');buzz([8,40,8]);if(d.animate&&!RM)d.animate([{transform:'rotate(0)'},{transform:'rotate(-3.5deg)'},{transform:'rotate(3deg)'},{transform:'rotate(-2deg)'},{transform:'rotate(1deg)'},{transform:'rotate(0)'}],{duration:460,easing:'ease-out'})}));
 $$('.tabs button').forEach((b,i)=>b.addEventListener('click',()=>play('pluck',i)));
 $('#back').addEventListener('click',()=>play('back'));
-$$('.full').forEach(a=>a.addEventListener('click',()=>play('soft')));
+$$('.full,.buy').forEach(a=>a.addEventListener('click',()=>play('soft')));
 $$('.device-toggle button').forEach(b=>b.addEventListener('click',()=>play('soft')));
 
 /* --- หน้าแรก: บ้านคริสต์มาส แตะประตู → ประตูเปิด แสงอุ่นส่องออกมา → ซูมเข้าร้าน (เพลงเริ่มจากการแตะนี้) --- */

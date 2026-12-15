@@ -139,6 +139,9 @@ const PH={lover:{letter:'สุขสันต์วันเกิดนะ ค
   friend:{letter:'สุขสันต์วันเกิดนะเพื่อน ขอบคุณที่อยู่ด้วยกันทั้งวันที่ดีและวันที่แย่…',end:'ปีนี้ต้องปังกว่าเดิม ขอบคุณที่เป็นเพื่อนกันนะ'}};
 const files={};const KEY='vip-draft';
 const V=n=>{const e=$(`[name="${n}"]:checked`)||$(`[name="${n}"]`);return e?e.value:''};
+/* สั่งซื้อในเว็บ (ซินสั่ง 15 ธ.ค.): เปิดจากหน้าออเดอร์ ?order=<id>&t=<token> → ส่งเข้าออเดอร์ที่จ่ายแล้ว ไม่ต้องกรอกไลน์/เบอร์ */
+const WO=(()=>{const q=new URLSearchParams(location.search),o=q.get('order'),t=q.get('t'),R=/^[0-9a-f-]{36}$/i;return o&&t&&R.test(o)&&R.test(t)?{o,t}:null})();
+if(WO){const c=document.querySelector('[name="contact"]'),l=c&&c.closest('label');if(l)l.style.display='none'}
 const rel=()=>($('[name="rel"]:checked')||{}).value||'lover';
 function setPH(){const p=PH[rel()];$('#letter').placeholder=p.letter;$('#end').placeholder=p.end}
 function secs(t){t=String(t||'').trim();if(!t)return 0;const p=t.split(/[:.]/).map(Number);if(p.some(isNaN))return 0;return p.length>1?p[0]*60+p[1]:p[0]}
@@ -184,11 +187,11 @@ const sh=(t,p,pct)=>{if(t!=null)$('#shT').textContent=t;if(p!=null)$('#shP').tex
 let sending=false;
 async function send(){
   if(sending)return;
-  const miss=[];if(!V('to').trim())miss.push('ชื่อคนเกิด');if(!V('from').trim())miss.push('ชื่อคุณ');if(!V('contact').trim())miss.push('ไลน์ หรือเบอร์ของคุณ');
+  const miss=[];if(!V('to').trim())miss.push('ชื่อคนเกิด');if(!V('from').trim())miss.push('ชื่อคุณ');if(!WO&&!V('contact').trim())miss.push('ไลน์ หรือเบอร์ของคุณ');
   if(miss.length){toast('ยังไม่ได้กรอก: '+miss.join(', '));return}
   sending=true;$('#sheet').classList.add('on');$('#shDone').hidden=true;$('#shErr').hidden=true;$('#shE').textContent='กำลังส่ง';
   const d=collect();
-  const id=(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)}));
+  const id=WO?WO.o:(crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c==='x'?r:(r&3|8)).toString(16)}));
   const jobs=[];
   d.photos.forEach((p,i)=>{if(p.photo)jobs.push({f:p.photo,k:'i',name:'p'+i,set:x=>{p.photo=x}})});
   if(d.music)jobs.push({f:d.music,k:'a',name:'song',set:x=>{d.music=x}});
@@ -199,15 +202,15 @@ async function send(){
         ext=blob.type==='audio/mp4'?'m4a':((j.f.name.split('.').pop()||'mp4').toLowerCase())}
       else{blob=await shrinkImage(j.f);ext=blob.type==='image/jpeg'?'jpg':((j.f.name.split('.').pop()||'jpg').toLowerCase())}
       sh(`ส่งไฟล์ ${n}/${jobs.length}`,'อย่าปิดหน้านี้ระหว่างส่ง',(n-.4)/jobs.length);
-      const path=`orders/${id}/${j.name}.${ext}`;
+      const path=`orders/${id}/${j.name}${WO?'-'+Date.now().toString(36):''}.${ext}`;
       const {error}=await sb.storage.from('media').upload(path,blob,{contentType:blob.type||j.f.type,upsert:false});
       if(error)throw new Error(/size|large|exceed/i.test(error.message)?`ไฟล์ ${j.f.name} ใหญ่เกินที่ระบบรับได้`:error.message);
       j.set(path)}
     sh('สร้างออเดอร์','เกือบเสร็จแล้ว',1);
     const data=JSON.parse(JSON.stringify(d,(k,v)=>v instanceof Blob?null:v));
-    const {data:no,error}=await sb.rpc('submit_order',{p_id:id,p_data:data,p_contact:V('contact')});
+    const {data:no,error}=await (WO?sb.rpc('submit_paid',{p_id:id,p_token:WO.t,p_data:data}):sb.rpc('submit_order',{p_id:id,p_data:data,p_contact:V('contact')}));
     if(error)throw new Error(error.message);
-    $('#shE').textContent='ส่งแล้ว';sh('ร้านได้รับแล้ว','เลขออเดอร์ของคุณ',1);$('#shCode').textContent=String(no).toUpperCase();$('#shDone').hidden=false;
+    $('#shE').textContent='ส่งแล้ว';sh('ร้านได้รับแล้ว','เลขออเดอร์ของคุณ',1);$('#shCode').textContent=String(no).toUpperCase();if(WO){$('#shDone .mute').textContent='ร้านจะตรวจงาน แล้วลิงก์จะขึ้นในหน้าออเดอร์ของคุณ';$('#shOk').textContent='กลับไปหน้าออเดอร์';$('#shOk').onclick=()=>{location.href='../order.html?o='+WO.o+'&t='+WO.t}}$('#shDone').hidden=false;
   }catch(e){$('#shE').textContent='ส่งไม่สำเร็จ';sh('ลองอีกครั้งได้','',null);$('#shErrT').textContent=String(e.message||e);$('#shErr').hidden=false}
   finally{sending=false}}
 $('#send').addEventListener('click',send);$('#shRetry').addEventListener('click',send);
