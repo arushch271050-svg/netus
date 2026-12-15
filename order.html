@@ -100,6 +100,7 @@ label.f span{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
 .plans label:has(input:checked){border-color:var(--red);box-shadow:0 0 0 4px rgba(194,43,61,.12)}
 label.f .amt{display:flex;align-items:center;gap:8px;margin:0}label.f .amt span.b{display:inline;margin:0;color:var(--ink);font:700 22px var(--f)}.amt input{font:700 22px var(--f)}
 .amt.bad input{border-color:var(--red)}
+.amt input::placeholder{font:500 16px var(--f);color:rgba(37,33,30,.38)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -122,7 +123,7 @@ label.f .amt{display:flex;align-items:center;gap:8px;margin:0}label.f .amt span.
       <p class="mute" style="text-align:center;margin:6px 0 0">กดค้างที่รูปเพื่อบันทึก แล้วสแกนในแอปธนาคาร</p></div>
     <div class="card"><h2><span class="num">3</span>แนบสลิป</h2>
       <label class="file" id="slipBox"><input type="file" accept="image/*" id="slip"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span id="slipT">แตะเพื่อเลือกรูปสลิป</span></label>
-      <label class="f" style="display:block;margin-top:14px"><span id="amtL">ยอดที่โอน (บาท) ต้องตรงกับแพ็กเกจที่เลือก</span><span class="amt" id="amtBox"><span class="b">฿</span><input type="text" inputmode="decimal" id="amt" maxlength="9" autocomplete="off" placeholder="0"></span></label>
+      <label class="f" style="display:block;margin-top:14px"><span id="amtL">ยอดที่โอน (บาท) ต้องตรงกับแพ็กเกจที่เลือก</span><span class="amt" id="amtBox"><span class="b">฿</span><input type="text" inputmode="decimal" id="amt" maxlength="9" autocomplete="off" placeholder="จำนวนเงินที่โอนในสลิป"></span></label>
       <label class="f" style="display:block;margin-top:14px"><span>ชื่อเล่นของคุณ (ไม่บังคับ ให้ร้านเรียก)</span><input type="text" id="nick" maxlength="40" placeholder="เช่น มิ้นท์"></label>
       <label class="f" style="display:block;margin-top:14px"><span>ตั้งรหัส 4 หลัก (จำไว้ ใช้คู่กับเลขออเดอร์ เพื่อกลับมาดูออเดอร์จากเครื่องไหนก็ได้)</span><input class="pin" type="tel" inputmode="numeric" id="pin" maxlength="4" autocomplete="off" placeholder="••••"></label>
       <button class="btn pri full" id="buyBtn" type="button" disabled>ส่งสลิป สั่งซื้อ</button></div>
