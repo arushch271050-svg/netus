@@ -77,8 +77,8 @@ input:focus,textarea:focus{border-color:var(--glow);box-shadow:0 0 0 4px rgba(12
   <p class="lead">เว้นว่างได้ ช่องที่ไม่กรอกจะใช้ตัวอย่าง กด "ดูก่อน" เพื่อลองเล่นทันที</p>
 </header>
 <form id="f" onsubmit="return false">
-  <section class="sec"><h2><span class="n">1</span>ชื่อ</h2>
-    <div class="row"><label><span>ชื่อแฟน</span><input type="text" name="to" placeholder="ที่รัก"></label><label><span>ชื่อคุณ</span><input type="text" name="from" placeholder="เรา"></label></div>
+  <section class="sec"><h2><span class="n">1</span>ชื่อ และช่องทางติดต่อ</h2>
+    <label><span>ชื่อคุณ <small>(ใช้ลงท้ายจดหมาย)</small></span><input type="text" name="from" placeholder="เรา"></label>
     <label><span>ไลน์ หรือเบอร์ของคุณ <small>(ร้านจะส่งลิงก์กลับให้ทางนี้)</small></span><input type="text" name="contact" placeholder="เช่น Line ID หรือ 08x-xxx-xxxx"></label>
   </section>
   <section class="sec"><h2><span class="n">2</span>รหัสเข้า 4 หลัก</h2>
@@ -130,7 +130,7 @@ const V=n=>$(`[name="${n}"]`).value;
 const pinOk=()=>/^\d{4}$/.test(V('pin'));
 function secs(t){t=String(t||'').trim();if(!t)return 0;const p=t.split(/[:.]/).map(Number);if(p.some(isNaN))return 0;return p.length>1?p[0]*60+p[1]:p[0]}
 function collect(){
-  return{tpl:'ocean',to:V('to'),from:V('from'),hint1:V('hint1'),hint2:V('hint2'),letter:V('letter'),end:V('end'),
+  return{tpl:'ocean',from:V('from'),hint1:V('hint1'),hint2:V('hint2'),letter:V('letter'),end:V('end'),
     photos:Array.from({length:N},(_,i)=>({photo:files['p'+i]||null,cap:V('c'+i)})),music:files.music||null,musicStart:secs(V('trackAt'))}}
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function save(){const d={};$$('#f input:not([type=file]),#f textarea').forEach(e=>{if(e.name!=='pin')d[e.name]=e.value});try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
@@ -172,7 +172,7 @@ const sh=(t,p,pct)=>{if(t!=null)$('#shT').textContent=t;if(p!=null)$('#shP').tex
 let sending=false;
 async function send(){
   if(sending)return;
-  const miss=[];if(!V('to').trim()||!V('from').trim())miss.push('ชื่อของคุณสองคน');if(!pinOk())miss.push('รหัส 4 หลัก');if(!V('contact').trim())miss.push('ไลน์ หรือเบอร์ของคุณ');
+  const miss=[];if(!V('from').trim())miss.push('ชื่อคุณ');if(!pinOk())miss.push('รหัส 4 หลัก');if(!V('contact').trim())miss.push('ไลน์ หรือเบอร์ของคุณ');
   if(miss.length){toast('ยังไม่ได้กรอก: '+miss.join(', '));return}
   sending=true;$('#sheet').classList.add('on');$('#shDone').hidden=true;$('#shErr').hidden=true;$('#shE').textContent='กำลังส่ง';
   const d=collect();d.pinHash=await sha('netus-ocean:'+V('pin'));

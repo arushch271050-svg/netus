@@ -101,7 +101,7 @@ function render(){
   $('#list').innerHTML=L.map(o=>{const d=o.data||{},no=o.id.slice(0,8).toUpperCase();
     const st={pending:'รอตรวจ',approved:'อนุมัติแล้ว',rejected:'ไม่ผ่าน'}[o.status];
     const exp=o.status==='approved'?(o.plan==='premium'?'พรีเมียม · เก็บถาวร':(o.purged_at?'ลบไฟล์แล้ว':`ปกติ · หมดอายุ ${fmt(o.expires_at)}`)):'';
-    return `<div class="card" data-id="${o.id}"><div class="h"><div><b>${esc(d.from)} ถึง ${esc(d.to)}</b><div class="mute">#${no} · ${fmt(o.created_at)}</div><div class="mute">ติดต่อ: ${esc(o.contact)} · ${count(d)}</div>${exp?`<div class="mute">${exp}</div>`:''}</div><span class="tag ${o.status}">${st}</span></div>
+    return `<div class="card" data-id="${o.id}"><div class="h"><div><b>${esc(d.from)}${d.to?' ถึง '+esc(d.to):''}</b><div class="mute">#${no} · ${fmt(o.created_at)}</div><div class="mute">ติดต่อ: ${esc(o.contact)} · ${count(d)}</div>${exp?`<div class="mute">${exp}</div>`:''}</div><span class="tag ${o.status}">${st}</span></div>
     ${o.status==='approved'?`<div class="link"><input readonly value="${esc(linkOf(o))}"><button class="btn pri" data-a="copy">คัดลอก</button></div>`:''}
     ${o.status==='pending'?`<div class="plan"><label><input type="radio" name="p${o.id}" value="normal" checked>ปกติ · 30 วัน</label><label><input type="radio" name="p${o.id}" value="premium">พรีเมียม · ถาวร</label></div>`:''}
     <div class="acts"><button class="btn gh" data-a="view">ดูงาน</button>${o.status==='pending'?'<button class="btn pri" data-a="ok">อนุมัติ + ออกลิงก์</button><button class="btn gh" data-a="no">ไม่ผ่าน</button>':''}${o.status!=='pending'?'<button class="btn gh" data-a="back">กลับไปรอตรวจ</button>':''}</div></div>`}).join('');
