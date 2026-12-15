@@ -61,6 +61,7 @@ html[data-fx="pointer"] .cat.main:hover .meta svg{transform:translateX(3px)}
 .tabs .ind{position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;background:var(--ink);transition:transform .45s var(--ease),width .45s var(--ease)}
 .tabs button{position:relative;z-index:1;height:44px;padding:0 20px;border:0;background:none;border-radius:999px;font:500 15px var(--sa);color:var(--mute);cursor:pointer;transition:color .3s var(--ease),transform .15s var(--ease)}
 .tabs button:active{transform:scale(.96)}
+.tabs button[hidden]{display:none}
 .tabs button[aria-selected="true"]{color:var(--bg)}
 /* แท็บที่ยังไม่เคยกด กระพริบชวนกด (ซินสั่ง 15 ธ.ค.) — กดแล้วหยุด */
 .tabs button.new{overflow:hidden;color:var(--acc)}
@@ -150,9 +151,9 @@ html[data-view="mobile"] .device-toggle .pill{transform:translateX(54px)}
       <a class="cat main" href="#general" style="--i:0">
         <svg viewBox="0 0 48 48"><path d="M24 38s-13-7.6-13-17a7 7 0 0 1 13-3.6A7 7 0 0 1 37 21c0 9.4-13 17-13 17z"/><path d="M38 7v6M35 10h6M9 33v4M7 35h4"/></svg>
         <b>ทั่วไป</b><small>Everyday</small><span class="meta">3 แบบ<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-      <div class="cat soon" style="--i:1" aria-disabled="true">
+      <a class="cat main" href="#birthday" style="--i:1">
         <svg viewBox="0 0 48 48"><path d="M10 40h28M12 40V27h24v13M12 32c3 2 5 2 8 0s5-2 8 0 5 2 8 0"/><path d="M24 27v-6"/><path d="M24 15c-1.8 2-1.8 3.6 0 4.4 1.8-.8 1.8-2.4 0-4.4z"/></svg>
-        <b>วันเกิด</b><small>Birthday</small><span class="meta">เร็วๆ นี้</span></div>
+        <b>วันเกิด</b><small>Birthday</small><span class="meta">1 แบบ<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       <div class="cat soon" style="--i:2" aria-disabled="true">
         <svg viewBox="0 0 48 48"><rect x="9" y="12" width="30" height="27" rx="3"/><path d="M9 19h30M17 8v7M31 8v7"/><path d="M24 34s-5-2.9-5-6.4a2.6 2.6 0 0 1 5-1.2 2.6 2.6 0 0 1 5 1.2c0 3.5-5 6.4-5 6.4z"/></svg>
         <b>ครบรอบ</b><small>Anniversary</small><span class="meta">เร็วๆ นี้</span></div>
@@ -171,13 +172,14 @@ html[data-view="mobile"] .device-toggle .pill{transform:translateX(54px)}
   <main class="wrap view" id="general">
     <div class="copy">
       <button type="button" class="back" id="back"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>ทุกโอกาส</button>
-      <div class="eyebrow">หมวดทั่วไป · 3 แบบ</div>
-      <h1 class="h1s">ใช้ได้ทุกโอกาส</h1>
-      <p class="lead">ทุกแบบใส่รูป ข้อความ และเพลงของคุณเองได้ ลองแตะเล่นในจอได้เลย</p>
+      <div class="eyebrow" id="catE">หมวดทั่วไป · 3 แบบ</div>
+      <h1 class="h1s" id="catH">ใช้ได้ทุกโอกาส</h1>
+      <p class="lead" id="catL">ทุกแบบใส่รูป ข้อความ และเพลงของคุณเองได้ ลองแตะเล่นในจอได้เลย</p>
       <div class="tabs" role="tablist" id="tabs"><span class="ind" id="ind"></span>
         <button role="tab" data-t="gacha" aria-selected="true">Love Gachapon</button>
         <button role="tab" data-t="cinema" aria-selected="false">Our Little Theater</button>
         <button role="tab" data-t="ocean" aria-selected="false">Deep Blue Love</button>
+        <button role="tab" data-t="wish" aria-selected="false">Make a Wish</button>
       </div>
     </div>
 
@@ -229,6 +231,19 @@ html[data-view="mobile"] .device-toggle .pill{transform:translateX(54px)}
         <div class="chips"><span>รหัส 4 หลัก + คำใบ้</span><span>รูป 12 รูป + ข้อความ</span><span>จดหมาย</span><span>ข้อความตอนจบ</span><span>เพลงของคุณ</span></div>
         <a class="full" href="../ocean/" target="_blank" rel="noopener">เปิดดูเต็มจอ<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
       </section>
+      <section class="pane" data-p="wish">
+        <h2>Make a Wish <span class="sw"><i style="background:#5b3a2e"></i><i style="background:#f6b3c3"></i><i style="background:#e8637d"></i></span></h2>
+        <p>ร้านเบเกอรี่น่ารักสีพาสเทล ส่งให้แฟน ครอบครัว หรือเพื่อนก็ได้ คำในเว็บเปลี่ยนตามคนที่เลือก</p>
+        <ol class="steps">
+          <li style="--i:0"><b>01</b>แตะประตูร้านเบเกอรี่ กระดิ่งดัง เพลงของคุณเริ่มเล่น</li>
+          <li style="--i:1"><b>02</b>แต่งเค้กเอง เลือกครีม ท็อปปิ้ง เขียนชื่อ ปักเทียนอายุ</li>
+          <li style="--i:2"><b>03</b>ปิดไฟ อธิษฐาน แล้วเป่าเทียนใส่ไมค์ได้จริง</li>
+          <li style="--i:3"><b>04</b>จิ้มลูกโป่งให้แตก ลูกสุดท้ายมีรูปซ่อนอยู่</li>
+          <li style="--i:4"><b>05</b>เปิดกล่องเค้ก เจอการ์ดวันเกิด</li>
+        </ol>
+        <div class="chips"><span>ส่งให้ แฟน / ครอบครัว / เพื่อน</span><span>ชื่อ + อายุบนเค้ก</span><span>รูป 1 รูป + ข้อความ</span><span>การ์ดวันเกิด</span><span>เพลงของคุณ</span></div>
+        <a class="full" href="../wish/" target="_blank" rel="noopener">เปิดดูเต็มจอ<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      </section>
     </div>
   </main>
   <footer><span>NetUs</span><span>ตัวอย่างใช้รูปและข้อความจำลอง</span></footer>
@@ -242,7 +257,7 @@ html[data-view="mobile"] .device-toggle .pill{transform:translateX(54px)}
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const root=document.documentElement,stage=$('#stage'),vp=$('#viewport');
-const SRC={gacha:'../gacha/index.html',cinema:'../cinema/index.html?embed=1',ocean:'../ocean/index.html?embed=1'};
+const SRC={gacha:'../gacha/index.html',cinema:'../cinema/index.html?embed=1',ocean:'../ocean/index.html?embed=1',wish:'../wish/index.html?embed=1'};
 
 /* สลับคอม/มือถือ */
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;let saved=null;try{saved=localStorage.getItem('shop-view')}catch(e){}
@@ -264,24 +279,30 @@ function pick(t,first){if(t===curT&&!first)return;curT=t;
   if(first){fr.src=SRC[t];return}
   phone.classList.remove('turn');void phone.offsetWidth;phone.classList.add('turn');
   fr.classList.add('out');setTimeout(()=>{fr.src=SRC[t];fr.addEventListener('load',()=>fr.classList.remove('out'),{once:true})},280)}
-$$('.tabs button').forEach((b,i)=>{if(b.dataset.t!==curT){b.classList.add('new');b.style.setProperty('--d',(i*.35)+'s')}
-  b.addEventListener('click',()=>{b.classList.toggle('new',false);pick(b.dataset.t)})});
+const tapped=new Set();
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{tapped.add(b.dataset.t);b.classList.toggle('new',false);pick(b.dataset.t)}));
 
 /* โทรศัพท์เอียงตามเมาส์ (โหมดคอม) */
 const show=$('.show');
 show.addEventListener('pointermove',e=>{if(root.dataset.fx!=='pointer')return;const r=phone.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;phone.style.setProperty('--ry',x*8+'deg');phone.style.setProperty('--rx',-y*6+'deg')});
 show.addEventListener('pointerleave',()=>{phone.style.setProperty('--ry','0deg');phone.style.setProperty('--rx','0deg')});
 
-/* หมวด: #general = หมวดทั่วไป ไม่มี hash = หน้าเลือกหมวด (ปุ่มย้อนกลับของเบราว์เซอร์ใช้ได้) */
-const cats=$('#cats'),gen=$('#general');let loaded=false,cur=null;
-function route(){const g=location.hash==='#general';const nx=g?gen:cats;if(nx===cur)return;
-  const fwd=g;if(cur)cur.classList.toggle('on',false);nx.classList.add('on');
-  if(cur&&nx.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)nx.animate([{opacity:0,transform:`translateX(${fwd?28:-28}px)`},{opacity:1,transform:'none'}],{duration:520,easing:'cubic-bezier(.22,1,.36,1)'});
+/* หมวด: #general #birthday ... ไม่มี hash = หน้าเลือกหมวด (ปุ่มย้อนกลับของเบราว์เซอร์ใช้ได้) */
+const CATS={general:{e:'หมวดทั่วไป · 3 แบบ',h:'ใช้ได้ทุกโอกาส',l:'ทุกแบบใส่รูป ข้อความ และเพลงของคุณเองได้ ลองแตะเล่นในจอได้เลย',t:['gacha','cinema','ocean']},
+  birthday:{e:'หมวดวันเกิด · 1 แบบ',h:'เค้กวันเกิดให้คนพิเศษ',l:'ส่งให้แฟน ครอบครัว หรือเพื่อนก็ได้ ใส่ชื่อ อายุ รูป และเพลงเอง ลองแตะเล่นในจอได้เลย',t:['wish']}};
+const cats=$('#cats'),gen=$('#general');let cur=null,curC=null;
+function route(){const h=location.hash.slice(1),c=CATS[h]?h:null;const nx=c?gen:cats;if(nx===cur&&c===curC)return;
+  const fwd=!!c;if(cur&&cur!==nx)cur.classList.toggle('on',false);nx.classList.add('on');
+  if(cur&&cur!==nx&&nx.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)nx.animate([{opacity:0,transform:`translateX(${fwd?28:-28}px)`},{opacity:1,transform:'none'}],{duration:520,easing:'cubic-bezier(.22,1,.36,1)'});
   if(cur)scrollTo(0,0);cur=nx;
-  if(g){if(!loaded){loaded=true;pick('gacha',true)}fitPhone();moveInd()}
+  if(c&&c!==curC){curC=c;const C=CATS[c];$('#catE').textContent=C.e;$('#catH').textContent=C.h;$('#catL').textContent=C.l;
+    $$('.tabs button').forEach(b=>{const on=C.t.includes(b.dataset.t);b.hidden=!on;b.classList.toggle('new',on&&b.dataset.t!==C.t[0]&&!tapped.has(b.dataset.t));b.style.setProperty('--d',(C.t.indexOf(b.dataset.t)*.35)+'s')});
+    pick(C.t[0],true)}
+  if(c){fitPhone();moveInd()}
   fit()}
-$('#back').addEventListener('click',()=>{if(history.state&&history.state.in)history.back();else{history.replaceState(null,'',location.pathname+location.search);route()}});
-$('.cat.main').addEventListener('click',e=>{e.preventDefault();history.pushState({in:1},'','#general');route()});
+const home=()=>{history.replaceState(null,'',location.pathname+location.search);route()};
+$('#back').addEventListener('click',()=>{if(history.state&&history.state.in){history.back();setTimeout(()=>{if(CATS[location.hash.slice(1)])home()},350)}else home()});
+$$('.cat.main').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();history.pushState({in:1},'',a.getAttribute('href'));route()}));
 addEventListener('popstate',route);addEventListener('hashchange',route);
 
 setView(saved||(fine?'desktop':'mobile'));route();
