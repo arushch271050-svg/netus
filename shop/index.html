@@ -35,6 +35,12 @@ h1{font:600 clamp(30px,8.4cqw,64px)/1.28 var(--se);letter-spacing:-.01em;margin:
 .tabs button{position:relative;z-index:1;height:44px;padding:0 20px;border:0;background:none;border-radius:999px;font:500 15px var(--sa);color:var(--mute);cursor:pointer;transition:color .3s var(--ease),transform .15s var(--ease)}
 .tabs button:active{transform:scale(.96)}
 .tabs button[aria-selected="true"]{color:var(--bg)}
+/* แท็บที่ยังไม่เคยกด กระพริบชวนกด (ซินสั่ง 15 ธ.ค.) — กดแล้วหยุด */
+.tabs button.new{overflow:hidden;color:var(--acc)}
+.tabs button.new::before{content:"";position:absolute;inset:3px;border-radius:999px;border:1.5px solid var(--acc);opacity:0;animation:tabBlink 1.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+.tabs button.new::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,transparent,rgba(122,31,43,.16),transparent);transform:translateX(-120%);animation:tabSweep 2.6s var(--ease) infinite;animation-delay:var(--d,0s);pointer-events:none}
+@keyframes tabBlink{0%,100%{opacity:0}50%{opacity:.75}}
+@keyframes tabSweep{0%{transform:translateX(-120%)}55%,100%{transform:translateX(260%)}}
 
 /* โทรศัพท์ */
 .show{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:30px}
@@ -197,7 +203,8 @@ function pick(t,first){if(t===curT&&!first)return;curT=t;
   if(first){fr.src=SRC[t];return}
   phone.classList.remove('turn');void phone.offsetWidth;phone.classList.add('turn');
   fr.classList.add('out');setTimeout(()=>{fr.src=SRC[t];fr.addEventListener('load',()=>fr.classList.remove('out'),{once:true})},280)}
-$$('.tabs button').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.t)));
+$$('.tabs button').forEach((b,i)=>{if(b.dataset.t!==curT){b.classList.add('new');b.style.setProperty('--d',(i*.35)+'s')}
+  b.addEventListener('click',()=>{b.classList.toggle('new',false);pick(b.dataset.t)})});
 
 /* โทรศัพท์เอียงตามเมาส์ (โหมดคอม) */
 const show=$('.show');
