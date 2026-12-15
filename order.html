@@ -112,7 +112,7 @@ label.f .amt{display:flex;align-items:center;gap:8px;margin:0}label.f .amt span.
   <section id="buy" hidden>
     <h1>สั่งซื้อ</h1><p class="mute">จ่ายเงิน ส่งสลิป แล้วกรอกข้อมูลได้เลย</p>
     <div class="hours"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>ร้านเปิด 09:00 – 21:00 น. ทุกวัน</b>ในเวลาทำการ ร้านจะอนุมัติออเดอร์ภายใน 1 ชั่วโมง ถ้าเกิน 1 ชั่วโมง ทักร้านในแชตหน้าออเดอร์ได้เลย</div></div>
-    <div class="card"><div class="tpl"><div><div class="mute">แบบที่เลือก</div><b id="bName"></b><span class="sw" id="bSw"></span></div><div class="price" id="bPrice">฿000</div></div></div>
+    <div class="card"><div class="tpl"><div><div class="mute">แบบที่เลือก</div><b id="bName"></b><span class="sw" id="bSw"></span></div></div></div>
     <div class="card"><h2><span class="num">1</span>เลือกแพ็กเกจ</h2>
       <div class="plans" id="plans">
         <label><input type="radio" name="plan" value="normal"><span><b>30 วัน</b><small>ลิงก์ของขวัญใช้ได้ 30 วัน นับจากวันที่ร้านอนุมัติ</small></span><span class="pp" data-p="normal"></span></label>
@@ -202,7 +202,7 @@ if(q.get('tpl')&&T[q.get('tpl')]){
   document.querySelectorAll('.pp').forEach(e=>e.textContent=money(PR[e.dataset.p]));
   const planOf=()=>{const r=document.querySelector('input[name=plan]:checked');return r?r.value:''};
   const amtOf=()=>{const v=$('#amt').value.replace(/[,\s฿]/g,'');return /^\d+(\.\d{1,2})?$/.test(v)?Number(v):NaN};
-  function planUI(){const pl=planOf();$('#bPrice').textContent=pl?money(PR[pl]):'฿000';
+  function planUI(){const pl=planOf();
     $('#amtL').textContent=pl?`ยอดที่โอน (บาท) ต้องตรงกับแพ็กเกจ ${pl==='premium'?'ถาวร':'30 วัน'} = ${money(PR[pl])}${amtHint(PR[pl])}`:'ยอดที่โอน (บาท) ต้องตรงกับแพ็กเกจที่เลือก';
     const a=amtOf();$('#amtBox').classList.toggle('bad',!!pl&&$('#amt').value!==''&&!amtOk(pl))}
   document.querySelectorAll('input[name=plan]').forEach(r=>r.addEventListener('change',planUI));$('#amt').addEventListener('input',planUI);planUI();
