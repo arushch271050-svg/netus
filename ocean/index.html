@@ -104,7 +104,7 @@ html.preview .hint3d{bottom:calc(30px + env(safe-area-inset-bottom))}
 .letter .btn.on{opacity:1;pointer-events:auto}
 
 /* ฉากจบ */
-.end{position:absolute;inset:0;z-index:35;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 8cqw calc(100px + env(safe-area-inset-bottom));pointer-events:none;opacity:0;transition:opacity 1.6s}
+.end{position:absolute;inset:0;z-index:35;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 8cqw calc(84px + env(safe-area-inset-bottom));pointer-events:none;opacity:0;transition:opacity 1.6s}
 .end.on{opacity:1}
 .end::before{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;z-index:-1;background:linear-gradient(transparent,rgba(1,6,15,.82) 55%);pointer-events:none}
 .end .names{font:italic 600 clamp(34px,10cqmin,72px)/1.1 var(--it);text-align:center;text-shadow:0 0 30px rgba(255,214,231,.5)}
@@ -152,7 +152,7 @@ html.preview .device-toggle{display:none}
 
   <div class="card" id="card"><div class="in glass"><div class="ph"><img id="cardImg" alt=""></div><small id="cardK"></small><p id="cardP"></p><button class="btn" id="cardX" type="button">ปล่อยกลับสู่ทะเล</button></div></div>
   <div class="letter" id="letter"><div class="in glass"><div class="eyebrow">A letter from the deep</div><p id="letP"></p><div class="sig" id="letS"></div><button class="btn pearl" id="letX" type="button">ขึ้นสู่ผิวน้ำด้วยกัน</button></div></div>
-  <div class="end" id="end"><div class="eyebrow">Deep Blue Love</div><div class="names" id="endN"></div><p id="endP"></p><button class="btn pearl" id="again" type="button">ดำอีกรอบ</button></div>
+  <div class="end" id="end"><div class="eyebrow">Deep Blue Love</div><p id="endP"></p><button class="btn pearl" id="again" type="button">ดำอีกรอบ</button></div>
   <div class="toast glass" id="toast"></div>
   <div class="grain"></div>
 </div>
@@ -397,11 +397,11 @@ $('#letX').addEventListener('click',async()=>{$('#letter').classList.remove('on'
 async function ending(){busy=true;ctl.on=false;const s={th:ctl.th,ph:ctl.ph,r:ctl.r,y:ctl.tgt.y};
   await tw(2600,k=>{ctl.th=s.th+(nearAngle(s.th,0)-s.th)*k;ctl.ph=s.ph+(1.45-s.ph)*k;ctl.r=ctl.tr=s.r+(baseR()-s.r)*k;ctl.tgt.y=s.y+(1.2-s.y)*k});
   const right=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,0),up=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,1),
-    fwd=new THREE.Vector3();cam.getWorldDirection(fwd);const dist=ctl.r*.62,hv=Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*dist,sc=Math.min(.025*hv,.8*hv*cam.aspect*2/32),c=cam.position.clone().addScaledVector(fwd,dist).addScaledVector(up,.8*hv-12*sc);
+    fwd=new THREE.Vector3();cam.getWorldDirection(fwd);const dist=ctl.r*.62,hv=Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*dist,sc=Math.min(.031*hv,1.02*hv*cam.aspect*2/32),c=cam.position.clone().addScaledVector(fwd,dist).addScaledVector(up,.74*hv-12*sc);
   F.forEach((f,i)=>{const t=i/FN*Math.PI*2,x=16*Math.pow(Math.sin(t),3),y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
     f.t=c.clone().addScaledVector(right,x*sc).addScaledVector(up,y*sc).addScaledVector(fwd,(Math.random()-.5)*.6)});
   const os=orbs.map(o=>o.scale.x);tw(1800,k=>orbs.forEach((o,i)=>o.scale.setScalar(Math.max(.001,os[i]*(1-k)))));
-  heartMode=1;SFX.ok();await wait(2600);$('#endN').textContent=`${DATA.from} & ${DATA.to}`;$('#endP').textContent=DATA.end;$('#end').classList.add('on');busy=false}
+  heartMode=1;SFX.ok();await wait(2600);$('#endP').textContent=DATA.end;$('#end').classList.add('on');busy=false}
 $('#again').addEventListener('click',()=>location.reload());
 
 /* ===== ขนาดจอ ===== */
