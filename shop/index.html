@@ -6,14 +6,14 @@
 <meta name="theme-color" content="#e8e6e2">
 <title>Net1ove · เลือกแบบเว็บของขวัญ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Chonburi&family=Anuphan:wght@400;500;600&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Mali:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* ธีมคริสต์มาส ลักชู น่ารัก (ซินสั่ง 15 ธ.ค.): พื้นเทาอ่อนมุก + ทอง + แดงแครนเบอร์รี + ขาวหิมะ (รอบ 2: เปลี่ยนจากเขียวสน) */
 :root{--bg:#e8e6e2;--bg2:#dcd9d4;--ink:#25211e;--mute:rgba(37,33,30,.64);--line:rgba(37,33,30,.13);--acc:#a87d36;--gold:#a87d36;--gold2:#b8893c;--red:#c22b3d;--red2:#8d1828;--cream:#f8eedb;
-  --ease:cubic-bezier(.22,1,.36,1);--se:"Chonburi",serif;--sa:"Anuphan",system-ui,sans-serif;--it:"Playfair Display",serif}
+  --ease:cubic-bezier(.22,1,.36,1);--se:"Mitr",sans-serif;--sa:"Mali","Mitr",system-ui,sans-serif;--it:"Mitr",sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font:400 16px/1.6 var(--sa);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
+body{font:500 16px/1.6 var(--sa);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
   background:radial-gradient(110% 60% at 50% -8%,#fbfaf8,transparent 62%),radial-gradient(80% 50% at 100% 100%,rgba(210,190,150,.18),transparent 70%),linear-gradient(180deg,#eeece9,#e3e0dc 55%,#d9d6d1);background-attachment:fixed}
 #snow,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #snow{z-index:0}#fx{z-index:95}
@@ -38,8 +38,8 @@ html[data-view="desktop"] #stage{width:1440px}
 .bulb .halo{transform-box:fill-box;transform-origin:center}
 
 header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:64px 22px 0;position:relative;z-index:2}
-.brand{position:relative;font:500 26px/1 var(--it);font-style:italic;letter-spacing:-.01em;color:var(--ink)}
-.brand i{font:italic 600 28px var(--it);color:var(--gold)}
+.brand{position:relative;font:500 26px/1 var(--it);letter-spacing:-.01em;color:var(--ink)}
+.brand i{font:600 28px var(--it);color:var(--gold)}
 .brand .hat{position:absolute;left:-9px;top:-17px;width:26px;height:22px;transform:rotate(-18deg);pointer-events:none}
 header small{color:var(--mute);font-size:13px;text-align:right;line-height:1.35}
 
@@ -47,7 +47,7 @@ header small{color:var(--mute);font-size:13px;text-align:right;line-height:1.35}
 .copy{display:flex;flex-direction:column}
 .eyebrow{display:inline-flex;align-items:center;gap:9px;font:500 13px/1.4 var(--sa);letter-spacing:.14em;color:var(--gold)}
 .eyebrow::before,.eyebrow::after{content:"";width:5px;height:5px;transform:rotate(45deg);background:var(--gold);opacity:.8}
-h1{font:400 clamp(27px,7.6cqw,58px)/1.42 var(--se);letter-spacing:0;margin:12px 0 12px;color:var(--ink);text-wrap:balance}
+h1{font:600 clamp(27px,7.6cqw,58px)/1.42 var(--se);letter-spacing:0;margin:12px 0 12px;color:var(--ink);text-wrap:balance}
 h1 em{font-style:normal;color:var(--gold);background:linear-gradient(100deg,#b8893c,#8a6222 45%,#c99a4a 60%,#94692a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{color:var(--mute);margin:0;max-width:34em}
 
@@ -63,8 +63,8 @@ h1 em{font-style:normal;color:var(--gold);background:linear-gradient(100deg,#b88
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 16' preserveAspectRatio='none'%3E%3Cpath d='M0 7C6 1 12 2 18 6s10 6 16 2 9-7 16-5 8 7 15 7 9-6 17-6 10 7 17 6 8-5 13-5 6 3 8 4V0H0z' fill='%23fdf8ee'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;
   border-radius:20px 20px 0 0;filter:drop-shadow(0 2px 1px rgba(0,0,0,.18));opacity:.95}
 .cat>svg.ic{position:relative;z-index:2;width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;margin-bottom:auto}
-.cat b{position:relative;z-index:2;font:400 18px/1.45 var(--se);margin-top:18px}
-.cat small{position:relative;z-index:2;font:italic 500 14.5px/1.2 var(--it);opacity:.72}
+.cat b{position:relative;z-index:2;font:600 18px/1.45 var(--se);margin-top:18px}
+.cat small{position:relative;z-index:2;font:500 14.5px/1.2 var(--it);opacity:.72}
 .cat .meta{position:relative;z-index:2;display:inline-flex;align-items:center;gap:6px;margin-top:12px;font:500 12.5px var(--sa);padding:4px 11px;border-radius:999px;border:1px solid currentColor}
 .cat .meta svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}
 /* กล่องของขวัญ (หมวดที่เปิดแล้ว) */
@@ -131,13 +131,13 @@ html[data-fx="pointer"] .cat.main:hover .meta svg{transform:translateX(3px)}
 .detail{margin-top:26px}
 .pane{display:none}
 .pane.on{display:block}
-.pane h2{font:italic 600 27px/1.35 var(--it);margin:0 0 4px;display:flex;align-items:center;gap:12px;color:var(--ink)}
+.pane h2{font:600 27px/1.35 var(--it);margin:0 0 4px;display:flex;align-items:center;gap:12px;color:var(--ink)}
 .sw{display:inline-flex;gap:4px}.sw i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
 .pane>p{margin:0 0 16px;color:var(--mute)}
 .steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .steps li{display:grid;grid-template-columns:34px 1fr;gap:6px;padding:11px 0;border-bottom:1px solid var(--line);opacity:0;transform:translateY(8px)}
 .pane.on .steps li{opacity:1;transform:none;transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--i)*50ms)}
-.steps b{font:italic 600 19px/1.4 var(--it);color:var(--gold)}
+.steps b{font:600 19px/1.4 var(--it);color:var(--gold)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
 .chips span{font:400 13px var(--sa);padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.6)}
 .full{display:inline-flex;align-items:center;gap:10px;margin-top:22px;height:50px;padding:0 24px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font:500 15px var(--sa);transition:transform .15s var(--ease),background .3s var(--ease),color .3s var(--ease)}
@@ -147,7 +147,7 @@ html[data-fx="pointer"] .full:hover{background:var(--gold);color:#2a1a0e}
 html[data-fx="pointer"] .full:hover svg{transform:translate(2px,-2px)}
 
 footer{position:relative;padding:18px 0 110px;color:var(--mute);font-size:13px;display:flex;justify-content:space-between;border-top:1px solid var(--line);margin:0 22px}
-footer span:first-child{font:italic 500 15px var(--it);color:var(--gold)}
+footer span:first-child{font:500 15px var(--it);color:var(--gold)}
 
 /* คอม */
 @container (max-width:560px){.tabs{display:flex;align-self:stretch}.tabs button{flex:1 1 auto;min-width:0;padding:0 6px;font-size:12.5px;white-space:nowrap}}
