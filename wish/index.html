@@ -262,12 +262,17 @@ function applyDraft(d){if(!d)return;if(['lover','family','friend'].includes(d.re
   if(d.photo)DATA.photo=d.photo;if(d.music){DATA.music=d.music;DATA.musicStart=+d.musicStart||0}}
 const getOrder=async code=>{const K=window.NETUS;const r=await fetch(`${K.url}/rest/v1/rpc/get_order`,{method:'POST',headers:{apikey:K.key,Authorization:'Bearer '+K.key,'Content-Type':'application/json'},body:JSON.stringify({p_code:code})});const j=await r.json();return Array.isArray(j)&&j[0]?j[0].data:null};
 if(PREVIEW){let d=null;try{d=window.parent&&window.parent.__wishDraft}catch(e){}applyDraft(d)}
+/* ตัวอย่างหน้าร้าน = ออเดอร์จริงของร้าน (ซินสั่ง 15 ธ.ค.) premium ห้ามลบในหลังบ้าน */
+const SAMPLE_CODE='dfbc314d78c5cdfd';
+if(!PREVIEW&&!OCODE){try{const d=await getOrder(SAMPLE_CODE);if(d)applyDraft(d)}catch(e){}}
 if(OCODE){let d=null;try{d=await getOrder(OCODE)}catch(e){}
   if(!d){document.body.innerHTML='<div style="position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;font:500 17px Mali,sans-serif;color:#5b3a2e;background:#fff4e8"><p>ลิงก์นี้หมดอายุแล้ว หรือยังไม่เปิดใช้งาน</p></div>';return}
   applyDraft(d)}
 const W=WORDS[DATA.rel];if(!DATA.letter)DATA.letter=W.letter;if(!DATA.end)DATA.end=W.end;
 const pub=p=>/^(https?:|data:|blob:)/.test(p)?p:`${window.NETUS.url}/storage/v1/object/public/media/${p}`;
 const srcOf=b=>typeof b==='string'?pub(b):URL.createObjectURL(b);
+/* โหลดรูปลูกโป่งไว้ก่อน (รูปจากเน็ตมาช้า การ์ดเคยว่างตอนลูกโป่งแตก) */
+if(DATA.photo&&typeof DATA.photo==='string'){DATA.photo=pub(DATA.photo);const pre=new Image();pre.src=DATA.photo}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function samplePhoto(){const c=document.createElement('canvas');c.width=640;c.height=800;const g=c.getContext('2d');
   const gr=g.createLinearGradient(0,0,640,800);gr.addColorStop(0,'#fbd0da');gr.addColorStop(1,'#ffe3a3');g.fillStyle=gr;g.fillRect(0,0,640,800);
