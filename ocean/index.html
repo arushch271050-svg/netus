@@ -21,6 +21,7 @@ html[data-view="desktop"] #stage{width:1440px;height:900px}
 .glass{background:rgba(6,26,52,.5);border:1px solid var(--line);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 20px 50px rgba(0,0,0,.45)}
 .eyebrow{font:italic 500 clamp(18px,4.6cqmin,24px)/1.2 var(--it);color:var(--glow);letter-spacing:.04em;text-align:center}
 h2{font:600 clamp(24px,6.4cqmin,42px)/1.35 var(--se);margin:6px 0;text-align:center}
+.lock h2{font-size:clamp(19px,4.4cqmin,24px);margin:4px 0 0}
 .sub{color:var(--mute);margin:0;text-align:center;font-size:15px}
 .btn{height:50px;padding:0 28px;border-radius:999px;border:1px solid rgba(127,233,255,.4);background:rgba(6,26,52,.55);color:var(--ink);font:500 16px var(--sa);cursor:pointer;
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:transform .16s var(--ease),opacity .4s,background .3s}
@@ -40,24 +41,30 @@ html.preview .tag{visibility:hidden}
 
 /* ล็อก */
 .lock{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 6cqw 40px;
-  background:radial-gradient(ellipse at 50% 30%,rgba(4,20,44,.55),rgba(1,6,15,.9));transition:opacity 1s var(--ease),visibility 0s 1s}
+  background:radial-gradient(ellipse at 50% 30%,rgba(4,20,44,.35),rgba(1,6,15,.78));transition:opacity 1s var(--ease),visibility 0s 1s}
 .lock.off{opacity:0;visibility:hidden}
-.lock .to{font:italic 500 clamp(22px,5.6cqmin,30px) var(--it);color:var(--pearl)}
-.dots{display:flex;gap:16px;margin:22px 0 26px}
+.lock .to{font:italic 500 clamp(20px,4.4cqmin,26px) var(--it);color:var(--pearl)}
+.dots{display:flex;gap:16px;margin:18px 0 12px}
 .dots i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(127,233,255,.6);transition:background .2s,box-shadow .2s,transform .2s var(--ease)}
 .dots i.on{background:var(--glow);box-shadow:0 0 14px var(--glow);transform:scale(1.1)}
 .dots.bad i{border-color:#ff8aa8;background:#ff8aa8;box-shadow:0 0 14px #ff8aa8}
 .dots.bad{animation:shake .45s}
 @keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
 .dots.ok i{background:var(--pearl);box-shadow:0 0 18px var(--pearl)}
-.pad{display:grid;grid-template-columns:repeat(3,min(19cqw,84px));gap:min(4.4cqw,22px) min(6cqw,30px)}
-.key{position:relative;aspect-ratio:1;border-radius:50%;border:1px solid rgba(160,230,255,.32);color:var(--ink);font:500 clamp(22px,6cqmin,30px) var(--it);cursor:pointer;
+.pad{display:grid;grid-template-columns:repeat(3,min(18cqw,68px));gap:min(3.6cqw,16px) min(6cqw,26px)}
+.key{position:relative;aspect-ratio:1;border-radius:50%;border:1px solid rgba(160,230,255,.32);color:var(--ink);font:500 clamp(20px,4.6cqmin,25px) var(--it);cursor:pointer;
   background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.38) 0 6%,rgba(255,255,255,.06) 14%,transparent 40%),radial-gradient(circle at 50% 50%,rgba(40,120,180,.12),rgba(127,233,255,.12) 70%,rgba(160,240,255,.28) 100%);
   box-shadow:inset 0 0 18px rgba(127,233,255,.12);transition:transform .15s var(--ease),box-shadow .2s}
 .key:active,.key.hit{transform:scale(.9);box-shadow:inset 0 0 22px rgba(127,233,255,.35),0 0 20px rgba(127,233,255,.25)}
 .key.fn{background:none;border-color:transparent;font:500 14px var(--sa);color:var(--mute)}
 .key.fn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.lock .hint{margin-top:22px;font-size:13px;color:var(--mute);text-align:center}
+.lock .hint{margin-top:10px;padding:5px 14px;border-radius:999px;border:1px solid rgba(255,214,231,.35);font-size:13px;color:var(--pearl);text-align:center}
+.lock .hint:empty{display:none}
+.clue{min-height:46px;margin-bottom:12px;display:grid;place-items:center;text-align:center;max-width:min(86cqw,360px)}
+.clue p{margin:0;padding:8px 16px;border-radius:16px;font:500 15px/1.5 var(--sa);color:var(--ink);opacity:0;transform:translateY(6px) scale(.96);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.clue p.on{opacity:1;transform:none}
+.clue small{display:block;font:italic 500 15px var(--it);color:var(--glow)}
+.clue b{font:500 22px var(--it);letter-spacing:.3em;color:var(--pearl)}
 .lock .skip{margin-top:10px;background:none;border:0;color:var(--glow);font:500 13px var(--sa);text-decoration:underline;cursor:pointer;display:none}
 html.pv .lock .skip{display:inline}
 
@@ -103,6 +110,7 @@ html.preview .hint3d{bottom:calc(30px + env(safe-area-inset-bottom))}
 .end.on .btn{pointer-events:auto}
 html.preview .end{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
 
+.splash{position:absolute;inset:0;z-index:15;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 40%,rgba(220,245,255,.95),rgba(127,233,255,.55) 40%,rgba(4,30,60,.2) 80%)}
 .toast{position:absolute;left:50%;top:calc(70px + env(safe-area-inset-top));transform:translate(-50%,-10px);z-index:60;padding:10px 18px;border-radius:999px;font:500 14px var(--sa);opacity:0;transition:all .4s var(--ease);pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
@@ -130,12 +138,14 @@ html.preview .device-toggle{display:none}
     <div class="eyebrow">Deep Blue Love</div>
     <div class="to" id="lockTo"></div>
     <h2>ใส่รหัส 4 หลัก เพื่อดำลงไป</h2>
-    <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
-    <div class="pad" id="pad"></div>
     <div class="hint" id="lockHint"></div>
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+    <div class="clue"><p class="glass" id="clue"></p></div>
+    <div class="pad" id="pad"></div>
     <button class="skip" id="skip" type="button">ข้ามรหัส (เฉพาะพรีวิว)</button>
   </section>
 
+  <div class="splash" id="splash"></div>
   <div class="dive" id="dive"><div class="depth"><span id="dep">0</span><small>เมตร</small></div><div class="dline" id="dline"></div></div>
   <div class="hint3d glass" id="hint3d">ลากเพื่อหมุนดูรอบๆ · แตะฟองที่มีรูป</div>
 
@@ -164,11 +174,11 @@ const N=12;
 /* ===== ข้อมูลตัวอย่าง ===== */
 const CAPS=['วันแรกที่เราเจอกัน','รอยยิ้มที่ทำให้ใจเต้นแรง','ทะเลครั้งแรกของเรา','มื้อเย็นที่คุยกันไม่หยุด','วันที่ฝนตกแต่เราไม่สนใจ','เพลงที่ฟังด้วยกันทุกคืน',
   'ทริปที่หลงทางทั้งวัน','วันที่เธอดูแลตอนเราป่วย','ดาวเต็มฟ้าคืนนั้น','ภาพที่ชอบที่สุด','วันธรรมดาที่ไม่ธรรมดา','และอีกหลายวันต่อจากนี้'];
-const DATA={to:'ที่รัก',from:'เรา',pin:'1402',pinHash:null,
+const DATA={to:'ที่รัก',from:'เรา',pin:'1402',pinHash:null,hint1:'วันที่เราเริ่มคบกัน (วัน+เดือน)',hint2:'วันแห่งความรัก เดือนกุมภาพันธ์',
   photos:CAPS.map(c=>({photo:null,cap:c})),
   letter:'ถึงที่รัก\nถ้าความรักเป็นทะเล เราคงดำลงไปลึกจนหาทางกลับไม่เจอแล้ว\nแต่ไม่เป็นไรเลย เพราะทุกที่ที่มีเธอ คือที่ที่เราอยากอยู่\nขอบคุณที่เป็นแสงเล็กๆ ในทะเลลึกของเรานะ',
   end:'รักเธอลึกกว่ามหาสมุทร',music:null,musicStart:0};
-function applyDraft(d){if(!d)return;['to','from','letter','end'].forEach(k=>{if(d[k]&&String(d[k]).trim())DATA[k]=d[k]});
+function applyDraft(d){if(!d)return;if(d.pinHash||d.pin){DATA.hint1=d.hint1||'';DATA.hint2=d.hint2||''}['to','from','letter','end'].forEach(k=>{if(d[k]&&String(d[k]).trim())DATA[k]=d[k]});
   (d.photos||[]).forEach((p,i)=>{if(!DATA.photos[i]||!p)return;if(p.photo)DATA.photos[i].photo=p.photo;if(p.cap&&p.cap.trim())DATA.photos[i].cap=p.cap});
   if(d.pinHash){DATA.pinHash=d.pinHash;DATA.pin=null}else if(d.pin&&/^\d{4}$/.test(d.pin)){DATA.pin=d.pin}
   if(d.music){DATA.music=d.music;DATA.musicStart=+d.musicStart||0}}
@@ -198,7 +208,8 @@ function noise(t,d,v,f,f2){const a=ac(),b=a.createBuffer(1,a.sampleRate*d,a.samp
 const SFX={key(){const o=tone(520+Math.random()*120,0,.18,'sine',.09);o.frequency.exponentialRampToValueAtTime(1100,ac().currentTime+.12)},
   bad(){tone(180,0,.25,'triangle',.12);tone(150,.12,.3,'triangle',.1)},
   ok(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.08,.9,'sine',.07))},
-  whoosh(){noise(0,2.6,.18,2400,200)},pop(){const o=tone(300,0,.12,'sine',.12);o.frequency.exponentialRampToValueAtTime(900,ac().currentTime+.1)},
+  whoosh(){noise(0,2.6,.18,2400,200)},
+  splash(){noise(0,1.4,.32,5000,300);noise(.05,2.2,.18,900,120);[220,330].forEach((f,i)=>tone(f,.1+i*.05,.8,'sine',.05))},pop(){const o=tone(300,0,.12,'sine',.12);o.frequency.exponentialRampToValueAtTime(900,ac().currentTime+.1)},
   chime(){[784,1175,1568].forEach((f,i)=>tone(f,i*.1,1.4,'sine',.06))},
   open(){noise(0,1.8,.12,300,1200);[392,494,587,784].forEach((f,i)=>tone(f,.4+i*.15,1.6,'sine',.06))}};
 const aud=$('#aud'),ST=DATA.music?DATA.musicStart:0;let muted=false,audUnlocked=false;
@@ -240,8 +251,34 @@ const snow=cloud(1400,[70,40,70],TX_SOFT,.14,'#a6dcff',.55);
 const bubbles=cloud(220,[40,36,40],TX_BUB,.35,'#ffffff',.75);
 
 /* แสงจันทร์ลอดลงมา */
-const rays=[];for(let i=0;i<6;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(3+Math.random()*3,46),new THREE.MeshBasicMaterial({map:TX_RAY,transparent:true,opacity:.07,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false}));
-  m.position.set((Math.random()-.5)*26,10,(Math.random()-.5)*20);m.rotation.z=(Math.random()-.5)*.35;m.userData.ph=Math.random()*6;scene.add(m);rays.push(m)}
+const rays=[];for(let i=0;i<6;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(3+Math.random()*3,30),new THREE.MeshBasicMaterial({map:TX_RAY,transparent:true,opacity:.07,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false}));
+  m.position.set((Math.random()-.5)*26,0,(Math.random()-.5)*20);m.rotation.z=(Math.random()-.5)*.35;m.userData.ph=Math.random()*6;scene.add(m);rays.push(m)}
+
+/* ผิวทะเล + ดวงจันทร์ + ดาว (ตอนอยู่เหนือน้ำ) */
+const SURF=16;
+const surfG=new THREE.PlaneGeometry(320,320,110,110);surfG.rotateX(-Math.PI/2);
+const surface=new THREE.Mesh(surfG,new THREE.MeshPhongMaterial({color:'#0b2c52',emissive:'#021022',specular:'#dff0ff',shininess:70,flatShading:true,side:THREE.DoubleSide,transparent:true,opacity:.94}));
+surface.position.y=SURF;scene.add(surface);
+const moonGlint=new THREE.DirectionalLight('#cfe4ff',1.1);moonGlint.position.set(0,12,-100);scene.add(moonGlint);
+const moonDisc=new THREE.Sprite(new THREE.SpriteMaterial({map:TX_SOFT,color:'#fff4e0',transparent:true,depthWrite:false,fog:false}));moonDisc.scale.set(26,26,1);moonDisc.position.set(-28,SURF+70,-170);scene.add(moonDisc);
+const moonCore=new THREE.Mesh(new THREE.CircleGeometry(4.2,48),new THREE.MeshBasicMaterial({color:'#fff6e6',fog:false}));moonCore.position.copy(moonDisc.position);scene.add(moonCore);
+const stars=(()=>{const n=500,g=new THREE.BufferGeometry(),p=new Float32Array(n*3);for(let i=0;i<n;i++){p[i*3]=(Math.random()-.5)*400;p[i*3+1]=SURF+12+Math.random()*120;p[i*3+2]=-60-Math.random()*200}
+  g.setAttribute('position',new THREE.BufferAttribute(p,3));const pt=new THREE.Points(g,new THREE.PointsMaterial({map:TX_SOFT,size:1.1,color:'#dcecff',transparent:true,opacity:.8,depthWrite:false,fog:false}));scene.add(pt);return pt})();
+scene.add(cam);
+/* ฝูงปลาว่ายผ่านหน้ากล้อง + ฟองแตกตอนทะลุผิวน้ำ */
+const passGeo=new THREE.ShapeGeometry(fishShapeOf());
+function fishShapeOf(){const s=new THREE.Shape();s.moveTo(.32,0);s.quadraticCurveTo(.12,.13,-.16,.03);s.lineTo(-.3,.11);s.lineTo(-.26,0);s.lineTo(-.3,-.11);s.lineTo(-.16,-.03);s.quadraticCurveTo(.12,-.13,.32,0);return s}
+const PN=30,pass=new THREE.InstancedMesh(passGeo,new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:.82,depthWrite:false,depthTest:false,side:THREE.DoubleSide,fog:false}),PN);
+pass.renderOrder=10;pass.visible=false;pass.frustumCulled=false;cam.add(pass);
+const PF=[];{const pc=[new THREE.Color('#7fe9ff'),new THREE.Color('#9fb8ff'),new THREE.Color('#ffb8dc')];for(let i=0;i<PN;i++){pass.setColorAt(i,pc[i%3]);const z=-2.6-Math.random()*8;PF.push({z,y:(Math.random()-.5)*z*.9,d:Math.random()*.9,sp:.8+Math.random()*.5,s:(.7+Math.random()*1.1),ph:Math.random()*6})}}
+let passT0=-1;
+const burstN=90,burstG=new THREE.BufferGeometry(),burstP=new Float32Array(burstN*3),burstV=[];
+for(let i=0;i<burstN;i++)burstV.push(new THREE.Vector3((Math.random()-.5)*3,1+Math.random()*3,(Math.random()-.5)*1));
+burstG.setAttribute('position',new THREE.BufferAttribute(burstP,3));
+const burst=new THREE.Points(burstG,new THREE.PointsMaterial({map:TX_BUB,size:.22,color:'#ffffff',transparent:true,opacity:0,depthWrite:false,depthTest:false,fog:false}));burst.frustumCulled=false;burst.renderOrder=11;cam.add(burst);
+let burstT0=-1;
+function splashFx(){SFX.splash();burstT0=performance.now();for(let i=0;i<burstN;i++){burstP[i*3]=(Math.random()-.5)*2.4;burstP[i*3+1]=-1.6-Math.random()*1.2;burstP[i*3+2]=-1.4-Math.random()*2}burstG.attributes.position.needsUpdate=true;
+  const f=$('#splash');f.animate([{opacity:0},{opacity:.85,offset:.18},{opacity:0}],{duration:RM?300:1100,easing:'ease-out'})}
 
 /* พื้นทะเล */
 const sea=new THREE.PlaneGeometry(140,140,90,90);sea.rotateX(-Math.PI/2);
@@ -378,8 +415,8 @@ function loop(){const dt=Math.min(clock.getDelta(),.05);T+=dt;const now=performa
     if(ctl.on){ctl.idle+=dt;if(ctl.auto&&ctl.idle>2.5&&!RM)ctl.vth+=(.0016-ctl.vth)*.02}
     ctl.th+=ctl.vth;ctl.ph=THREE.MathUtils.clamp(ctl.ph+ctl.vph,.55,1.62);ctl.vth*=.93;ctl.vph*=.88;ctl.r+=(ctl.tr-ctl.r)*.08;camFromCtl()}
   /* หิมะทะเล ลอยขึ้นช้าๆ */
-  {const p=snow.geometry.attributes.position,s=snow.geometry.userData.sp;for(let i=0;i<p.count;i++){let y=p.getY(i)+s[i]*dt*.18;if(y>20)y=-20;p.setY(i,y);p.setX(i,p.getX(i)+Math.sin(T*.3+i)*dt*.04)}p.needsUpdate=true}
-  {const p=bubbles.geometry.attributes.position,s=bubbles.geometry.userData.sp;for(let i=0;i<p.count;i++){let y=p.getY(i)+s[i]*dt*1.6;if(y>18)y=-6;p.setY(i,y);p.setX(i,p.getX(i)+Math.sin(T*2+i)*dt*.12)}p.needsUpdate=true}
+  {const p=snow.geometry.attributes.position,s=snow.geometry.userData.sp;for(let i=0;i<p.count;i++){let y=p.getY(i)+s[i]*dt*.18;if(y>SURF-.5)y=-20;p.setY(i,y);p.setX(i,p.getX(i)+Math.sin(T*.3+i)*dt*.04)}p.needsUpdate=true}
+  {const p=bubbles.geometry.attributes.position,s=bubbles.geometry.userData.sp;for(let i=0;i<p.count;i++){let y=p.getY(i)+s[i]*dt*1.6;if(y>SURF-.5)y=-6;p.setY(i,y);p.setX(i,p.getX(i)+Math.sin(T*2+i)*dt*.12)}p.needsUpdate=true}
   rays.forEach(m=>{m.material.opacity=.045+Math.sin(T*.6+m.userData.ph)*.03;m.lookAt(cam.position.x,m.position.y,cam.position.z)});
   glowDots.material.opacity=.55+Math.sin(T*1.3)*.25;
   kelp.forEach(l=>{const u=l.userData,p=l.geometry.attributes.position;for(let k=0;k<u.seg;k++){const t=k/(u.seg-1);p.setXYZ(k,u.x+Math.sin(T*.8+u.ph+t*2)*t*.9,-6+t*u.h,u.z+Math.cos(T*.7+u.ph+t*2)*t*.6)}p.needsUpdate=true});
@@ -397,11 +434,22 @@ function loop(){const dt=Math.min(clock.getDelta(),.05);T+=dt;const now=performa
     const acc=tgt.sub(f.p).multiplyScalar(heartMode?2.2:.6);f.v.addScaledVector(acc,dt).multiplyScalar(heartMode?.9:.97);f.p.addScaledVector(f.v,dt);
     dummy.position.copy(f.p);const look=f.p.clone().add(f.v.lengthSq()>1e-4?f.v:new THREE.Vector3(1,0,0));dummy.lookAt(look);dummy.scale.setScalar(heartMode?.9:.75);dummy.updateMatrix();fish.setMatrixAt(i,dummy.matrix)}
   fish.instanceMatrix.needsUpdate=true;
+  if(surface.visible){const p=surfG.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i);p.setY(i,Math.sin(x*.16+T*.9)*.32+Math.cos(z*.13+T*.7)*.28+Math.sin((x-z)*.35+T*1.6)*.08)}p.needsUpdate=true}
+  if(passT0>0){const k=(now-passT0)/2600;pass.visible=k<1.2;for(let i=0;i<PN;i++){const f=PF[i],q=(k-f.d*.45)*f.sp,w=-f.z*.75+3;
+      dummy.position.set(-w+q*2*w,f.y+Math.sin(q*9+f.ph)*.12,f.z);dummy.rotation.set(0,0,Math.sin(q*14+f.ph)*.08);dummy.scale.setScalar(q<0||q>1?0:f.s);dummy.updateMatrix();pass.setMatrixAt(i,dummy.matrix)}pass.instanceMatrix.needsUpdate=true;if(!pass.visible)passT0=-1}
+  if(burstT0>0){const k=(now-burstT0)/1600;burst.material.opacity=k<1?.9*(1-k):0;for(let i=0;i<burstN;i++){burstP[i*3]+=burstV[i].x*dt*.4;burstP[i*3+1]+=burstV[i].y*dt*.9}burstG.attributes.position.needsUpdate=true;if(k>1)burstT0=-1}
   R.render(scene,cam);requestAnimationFrame(loop)}
 
 /* ===== ล็อกรหัส ===== */
 $('#lockTo').textContent='ถึง '+DATA.to;$('#ct').textContent=N;
-if(SAMPLE)$('#lockHint').textContent='ตัวอย่าง: รหัสคือ 1402';
+if(SAMPLE)$('#lockHint').textContent='หน้าตัวอย่าง · รหัสคือ 1402';
+let wrong=0;
+async function findPin(){for(let a=0;a<10000;a+=500){const L=[];for(let n=a;n<a+500;n++)L.push(String(n).padStart(4,'0'));const H=await Promise.all(L.map(hashPin));const i=H.indexOf(DATA.pinHash);if(i>=0)return L[i]}return null}
+async function showClue(){const c=$('#clue');c.classList.remove('on');await wait(250);
+  const h=[DATA.hint1,DATA.hint2].map(x=>x&&String(x).trim()),t=h[wrong-1]||(wrong===2&&h[0]);
+  if(wrong<3){if(t){c.innerHTML=`<small>คำใบ้</small>`;c.append(t)}else c.textContent='ยังไม่ถูก ลองใหม่อีกครั้งนะ'}
+  else{const pin=DATA.pin||await findPin();c.innerHTML=`<small>ไม่เป็นไร บอกให้ก็ได้</small>รหัสคือ <b>${pin||''}</b>`}
+  c.classList.add('on')}
 const KEYS=['1','2','3','4','5','6','7','8','9','','0','del'];
 $('#pad').innerHTML=KEYS.map(k=>k===''?'<span></span>':k==='del'?'<button class="key fn" data-k="del" aria-label="ลบ"><svg viewBox="0 0 24 24"><path d="M9 5h11v14H9l-6-7z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></svg></button>':`<button class="key" data-k="${k}">${k}</button>`).join('');
 let code='';const dots=$$('#dots i');
@@ -411,23 +459,31 @@ $('#pad').addEventListener('click',async e=>{const b=e.target.closest('.key');if
   code+=k;SFX.key();showDots();try{navigator.vibrate&&navigator.vibrate(8)}catch(err){}
   if(code.length===4){const ok=(await hashPin(code))===DATA.pinHash;
     if(ok){mode='diving';$('#dots').classList.add('ok');SFX.ok();music();await wait(500);startDive()}
-    else{$('#dots').classList.add('bad');SFX.bad();try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(err){}await wait(600);$('#dots').classList.remove('bad');code='';showDots()}}});
+    else{$('#dots').classList.add('bad');SFX.bad();try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(err){}await wait(600);$('#dots').classList.remove('bad');code='';showDots();wrong++;showClue()}}});
 addEventListener('keydown',e=>{if(mode!=='lock')return;const b=/^\d$/.test(e.key)?$(`.key[data-k="${e.key}"]`):e.key==='Backspace'?$('.key[data-k="del"]'):null;if(b){b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),150);b.click()}});
 $('#skip').addEventListener('click',()=>{if(mode!=='lock')return;unlockAudio();mode='diving';music();startDive()});
 
 /* ===== ดำลงไป ===== */
-async function startDive(){$('#lock').classList.add('off');SFX.whoosh();$('#dive').classList.add('on');
-  const r0=baseR();ctl.r=ctl.tr=r0;let k=0;const D=RM?1200:6200,t0=performance.now(),dep=$('#dep'),dl=$('#dline');
-  camOverride=()=>{k=Math.min(1,(performance.now()-t0)/D);const e=1-Math.pow(1-k,3);ctl.th=.6+e*.9;ctl.ph=1.25;
-    const s=Math.sin(ctl.ph);cam.position.set(r0*s*Math.sin(ctl.th),ctl.tgt.y+r0*Math.cos(ctl.ph)+(1-e)*42,r0*s*Math.cos(ctl.th));cam.lookAt(0,ctl.tgt.y+(1-e)*30,0);
-    scene.fog.density=.012+e*.018;dep.textContent=Math.round(e*200)};
-  dl.textContent='กำลังดำลงไปในทะเลลึก…';dl.classList.add('on');await wait(D*.45);dl.classList.remove('on');await wait(500);
-  dl.textContent='ที่ที่มีแค่เราสองคน';dl.classList.add('on');await wait(D*.55-500);
-  camOverride=null;scene.fog.density=.03;$('#dive').classList.remove('on');ctl.on=true;mode='explore';
+const sm=t=>t<=0?0:t>=1?1:t*t*(3-2*t),V3=(x,y,z)=>new THREE.Vector3(x,y,z);
+const P_LOCK=()=>V3(Math.sin(T*.15)*1.2,SURF+5.5+Math.sin(T*.6)*.25,30),L_LOCK=V3(0,SURF+2,-60);
+async function startDive(){$('#lock').classList.add('off');SFX.whoosh();
+  const r0=baseR();ctl.r=ctl.tr=r0;ctl.th=1.5;ctl.ph=1.25;
+  const s1=Math.sin(ctl.ph),FIN=V3(r0*s1*Math.sin(ctl.th),ctl.tgt.y+r0*Math.cos(ctl.ph),r0*s1*Math.cos(ctl.th)),FL=ctl.tgt.clone();
+  const P0=P_LOCK(),keys=[ // [เวลา, ตำแหน่ง, จุดมอง]
+    [0,P0,L_LOCK.clone()],[.34,V3(0,SURF+1.2,6),V3(0,SURF-2,-24)],[.5,V3(0,SURF-5,-2),V3(0,SURF-16,-8)],[1,FIN,FL]];
+  const D=RM?1500:8200,t0=performance.now(),dep=$('#dep'),dl=$('#dline');let crossed=false;
+  camOverride=()=>{const k=Math.min(1,(performance.now()-t0)/D);let j=0;while(j<keys.length-2&&k>keys[j+1][0])j++;
+    const A=keys[j],B=keys[j+1],u=sm((k-A[0])/(B[0]-A[0]));cam.position.lerpVectors(A[1],B[1],u);cam.lookAt(new THREE.Vector3().lerpVectors(A[2],B[2],u));
+    const under=cam.position.y<SURF;scene.fog.density=under?.018+.012*sm((k-.5)/.5):.006;
+    if(under&&!crossed){crossed=true;splashFx();$('#dive').classList.add('on');passT0=performance.now()+(RM?99999:500);
+      (async()=>{dl.textContent='กำลังดำลงไปในทะเลลึก…';dl.classList.add('on');await wait(D*.25);dl.classList.remove('on');await wait(500);dl.textContent='ที่ที่มีแค่เราสองคน';dl.classList.add('on')})()}
+    dep.textContent=under?Math.round(200*Math.min(1,(SURF-cam.position.y)/(SURF-FIN.y))):0};
+  await wait(D);
+  camOverride=null;scene.fog.density=.03;$('#dive').classList.remove('on');$('#dline').classList.remove('on');ctl.on=true;mode='explore';
   $('#count').classList.add('on');$('#hint3d').classList.add('on');setTimeout(()=>{if(mode==='explore')$('#hint3d').classList.remove('on')},6500)}
 
-/* เริ่ม: ตอนล็อก กล้องลอยอยู่ใกล้ผิวน้ำ เห็นแสงจันทร์กับฟอง */
-camOverride=()=>{const r0=baseR(),s=Math.sin(1.25);cam.position.set(r0*s*Math.sin(.6+T*.02),.4+r0*Math.cos(1.25)+42,r0*s*Math.cos(.6+T*.02));cam.lookAt(0,30,0);scene.fog.density=.012};
+/* เริ่ม: ตอนล็อก ลอยอยู่เหนือผิวทะเลตอนกลางคืน เห็นดวงจันทร์ */
+camOverride=()=>{cam.position.copy(P_LOCK());cam.lookAt(L_LOCK);scene.fog.density=.006};
 let saved=null;try{saved=localStorage.getItem('view')}catch(e){}
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 setView(PREVIEW||OCODE||EMBED?'mobile':(saved||(fine?'desktop':'mobile')));

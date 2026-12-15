@@ -82,8 +82,10 @@ input:focus,textarea:focus{border-color:var(--glow);box-shadow:0 0 0 4px rgba(12
     <label><span>ไลน์ หรือเบอร์ของคุณ <small>(ร้านจะส่งลิงก์กลับให้ทางนี้)</small></span><input type="text" name="contact" placeholder="เช่น Line ID หรือ 08x-xxx-xxxx"></label>
   </section>
   <section class="sec"><h2><span class="n">2</span>รหัสเข้า 4 หลัก</h2>
-    <p class="hint">แฟนต้องกดรหัสนี้บนแป้นฟองอากาศก่อนดำลงไป เช่น วันที่เริ่มคบ (1402)</p>
+    <p class="hint">แฟนต้องกดรหัสนี้บนแป้นฟองอากาศก่อนดำลงไป เช่น วันที่เริ่มคบ (1402) · กดผิดครั้งที่ 1 ขึ้นคำใบ้ 1 · ผิดครั้งที่ 2 ขึ้นคำใบ้ 2 · ผิดครั้งที่ 3 เว็บบอกรหัสให้</p>
     <label><span>รหัส</span><input type="tel" name="pin" class="pin" maxlength="4" inputmode="numeric" pattern="[0-9]*" placeholder="····"></label>
+    <label><span>คำใบ้ 1</span><input type="text" name="hint1" placeholder="วันที่เราเริ่มคบกัน (วัน+เดือน)"></label>
+    <label><span>คำใบ้ 2</span><input type="text" name="hint2" placeholder="วันแห่งความรัก เดือนกุมภาพันธ์"></label>
   </section>
   <section class="sec"><h2><span class="n">3</span>ฟองความทรงจำ 12 ฟอง</h2>
     <p class="hint">รูปจะลอยอยู่ในฟองเรืองแสงใต้ทะเล แตะแล้วเห็นรูปเต็มกับข้อความ</p>
@@ -128,7 +130,7 @@ const V=n=>$(`[name="${n}"]`).value;
 const pinOk=()=>/^\d{4}$/.test(V('pin'));
 function secs(t){t=String(t||'').trim();if(!t)return 0;const p=t.split(/[:.]/).map(Number);if(p.some(isNaN))return 0;return p.length>1?p[0]*60+p[1]:p[0]}
 function collect(){
-  return{tpl:'ocean',to:V('to'),from:V('from'),letter:V('letter'),end:V('end'),
+  return{tpl:'ocean',to:V('to'),from:V('from'),hint1:V('hint1'),hint2:V('hint2'),letter:V('letter'),end:V('end'),
     photos:Array.from({length:N},(_,i)=>({photo:files['p'+i]||null,cap:V('c'+i)})),music:files.music||null,musicStart:secs(V('trackAt'))}}
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function save(){const d={};$$('#f input:not([type=file]),#f textarea').forEach(e=>{if(e.name!=='pin')d[e.name]=e.value});try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
