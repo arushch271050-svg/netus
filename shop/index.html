@@ -320,7 +320,7 @@ html.intro .device-toggle,html.intro .snd{opacity:0;pointer-events:none}
     <div class="grid">
       <a class="cat main box-red" href="#general" style="--i:0;--r:-1.2deg"><span class="rb"></span><svg class="bow" viewBox="0 0 54 40" aria-hidden="true"><g fill="url(#gGold)" stroke="#9a6d28" stroke-width=".8" stroke-linejoin="round"><path d="M25 19l-7 18 5-3 3 4 1-19zM29 19l7 18-5-3-3 4-1-19z"/><path d="M27 18C20 6 8 2 6 9s8 12 21 9z"/><path d="M27 18C34 6 46 2 48 9s-8 12-21 9z"/><ellipse cx="27" cy="18" rx="4.6" ry="4.1"/></g><path d="M12 9c3-2 8 0 11 6M42 9c-3-2-8 0-11 6" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1" stroke-linecap="round"/></svg>
         <svg class="ic" viewBox="0 0 48 48"><path d="M24 38s-13-7.6-13-17a7 7 0 0 1 13-3.6A7 7 0 0 1 37 21c0 9.4-13 17-13 17z"/><path d="M38 7v6M35 10h6M9 33v4M7 35h4"/></svg>
-        <b>ทั่วไป</b><small>Everyday</small><span class="meta">4 แบบ<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <b>ทั่วไป</b><small>Everyday</small><span class="meta">3 แบบ<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       <a class="cat main box-cream" href="#birthday" style="--i:1;--r:1deg"><span class="rb"></span><svg class="bow" viewBox="0 0 54 40" aria-hidden="true"><g fill="url(#gRed)" stroke="#6e1220" stroke-width=".8" stroke-linejoin="round"><path d="M25 19l-7 18 5-3 3 4 1-19zM29 19l7 18-5-3-3 4-1-19z"/><path d="M27 18C20 6 8 2 6 9s8 12 21 9z"/><path d="M27 18C34 6 46 2 48 9s-8 12-21 9z"/><ellipse cx="27" cy="18" rx="4.6" ry="4.1"/></g><path d="M12 9c3-2 8 0 11 6M42 9c-3-2-8 0-11 6" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1" stroke-linecap="round"/></svg>
         <svg class="ic" viewBox="0 0 48 48"><path d="M10 40h28M12 40V27h24v13M12 32c3 2 5 2 8 0s5-2 8 0 5 2 8 0"/><path d="M24 27v-6"/><path d="M24 15c-1.8 2-1.8 3.6 0 4.4 1.8-.8 1.8-2.4 0-4.4z"/></svg>
         <b>วันเกิด</b><small>Birthday</small><span class="meta">2 แบบ<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
@@ -342,7 +342,7 @@ html.intro .device-toggle,html.intro .snd{opacity:0;pointer-events:none}
   <main class="wrap view" id="general">
     <div class="copy">
       <button type="button" class="back" id="back"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>ทุกโอกาส</button>
-      <div class="eyebrow" id="catE">หมวดทั่วไป · 4 แบบ</div>
+      <div class="eyebrow" id="catE">หมวดทั่วไป · 3 แบบ</div>
       <h1 class="h1s" id="catH">ใช้ได้ทุกโอกาส</h1>
       <p class="lead" id="catL">ทุกแบบใส่รูป ข้อความ และเพลงของคุณเองได้ ลองแตะเล่นในจอได้เลย</p>
       <div class="tabs" role="tablist" id="tabs"><span class="ind" id="ind"></span>
@@ -497,7 +497,7 @@ show.addEventListener('pointermove',e=>{if(root.dataset.fx!=='pointer')return;co
 show.addEventListener('pointerleave',()=>{phone.style.setProperty('--ry','0deg');phone.style.setProperty('--rx','0deg')});
 
 /* หมวด: #general #birthday ... ไม่มี hash = หน้าเลือกหมวด (ปุ่มย้อนกลับของเบราว์เซอร์ใช้ได้) */
-const CATS={general:{e:'หมวดทั่วไป · 4 แบบ',h:'ใช้ได้ทุกโอกาส',l:'ทุกแบบใส่รูป ข้อความ และเพลงของคุณเองได้ ลองแตะเล่นในจอได้เลย',t:['gacha','cinema','ocean','bloom']},
+const CATS={general:{e:'หมวดทั่วไป · 3 แบบ',h:'ใช้ได้ทุกโอกาส',l:'ทุกแบบใส่รูป ข้อความ และเพลงของคุณเองได้ ลองแตะเล่นในจอได้เลย',t:['gacha','cinema','ocean']},
   birthday:{e:'หมวดวันเกิด · 2 แบบ',h:'เค้กวันเกิดให้คนพิเศษ',l:'ส่งให้แฟน ครอบครัว หรือเพื่อนก็ได้ ใส่ชื่อ อายุ รูป และเพลงเอง ลองแตะเล่นในจอได้เลย',t:['wish','vip']}};
 const cats=$('#cats'),gen=$('#general');let cur=null,curC=null;
 function route(){const h=location.hash.slice(1),c=CATS[h]?h:null;const nx=c?gen:cats;if(nx===cur&&c===curC)return;
