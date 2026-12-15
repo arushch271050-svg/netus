@@ -42,6 +42,7 @@ header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;
 .brand i{font:600 28px var(--it);color:var(--gold)}
 .brand .hat{position:absolute;left:-9px;top:-17px;width:26px;height:22px;transform:rotate(-18deg);pointer-events:none}
 header small{color:var(--mute);font-size:13px;text-align:right;line-height:1.35}
+.hdr{display:flex;flex-direction:column;align-items:flex-end;gap:8px}.track{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:999px;background:#c22b3d;color:#fff;font:600 13px/1 "IBM Plex Sans Thai",system-ui,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:0 8px 18px -10px rgba(194,43,61,.8);transition:transform .15s cubic-bezier(.22,1,.36,1)}.track:active{transform:scale(.96)}
 
 .wrap{display:grid;gap:0;padding:34px 22px 120px}
 .copy{display:flex;flex-direction:column}
@@ -306,7 +307,7 @@ html.intro .device-toggle,html.intro .snd{opacity:0;pointer-events:none}
     <linearGradient id="gIce" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dfe9f2" stop-opacity=".6"/></linearGradient>
     <linearGradient id="gRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef5a6c"/><stop offset=".55" stop-color="#b72437"/><stop offset="1" stop-color="#e04a5c"/></linearGradient></defs></svg>
   <svg class="garland" id="garland" aria-hidden="true"></svg>
-  <header><div class="brand"><svg class="hat" viewBox="0 0 26 22" aria-hidden="true"><path d="M3 17C5 8 11 2 19 4c3 1 4 5 3 9" fill="#c22b3d"/><rect x="1" y="15" width="22" height="5" rx="2.5" fill="#fdf8ee"/><circle cx="22" cy="13" r="3" fill="#fdf8ee"/></svg>Net<i style="font-variant-numeric:lining-nums">1ove</i></div><small>เว็บของขวัญ<br>สำหรับคนที่คุณรัก</small></header>
+  <header><div class="brand"><svg class="hat" viewBox="0 0 26 22" aria-hidden="true"><path d="M3 17C5 8 11 2 19 4c3 1 4 5 3 9" fill="#c22b3d"/><rect x="1" y="15" width="22" height="5" rx="2.5" fill="#fdf8ee"/><circle cx="22" cy="13" r="3" fill="#fdf8ee"/></svg>Net<i style="font-variant-numeric:lining-nums">1ove</i></div><div class="hdr"><small>เว็บของขวัญ<br>สำหรับคนที่คุณรัก</small><a class="track" href="../order.html">ติดตามออเดอร์</a></div></header>
   <!-- หน้าเลือกหมวด (ซินสั่ง 15 ธ.ค.) · ธีมคริสต์มาส กล่องของขวัญ (ซินสั่ง 15 ธ.ค.) -->
   <main class="cats view on" id="cats">
     <div class="eyebrow">เลือกโอกาส</div>

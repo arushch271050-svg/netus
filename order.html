@@ -85,6 +85,13 @@ label.f span{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
 .qrv{position:fixed;inset:0;z-index:55;background:rgba(20,18,16,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px}
 .qrv img{max-width:100%;max-height:calc(100vh - 170px);border-radius:18px}
 .qrv p{color:#fff;opacity:.7;font-size:13px;margin:0}
+/* เวลาทำการ + ติดตามออเดอร์ (ซินสั่ง 16 ธ.ค.) */
+.hours{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;margin-top:14px;border-radius:18px;padding:13px 15px;background:#eef5f1;border:1px solid #c7e2d3;color:#1f4a35;font-size:14px}
+.hours svg{width:26px;height:26px;fill:none;stroke:#2f8a5b;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
+.hours b{display:block;font:700 16px/1.4 var(--f);color:#1f5e3d}
+.pin{width:100%;font:700 26px/1 var(--f);letter-spacing:.5em;text-align:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 0 12px .5em;outline:none;color:var(--ink)}
+.pin:focus{border-color:var(--gold)}
+.nocp{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.nocp .btn{min-height:38px;padding:0 14px;font-size:14px}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -95,6 +102,7 @@ label.f span{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
   <!-- 1) สั่งซื้อใหม่ ?tpl= -->
   <section id="buy" hidden>
     <h1>สั่งซื้อ</h1><p class="mute">จ่ายเงิน ส่งสลิป แล้วกรอกข้อมูลได้เลย</p>
+    <div class="hours"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>ร้านเปิด 09:00 – 21:00 น. ทุกวัน</b>ในเวลาทำการ ร้านจะอนุมัติออเดอร์ภายใน 1 ชั่วโมง ถ้าเกิน 1 ชั่วโมง ทักร้านในแชตหน้าออเดอร์ได้เลย</div></div>
     <div class="card"><div class="tpl"><div><div class="mute">แบบที่เลือก</div><b id="bName"></b><span class="sw" id="bSw"></span></div><div class="price" id="bPrice">฿000</div></div></div>
     <div class="card"><h2><span class="num">1</span>สแกนจ่าย</h2>
       <img class="qr" id="payQR" alt="QR รับเงินของร้าน" hidden><div class="noqr" id="noQR" hidden>ร้านกำลังเพิ่ม QR รับเงิน<br>ทักร้านในหน้าออเดอร์ได้</div>
@@ -102,18 +110,20 @@ label.f span{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
     <div class="card"><h2><span class="num">2</span>แนบสลิป</h2>
       <label class="file" id="slipBox"><input type="file" accept="image/*" id="slip"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span id="slipT">แตะเพื่อเลือกรูปสลิป</span></label>
       <label class="f" style="display:block;margin-top:14px"><span>ชื่อเล่นของคุณ (ไม่บังคับ ให้ร้านเรียก)</span><input type="text" id="nick" maxlength="40" placeholder="เช่น มิ้นท์"></label>
+      <label class="f" style="display:block;margin-top:14px"><span>ตั้งรหัส 4 หลัก (จำไว้ ใช้คู่กับเลขออเดอร์ เพื่อกลับมาดูออเดอร์จากเครื่องไหนก็ได้)</span><input class="pin" type="tel" inputmode="numeric" id="pin" maxlength="4" autocomplete="off" placeholder="••••"></label>
       <button class="btn pri full" id="buyBtn" type="button" disabled>ส่งสลิป สั่งซื้อ</button></div>
   </section>
 
   <!-- 2) หน้าออเดอร์ ?o=&t= -->
   <section id="mine" hidden>
-    <div class="card" style="margin-top:6px"><div class="mute">เลขออเดอร์</div><div class="ono" id="mNo"></div><div class="mute" id="mTpl"></div>
+    <div class="card" style="margin-top:6px"><div class="mute">เลขออเดอร์</div><div class="nocp"><div class="ono" id="mNo"></div><button class="btn gh" type="button" id="mNoCopy">คัดลอกเลข</button></div><div class="mute" id="mTpl"></div>
       <ol class="steps" id="mSteps"></ol>
       <div class="note bad" id="mBad" hidden>ร้านตรวจแล้ว สลิปไม่ถูกต้อง ส่งสลิปใหม่ได้ด้านล่าง หรือทักร้านในแชต
         <label class="file" style="margin-top:10px;min-height:90px"><input type="file" accept="image/*" id="reslip"><span>แตะเพื่อส่งสลิปใหม่</span></label></div>
       <div class="warn" id="mWarn" hidden><b>สำคัญ: กรอกข้อมูลให้เสร็จภายใน 1 ชั่วโมง</b><div class="dl" id="mDl"></div><div>ถ้าไม่กรอกภายในเวลา ร้านอาจลบออเดอร์นี้</div>
-        <ul><li>อย่าปิดหรือออกจากหน้านี้ จนกว่าจะกรอกข้อมูลเสร็จ</li><li>คัดลอกลิงก์หน้านี้เก็บไว้ ใช้ติดตามงาน และรับลิงก์ของขวัญตอนเสร็จ</li></ul>
+        <ul><li>จำเลขออเดอร์และรหัส 4 หลักไว้ หรือคัดลอกเก็บไว้ ถ้าเผลอออกจากหน้า กลับมาได้ที่ปุ่ม "ติดตามออเดอร์" หน้าร้าน</li><li>อย่าปิดหรือออกจากหน้านี้ จนกว่าจะกรอกข้อมูลเสร็จ</li><li>คัดลอกลิงก์หน้านี้เก็บไว้ ใช้ติดตามงาน และรับลิงก์ของขวัญตอนเสร็จ</li></ul>
         <button class="btn gh full" type="button" id="mWarnCopy" style="margin-top:10px">คัดลอกลิงก์หน้านี้เก็บไว้</button></div>
+      <div id="mHours"><div class="hours"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>ร้านเปิด 09:00 – 21:00 น. ทุกวัน</b>ในเวลาทำการ ร้านจะอนุมัติออเดอร์ภายใน 1 ชั่วโมง ถ้าเกิน 1 ชั่วโมง ทักร้านในแชตหน้าออเดอร์ได้เลย</div></div></div>
       <a class="btn gold full" id="mForm" hidden>กรอกข้อมูลของขวัญ</a>
       <div id="mDone" hidden>
         <div class="note" style="background:#eaf6ef;border-color:#bfe3cd;color:#1f5e3d">เสร็จแล้ว ส่งลิงก์หรือการ์ด QR ให้คนพิเศษของคุณได้เลย</div>
@@ -122,7 +132,7 @@ label.f span{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
         <p class="mute" id="mExp" style="margin:8px 0 0"></p>
       </div>
     </div>
-    <div class="card"><h2>เก็บหน้านี้ไว้</h2><p class="mute" style="margin:0">กลับมาดูสถานะ กรอกข้อมูล และคุยกับร้านได้จากลิงก์นี้ (เครื่องนี้จำไว้ให้แล้ว)</p>
+    <div class="card"><h2>เก็บหน้านี้ไว้</h2><p class="mute" style="margin:0">กลับมาดูสถานะ กรอกข้อมูล และคุยกับร้านได้จากลิงก์นี้ หรือใช้เลขออเดอร์ + รหัส 4 หลัก ที่ปุ่ม "ติดตามออเดอร์" หน้าร้าน</p>
       <div class="keep"><input type="text" readonly id="mSelf"><button class="btn gh" type="button" id="mSelfCopy">คัดลอก</button></div></div>
     <div class="card"><h2>คุยกับร้าน</h2>
       <div class="chat" id="chat"></div>
@@ -131,7 +141,12 @@ label.f span{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
 
   <!-- 3) ไม่มีพารามิเตอร์: ออเดอร์ในเครื่องนี้ -->
   <section id="list" hidden>
-    <h1>ออเดอร์ของฉัน</h1><p class="mute">ออเดอร์ที่สั่งจากเครื่องนี้</p>
+    <h1>ติดตามออเดอร์</h1><p class="mute">ใส่เลขออเดอร์ และรหัส 4 หลักที่ตั้งไว้ตอนสั่งซื้อ</p>
+    <div class="card"><label class="f" style="display:block"><span>เลขออเดอร์ (8 ตัว)</span><input type="text" id="tNo" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="เช่น 1A2B3C4D" style="font:700 20px var(--f);letter-spacing:.08em;text-transform:uppercase"></label>
+      <label class="f" style="display:block;margin-top:12px"><span>รหัส 4 หลัก</span><input class="pin" type="tel" inputmode="numeric" id="tPin" maxlength="4" autocomplete="off" placeholder="••••"></label>
+      <button class="btn pri full" type="button" id="tGo">ดูออเดอร์</button>
+      <p class="mute" style="margin:10px 0 0">จำไม่ได้? เปิดลิงก์หน้าออเดอร์ที่คัดลอกเก็บไว้ หรือเปิดเว็บนี้จากเครื่องและแอปเดิมที่ใช้สั่ง (ดูรายการด้านล่าง)</p></div>
+    <h2 style="font:600 17px var(--f);margin:22px 0 0">ออเดอร์ที่สั่งจากเครื่องนี้</h2>
     <div class="card list" id="lItems"></div>
     <a class="btn pri full" href="shop/">เลือกแบบที่หน้าร้าน</a>
   </section>
@@ -161,6 +176,7 @@ async function shrink(file){try{const bmp=await createImageBitmap(file,{imageOri
   const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));return b||file}catch(e){return file}}
 const fmt=t=>t?new Date(t).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'';
 const copy=async(inp)=>{try{await navigator.clipboard.writeText(inp.value)}catch(e){inp.select();document.execCommand('copy')}toast('คัดลอกแล้ว')};
+const copyT=async t=>{try{await navigator.clipboard.writeText(t)}catch(e){const i=document.createElement('input');i.value=t;document.body.appendChild(i);i.select();document.execCommand('copy');i.remove()}toast('คัดลอกแล้ว')};
 const q=new URLSearchParams(location.search),R=/^[0-9a-f-]{36}$/i;
 
 /* ===== 1) สั่งซื้อใหม่ ===== */
@@ -171,11 +187,13 @@ if(q.get('tpl')&&T[q.get('tpl')]){
   let slip=null;
   $('#slip').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;slip=f;const box=$('#slipBox');box.classList.add('ok');
     let im=box.querySelector('img');if(!im){im=document.createElement('img');box.appendChild(im)}im.src=URL.createObjectURL(f);$('#slipT').textContent='เปลี่ยนรูปสลิป';$('#buyBtn').disabled=false});
+  const pinEl=$('#pin');pinEl.addEventListener('input',()=>{pinEl.value=pinEl.value.replace(/\D/g,'').slice(0,4)});
   $('#buyBtn').addEventListener('click',async()=>{if(!slip){toast('แนบรูปสลิปก่อน');return}
+    if(!/^\d{4}$/.test(pinEl.value)){toast('ตั้งรหัส 4 หลักก่อน');pinEl.focus();return}
     busy(true,'กำลังส่งสลิป…');const id=uuid();
     try{const b=await shrink(slip),ext=b.type==='image/jpeg'?'jpg':((slip.name.split('.').pop()||'jpg').toLowerCase()),path=`orders/${id}/slip.${ext}`;
       const up=await sb.storage.from('media').upload(path,b,{contentType:b.type||slip.type,upsert:false});if(up.error)throw up.error;
-      const {data,error}=await sb.rpc('buy_order',{p_id:id,p_tpl:tpl,p_slip:path,p_nick:$('#nick').value});if(error)throw error;
+      const {data,error}=await sb.rpc('buy_order',{p_id:id,p_tpl:tpl,p_slip:path,p_nick:$('#nick').value,p_pin:pinEl.value});if(error)throw error;
       remember({o:id,t:data.token,tpl,no:data.no,at:Date.now()});location.replace(`order.html?o=${id}&t=${data.token}&new=1`)}
     catch(e){busy(false);toast('ส่งไม่สำเร็จ ลองอีกครั้ง');console.warn(e)}});
 }
@@ -198,22 +216,25 @@ else if(R.test(q.get('o')||'')&&R.test(q.get('t')||'')){
     $('#mSteps').innerHTML=S.map(([s,c])=>`<li class="${c}"><i></i><span>${s}</span></li>`).join('');
     $('#mBad').hidden=!bad;
     const canFill=O.status==='paid'||O.status==='pending';const f=$('#mForm');f.hidden=!canFill;f.textContent=filled?'แก้ข้อมูลของขวัญ':'กรอกข้อมูลของขวัญ';f.href=`${O.tpl}/form.html?order=${id}&t=${tok}`;
-    $('#mDone').hidden=!(appr&&O.code);
+    $('#mDone').hidden=!(appr&&O.code);$('#mHours').hidden=appr;
     if(appr&&O.code){$('#mLink').value=`${base}${O.tpl}/?o=${O.code}`;$('#mExp').textContent=O.plan==='premium'?'เก็บถาวร':(O.expires_at?'ใช้ได้ถึง '+new Date(O.expires_at).toLocaleDateString('th-TH',{day:'numeric',month:'long',year:'numeric'}):'')}
     const M=O.msgs||[];if(M.length!==lastN){const ch=$('#chat'),atEnd=ch.scrollHeight-ch.scrollTop-ch.clientHeight<40||lastN<0;lastN=M.length;
       ch.innerHTML=M.length?M.map(m=>`<div class="msg ${m.who}">${esc(m.body)}<small>${m.who==='s'?'ร้าน · ':''}${fmt(m.at)}</small></div>`).join(''):'<div class="empty">มีคำถามอะไร พิมพ์ถึงร้านได้เลย</div>';
       if(atEnd)ch.scrollTop=ch.scrollHeight}}
-  $('#mCopy').onclick=()=>copy($('#mLink'));
+  $('#mCopy').onclick=()=>copy($('#mLink'));$('#mNoCopy').onclick=()=>{if(O)copyT('#'+O.no)};
   $('#mWarnCopy').onclick=()=>copy($('#mSelf'));
   function sheet(O){const d=new Date(new Date(O.created_at).getTime()+36e5).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
     const S=document.createElement('div');S.className='sheet';
     S.innerHTML=`<div class="in" role="dialog" aria-modal="true"><h3>ได้รับสลิปแล้ว</h3><div class="mute">เลขออเดอร์ของคุณ</div><div class="no">#${esc(O.no)}</div>
       <div class="it"><i>1</i><div><b>กรอกข้อมูลให้เสร็จภายใน 1 ชั่วโมง (ก่อน ${d} น.)</b><span>ถ้าไม่กรอกภายในเวลา ร้านอาจลบออเดอร์นี้</span></div></div>
       <div class="it"><i>2</i><div><b>อย่าออกจากหน้านี้ จนกว่าจะกรอกเสร็จ</b><span>กรอกเสร็จแล้วจะกลับมาหน้านี้ให้เอง</span></div></div>
-      <div class="it"><i>3</i><div><b>คัดลอกลิงก์หน้านี้เก็บไว้</b><span>ใช้ติดตามงาน คุยกับร้าน และรับลิงก์ของขวัญตอนเสร็จ</span></div></div>
-      <button class="btn gh full" type="button" data-s="c">คัดลอกลิงก์เก็บไว้</button><button class="btn pri full" type="button" data-s="x" style="margin-top:10px">เข้าใจแล้ว ไปกรอกข้อมูล</button></div>`;
+      <div class="it"><i>3</i><div><b>จำเลขออเดอร์ #${esc(O.no)} และรหัส 4 หลักที่ตั้งไว้</b><span>หรือคัดลอกเก็บไว้ ถ้าเผลอออกจากหน้า กลับมาได้ที่ปุ่ม "ติดตามออเดอร์" หน้าร้าน</span></div></div>
+      <div class="it"><i>4</i><div><b>คัดลอกลิงก์หน้านี้เก็บไว้</b><span>ใช้ติดตามงาน คุยกับร้าน และรับลิงก์ของขวัญตอนเสร็จ</span></div></div>
+      <div class="it"><i>5</i><div><b>ร้านเปิด 09:00 – 21:00 น.</b><span>ในเวลาทำการ ร้านอนุมัติภายใน 1 ชั่วโมง เกิน 1 ชั่วโมงทักร้านในแชตได้เลย</span></div></div>
+      <button class="btn gh full" type="button" data-s="n">คัดลอกเลขออเดอร์</button>
+      <button class="btn gh full" type="button" data-s="c" style="margin-top:10px">คัดลอกลิงก์เก็บไว้</button><button class="btn pri full" type="button" data-s="x" style="margin-top:10px">เข้าใจแล้ว ไปกรอกข้อมูล</button></div>`;
     document.body.appendChild(S);
-    S.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;if(b.dataset.s==='c'){copy($('#mSelf'));b.textContent='คัดลอกแล้ว';return}S.remove();const f=$('#mForm');if(!f.hidden)f.scrollIntoView({behavior:'smooth',block:'center'})})}
+    S.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;if(b.dataset.s==='c'){copy($('#mSelf'));b.textContent='คัดลอกแล้ว';return}if(b.dataset.s==='n'){copyT('#'+O.no);b.textContent='คัดลอกเลขแล้ว';return}S.remove();const f=$('#mForm');if(!f.hidden)f.scrollIntoView({behavior:'smooth',block:'center'})})}
   $('#mQR').onclick=async()=>{const c=await drawQR($('#mLink').value,O.tpl);const blob=await new Promise(r=>c.toBlob(r,'image/png')),u=URL.createObjectURL(blob),file=new File([blob],`net1ove-qr-${O.no}.png`,{type:'image/png'});
     const V=document.createElement('div');V.className='qrv';V.innerHTML=`<img alt="การ์ด QR" src="${u}"><p>กดค้างที่รูปเพื่อบันทึกก็ได้</p><div style="display:flex;gap:8px"><button class="btn pri" data-q="s">บันทึก / ส่งต่อ</button><button class="btn gh" data-q="x">ปิด</button></div>`;
     document.body.appendChild(V);V.addEventListener('click',async e=>{const b=e.target.closest('[data-q]');if(!b){if(e.target===V)V.remove();return}if(b.dataset.q==='x'){V.remove();return}
@@ -231,6 +252,15 @@ else if(R.test(q.get('o')||'')&&R.test(q.get('t')||'')){
 }
 /* ===== 3) ออเดอร์ในเครื่องนี้ ===== */
 else{const L=mine();$('#list').hidden=false;
+  const tNo=$('#tNo'),tPin=$('#tPin');tPin.addEventListener('input',()=>{tPin.value=tPin.value.replace(/\D/g,'').slice(0,4)});
+  async function track(){const n=tNo.value.replace(/[^0-9a-f]/gi,'');if(n.length!==8){toast('เลขออเดอร์ต้องมี 8 ตัว');tNo.focus();return}
+    if(!/^\d{4}$/.test(tPin.value)){toast('ใส่รหัส 4 หลัก');tPin.focus();return}
+    $('#tGo').disabled=true;const {data,error}=await sb.rpc('find_order',{p_no:n,p_pin:tPin.value});$('#tGo').disabled=false;
+    if(error||!data){toast('ลองอีกครั้ง');return}
+    if(data.err==='locked'){toast('ใส่ผิดหลายครั้ง รอ 15 นาทีแล้วลองใหม่');return}
+    if(data.err){toast('เลขออเดอร์หรือรหัสไม่ถูก');return}
+    remember({o:data.o,t:data.t,no:n.toUpperCase(),at:Date.now()});location.href=`order.html?o=${data.o}&t=${data.t}`}
+  $('#tGo').onclick=track;tPin.addEventListener('keydown',e=>{if(e.key==='Enter')track()});
   $('#lItems').innerHTML=L.length?L.map(x=>`<a href="order.html?o=${esc(x.o)}&t=${esc(x.t)}"><span><b>#${esc(x.no||x.o.slice(0,8).toUpperCase())}</b><br><span class="mute">${esc((T[x.tpl]||{}).n||'')}</span></span><span class="mute">ดู ›</span></a>`).join(''):'<p class="mute" style="margin:0">ยังไม่มีออเดอร์ในเครื่องนี้</p>'}
 
 /* การ์ด QR (แบบเดียวกับหลังบ้าน) */
