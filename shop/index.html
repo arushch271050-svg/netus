@@ -153,7 +153,7 @@ html[data-view="mobile"] .device-toggle .pill{transform:translateX(54px)}
         <b>ทั่วไป</b><small>Everyday</small><span class="meta">3 แบบ<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       <a class="cat main" href="#birthday" style="--i:1">
         <svg viewBox="0 0 48 48"><path d="M10 40h28M12 40V27h24v13M12 32c3 2 5 2 8 0s5-2 8 0 5 2 8 0"/><path d="M24 27v-6"/><path d="M24 15c-1.8 2-1.8 3.6 0 4.4 1.8-.8 1.8-2.4 0-4.4z"/></svg>
-        <b>วันเกิด</b><small>Birthday</small><span class="meta">1 แบบ<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <b>วันเกิด</b><small>Birthday</small><span class="meta">2 แบบ<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       <div class="cat soon" style="--i:2" aria-disabled="true">
         <svg viewBox="0 0 48 48"><rect x="9" y="12" width="30" height="27" rx="3"/><path d="M9 19h30M17 8v7M31 8v7"/><path d="M24 34s-5-2.9-5-6.4a2.6 2.6 0 0 1 5-1.2 2.6 2.6 0 0 1 5 1.2c0 3.5-5 6.4-5 6.4z"/></svg>
         <b>ครบรอบ</b><small>Anniversary</small><span class="meta">เร็วๆ นี้</span></div>
@@ -180,6 +180,7 @@ html[data-view="mobile"] .device-toggle .pill{transform:translateX(54px)}
         <button role="tab" data-t="cinema" aria-selected="false">Our Little Theater</button>
         <button role="tab" data-t="ocean" aria-selected="false">Deep Blue Love</button>
         <button role="tab" data-t="wish" aria-selected="false">Make a Wish</button>
+        <button role="tab" data-t="vip" aria-selected="false">The VIP Night</button>
       </div>
     </div>
 
@@ -244,6 +245,19 @@ html[data-view="mobile"] .device-toggle .pill{transform:translateX(54px)}
         <div class="chips"><span>ส่งให้ แฟน / ครอบครัว / เพื่อน</span><span>ชื่อ + อายุบนเค้ก</span><span>รูป 1 รูป + ข้อความ</span><span>การ์ดวันเกิด</span><span>เพลงของคุณ</span></div>
         <a class="full" href="../wish/" target="_blank" rel="noopener">เปิดดูเต็มจอ<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
       </section>
+      <section class="pane" data-p="vip">
+        <h2>The VIP Night <span class="sw"><i style="background:#0a0908"></i><i style="background:#d4af6a"></i><i style="background:#f1dca4"></i></span></h2>
+        <p>ปาร์ตี้วันเกิดดำทองสุดหรู ส่งให้แฟน ครอบครัว หรือเพื่อนก็ได้ คำในเว็บเปลี่ยนตามคนที่เลือก</p>
+        <ol class="steps">
+          <li style="--i:0"><b>01</b>เปิดซองบัตรเชิญ VIP ปลดเชือกกำมะหยี่ เพลงของคุณเริ่มเล่น</li>
+          <li style="--i:1"><b>02</b>ดันจุกแชมเปญ ป๊อก! เทลงแก้วทาวเวอร์</li>
+          <li style="--i:2"><b>03</b>เค้กดำทอง จุดเทียนประกายไฟ อธิษฐาน แล้วเป่า</li>
+          <li style="--i:3"><b>04</b>แตะท้องฟ้ายิงดอกไม้ไฟทอง 5 ลูก แต่ละลูกเผยรูป</li>
+          <li style="--i:4"><b>05</b>การ์ดอวยพรพิมพ์ทีละตัว</li>
+        </ol>
+        <div class="chips"><span>ส่งให้ แฟน / ครอบครัว / เพื่อน</span><span>ชื่อ + อายุ</span><span>รูป 5 รูป + ข้อความ</span><span>การ์ดอวยพร</span><span>เพลงของคุณ</span></div>
+        <a class="full" href="../vip/" target="_blank" rel="noopener">เปิดดูเต็มจอ<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      </section>
     </div>
   </main>
   <footer><span>NetUs</span><span>ตัวอย่างใช้รูปและข้อความจำลอง</span></footer>
@@ -257,7 +271,7 @@ html[data-view="mobile"] .device-toggle .pill{transform:translateX(54px)}
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const root=document.documentElement,stage=$('#stage'),vp=$('#viewport');
-const SRC={gacha:'../gacha/index.html',cinema:'../cinema/index.html?embed=1',ocean:'../ocean/index.html?embed=1',wish:'../wish/index.html?embed=1'};
+const SRC={gacha:'../gacha/index.html',cinema:'../cinema/index.html?embed=1',ocean:'../ocean/index.html?embed=1',wish:'../wish/index.html?embed=1',vip:'../vip/index.html?embed=1'};
 
 /* สลับคอม/มือถือ */
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;let saved=null;try{saved=localStorage.getItem('shop-view')}catch(e){}
@@ -289,7 +303,7 @@ show.addEventListener('pointerleave',()=>{phone.style.setProperty('--ry','0deg')
 
 /* หมวด: #general #birthday ... ไม่มี hash = หน้าเลือกหมวด (ปุ่มย้อนกลับของเบราว์เซอร์ใช้ได้) */
 const CATS={general:{e:'หมวดทั่วไป · 3 แบบ',h:'ใช้ได้ทุกโอกาส',l:'ทุกแบบใส่รูป ข้อความ และเพลงของคุณเองได้ ลองแตะเล่นในจอได้เลย',t:['gacha','cinema','ocean']},
-  birthday:{e:'หมวดวันเกิด · 1 แบบ',h:'เค้กวันเกิดให้คนพิเศษ',l:'ส่งให้แฟน ครอบครัว หรือเพื่อนก็ได้ ใส่ชื่อ อายุ รูป และเพลงเอง ลองแตะเล่นในจอได้เลย',t:['wish']}};
+  birthday:{e:'หมวดวันเกิด · 2 แบบ',h:'เค้กวันเกิดให้คนพิเศษ',l:'ส่งให้แฟน ครอบครัว หรือเพื่อนก็ได้ ใส่ชื่อ อายุ รูป และเพลงเอง ลองแตะเล่นในจอได้เลย',t:['wish','vip']}};
 const cats=$('#cats'),gen=$('#general');let cur=null,curC=null;
 function route(){const h=location.hash.slice(1),c=CATS[h]?h:null;const nx=c?gen:cats;if(nx===cur&&c===curC)return;
   const fwd=!!c;if(cur&&cur!==nx)cur.classList.toggle('on',false);nx.classList.add('on');

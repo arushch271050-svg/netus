@@ -70,7 +70,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const OWNER='owner@netus.app';
 const sb=window.supabase.createClient(NETUS.url,NETUS.key);
 const base=location.href.replace(/admin\.html.*$/,'');
-const TPLDIR={gacha:'gacha/',cinema:'cinema/',ocean:'ocean/',wish:'wish/'};const dirOf=d=>(d&&TPLDIR[d.tpl])||'';
+const TPLDIR={gacha:'gacha/',cinema:'cinema/',ocean:'ocean/',wish:'wish/',vip:'vip/'};const dirOf=d=>(d&&TPLDIR[d.tpl])||'';
 const linkOf=o=>`${base}${dirOf(o.data)}?o=${o.code}`;
 const fmt=t=>t?new Date(t).toLocaleString('th-TH',{day:'numeric',month:'short',year:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
@@ -94,7 +94,7 @@ async function load(){
 }
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));filter=b.dataset.f;render()});
 
-function count(d){if(d.tpl==='wish')return `วันเกิด · ${{lover:'แฟน',family:'ครอบครัว',friend:'เพื่อน'}[d.rel]||''} · ${d.photo?'มีรูป':'ไม่มีรูป'} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='ocean')return `มหาสมุทร · รูป ${(d.photos||[]).filter(p=>p&&p.photo).length} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='cinema')return `โรงหนัง · ${d.clip?'มีคลิป':'ไม่มีคลิป'} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='gacha'){const p=(d.caps||[]).filter(c=>c.photo).length+(d.booth||[]).filter(Boolean).length;return `กาชาปอง · รูป ${p} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`}const c=(d.stories||[]).reduce((a,s)=>a+(s.clips||[]).filter(Boolean).length,0),p=(d.moments||[]).filter(m=>m.photo).length;return `คลิป ${c} · รูป ${p}`}
+function count(d){if(d.tpl==='vip')return `วันเกิด VIP · ${{lover:'แฟน',family:'ครอบครัว',friend:'เพื่อน'}[d.rel]||''} · รูป ${(d.photos||[]).filter(p=>p&&p.photo).length} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='wish')return `วันเกิด · ${{lover:'แฟน',family:'ครอบครัว',friend:'เพื่อน'}[d.rel]||''} · ${d.photo?'มีรูป':'ไม่มีรูป'} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='ocean')return `มหาสมุทร · รูป ${(d.photos||[]).filter(p=>p&&p.photo).length} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='cinema')return `โรงหนัง · ${d.clip?'มีคลิป':'ไม่มีคลิป'} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='gacha'){const p=(d.caps||[]).filter(c=>c.photo).length+(d.booth||[]).filter(Boolean).length;return `กาชาปอง · รูป ${p} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`}const c=(d.stories||[]).reduce((a,s)=>a+(s.clips||[]).filter(Boolean).length,0),p=(d.moments||[]).filter(m=>m.photo).length;return `คลิป ${c} · รูป ${p}`}
 function render(){
   const L=orders.filter(o=>filter==='all'||o.status===filter);
   if(!L.length){$('#list').innerHTML='<p class="empty">ยังไม่มีออเดอร์</p>';return}
@@ -110,7 +110,7 @@ function render(){
 $('#list').addEventListener('click',async e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const card=b.closest('.card'),o=orders.find(x=>x.id===card.dataset.id),a=b.dataset.a;
   if(a==='copy'){const inp=card.querySelector('.link input');try{await navigator.clipboard.writeText(inp.value)}catch(err){inp.select();document.execCommand('copy')}toast('คัดลอกลิงก์แล้ว');return}
-  if(a==='view'){window.__netusDraft=o.data;window.__gachaDraft=o.data;window.__cinemaDraft=o.data;window.__oceanDraft=o.data;window.__wishDraft=o.data;const L=document.createElement('div');L.className='live';L.innerHTML='<iframe src="'+dirOf(o.data)+'index.html?preview=1" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><button class="btn gh x" style="background:rgba(11,11,12,.7)">ปิด</button>';document.body.appendChild(L);L.querySelector('.x').onclick=()=>L.remove();return}
+  if(a==='view'){window.__netusDraft=o.data;window.__gachaDraft=o.data;window.__cinemaDraft=o.data;window.__oceanDraft=o.data;window.__wishDraft=o.data;window.__vipDraft=o.data;const L=document.createElement('div');L.className='live';L.innerHTML='<iframe src="'+dirOf(o.data)+'index.html?preview=1" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><button class="btn gh x" style="background:rgba(11,11,12,.7)">ปิด</button>';document.body.appendChild(L);L.querySelector('.x').onclick=()=>L.remove();return}
   let patch;
   if(a==='ok'){const plan=card.querySelector('input[type=radio]:checked').value;const now=new Date();patch={status:'approved',plan,approved_at:now.toISOString(),expires_at:plan==='premium'?null:new Date(now.getTime()+30*864e5).toISOString()}}
   if(a==='no')patch={status:'rejected'};
