@@ -67,6 +67,14 @@ input:focus,textarea:focus{border-color:var(--mint);box-shadow:0 0 0 4px rgba(14
 .toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);opacity:0;z-index:200;background:var(--ink);color:#050706;padding:10px 18px;border-radius:999px;font:500 14px var(--th);transition:.3s var(--ease);pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+.see{margin:10px 0 14px}.seeT{display:block;font-size:12.5px;color:var(--mute,rgba(127,127,127,.9));margin-bottom:8px}
+.seeR{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}.seeR::-webkit-scrollbar{display:none}
+.seeI{flex:0 0 auto;width:104px;border:0;background:none;padding:0;cursor:zoom-in;font:inherit;color:inherit;text-align:center;transition:transform .15s cubic-bezier(.22,1,.36,1)}.seeI:active{transform:scale(.96)}
+.seeI img{display:block;width:104px;height:225px;object-fit:cover;border-radius:16px;border:2px solid var(--line,rgba(127,127,127,.25));box-shadow:0 8px 20px -12px rgba(0,0,0,.45)}
+.seeI span{display:block;font-size:12px;line-height:1.35;margin-top:6px;color:var(--mute,rgba(127,127,127,.9))}
+.seeV{position:fixed;inset:0;z-index:2000;background:rgba(10,8,8,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px 16px calc(16px + env(safe-area-inset-bottom));opacity:0;transition:opacity .3s cubic-bezier(.22,1,.36,1)}
+.seeV.on{opacity:1}.seeV img{max-width:100%;max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);border-radius:22px;transform:scale(.94);transition:transform .45s cubic-bezier(.22,1,.36,1)}.seeV.on img{transform:none}
+.seeV button{min-height:44px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font:600 15px/1 system-ui,sans-serif}
 </style>
 </head>
 <body>
@@ -77,29 +85,29 @@ input:focus,textarea:focus{border-color:var(--mint);box-shadow:0 0 0 4px rgba(14
   <p class="lead">เว้นว่างได้ ช่องที่ไม่กรอกจะใช้ตัวอย่าง กด "ดูก่อน" เพื่อลองเล่นทันที</p>
 </header>
 <form id="f" onsubmit="return false">
-  <section class="sec"><h2><span class="n">1</span>ส่งให้ใคร</h2>
+  <section class="sec"><h2><span class="n">1</span>ส่งให้ใคร</h2><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/wrap.jpg"><img src="guide/wrap.jpg" alt="ชื่อคนรับหน้าแรก" loading="lazy"><span>ชื่อคนรับหน้าแรก</span></button><button type="button" class="seeI" data-src="guide/letter.jpg"><img src="guide/letter.jpg" alt="ชื่อคุณท้ายการ์ด" loading="lazy"><span>ชื่อคุณท้ายการ์ด</span></button></div></div>
     <label><span>ชื่อคนรับ <small>(บนการ์ด)</small></span><input type="text" name="to" maxlength="24" placeholder="ที่รัก"></label>
     <label><span>ชื่อคุณ <small>(ลงท้ายการ์ด)</small></span><input type="text" name="from" maxlength="24" placeholder="เรา"></label>
     <label><span>ไลน์ หรือเบอร์ของคุณ <small>(ร้านจะส่งลิงก์กลับให้ทางนี้)</small></span><input type="text" name="contact" placeholder="ไลน์ไอดี หรือเบอร์โทร"></label>
   </section>
   <section class="sec"><h2><span class="n">2</span>เลือกช่อดอกไม้ 3 ช่อ</h2>
-    <p class="hint">ช่อจะก่อตัวจากตัวหนังสือทีละช่อ ตามลำดับที่เลือก แล้วรวมกันในแจกันตอนจบ</p>
+    <p class="hint">ช่อจะก่อตัวจากตัวหนังสือทีละช่อ ตามลำดับที่เลือก แล้วรวมกันในแจกันตอนจบ</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/bouquet.jpg"><img src="guide/bouquet.jpg" alt="ช่อขึ้นทีละช่อ" loading="lazy"><span>ช่อขึ้นทีละช่อ</span></button></div></div>
     <div class="fl" id="fl"></div>
     <p class="flc" id="flc"></p>
   </section>
   <section class="sec"><h2><span class="n">3</span>ข้อความเด่นบนการ์ด</h2>
-    <p class="hint">ขึ้นตัวใหญ่บนการ์ดในแจกันตอนจบ ใต้ชื่อคนรับ</p>
+    <p class="hint">ขึ้นตัวใหญ่บนการ์ดในแจกันตอนจบ ใต้ชื่อคนรับ</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/cardmsg.jpg"><img src="guide/cardmsg.jpg" alt="ข้อความเด่นบนการ์ด" loading="lazy"><span>ข้อความเด่นบนการ์ด</span></button></div></div>
     <label><span>ข้อความสั้นๆ</span><input type="text" name="msg" id="msg" maxlength="40" placeholder="รักเธอที่สุดในโลก"><small class="cnt" id="msgN">0/40</small></label>
   </section>
   <section class="sec"><h2><span class="n">4</span>การ์ดในแจกัน</h2>
-    <p class="hint">พิมพ์ทีละตัวหลังจัดช่อลงแจกัน</p>
+    <p class="hint">พิมพ์ทีละตัวหลังจัดช่อลงแจกัน</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/letter.jpg"><img src="guide/letter.jpg" alt="ข้อความการ์ด" loading="lazy"><span>ข้อความการ์ด</span></button></div></div>
     <label><span>ข้อความ</span><textarea name="letter" style="min-height:150px" placeholder="ถึงเธอ&#10;เราลองเอาคำว่ารักจากทุกภาษาที่หาได้ มาเรียงทีละคำจนกลายเป็นดอกไม้…"></textarea></label>
   </section>
-  <section class="sec"><h2><span class="n">5</span>ฉากจบ</h2>
+  <section class="sec"><h2><span class="n">5</span>ฉากจบ</h2><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/end.jpg"><img src="guide/end.jpg" alt="ข้อความหน้าจบ" loading="lazy"><span>ข้อความหน้าจบ</span></button></div></div>
     <label><span>ข้อความหน้าจบ</span><input type="text" name="end" placeholder="ทุกภาษาในโลกรวมกัน ยังไม่พอจะบอกว่ารักเธอแค่ไหน"></label>
   </section>
   <section class="sec"><h2><span class="n">6</span>เพลง</h2>
-    <p class="hint">อัปคลิปวิดีโอเพลง หรือไฟล์เพลง เว็บจะดึงแค่เสียงมาใช้ เพลงเริ่มตอนดึงโบแกะห่อช่อดอกไม้</p>
+    <p class="hint">อัปคลิปวิดีโอเพลง หรือไฟล์เพลง เว็บจะดึงแค่เสียงมาใช้ เพลงเริ่มตอนดึงโบแกะห่อช่อดอกไม้</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/music.jpg"><img src="guide/music.jpg" alt="เพลงเริ่มตอนดึงโบว์" loading="lazy"><span>เพลงเริ่มตอนดึงโบว์</span></button></div></div>
     <label class="mfile" id="mfile"><input type="file" accept="video/*,audio/*" name="music"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><span><b>เลือกคลิป หรือไฟล์เพลง</b><small>MP4, MOV, MP3, M4A</small></span></label>
     <audio id="mprev" controls playsinline hidden></audio>
     <label><span>เริ่มเล่นที่ <small>(นาที:วินาที เช่น 1:05 ให้เริ่มตรงท่อนฮุก)</small></span><input type="text" name="trackAt" placeholder="0:00" inputmode="numeric"></label>
@@ -187,6 +195,9 @@ async function send(){
   finally{sending=false}}
 $('#send').addEventListener('click',send);$('#shRetry').addEventListener('click',send);
 $('#shClose').addEventListener('click',()=>$('#sheet').classList.remove('on'));$('#shOk').addEventListener('click',()=>$('#sheet').classList.remove('on'));
+</script>
+<script>
+document.addEventListener('click',e=>{const b=e.target.closest('.seeI');if(!b)return;const V=document.createElement('div');V.className='seeV';V.innerHTML='<img alt="" src="'+b.dataset.src+'"><button type="button">ปิด</button>';document.body.appendChild(V);requestAnimationFrame(()=>V.classList.add('on'));V.addEventListener('click',()=>{V.classList.remove('on');setTimeout(()=>V.remove(),300)})});
 </script>
 </body>
 </html>

@@ -77,6 +77,15 @@ input:focus,textarea:focus{border-color:rgba(212,42,53,.8);box-shadow:0 0 0 4px 
 .sec{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .sec.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important}.sec{opacity:1;transform:none}}
+.see{margin:10px 0 14px}.seeT{display:block;font-size:12.5px;color:var(--mute,rgba(127,127,127,.9));margin-bottom:8px}
+.seeR{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}.seeR::-webkit-scrollbar{display:none}
+.seeI{flex:0 0 auto;width:104px;border:0;background:none;padding:0;cursor:zoom-in;font:inherit;color:inherit;text-align:center;transition:transform .15s cubic-bezier(.22,1,.36,1)}.seeI:active{transform:scale(.96)}
+.seeI img{display:block;width:104px;height:225px;object-fit:cover;border-radius:16px;border:2px solid var(--line,rgba(127,127,127,.25));box-shadow:0 8px 20px -12px rgba(0,0,0,.45)}
+.seeR{align-items:flex-start}.seeI.w{width:240px}.seeI.w img{width:240px;height:111px}
+.seeI span{display:block;font-size:12px;line-height:1.35;margin-top:6px;color:var(--mute,rgba(127,127,127,.9))}
+.seeV{position:fixed;inset:0;z-index:2000;background:rgba(10,8,8,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px 16px calc(16px + env(safe-area-inset-bottom));opacity:0;transition:opacity .3s cubic-bezier(.22,1,.36,1)}
+.seeV.on{opacity:1}.seeV img{max-width:100%;max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);border-radius:22px;transform:scale(.94);transition:transform .45s cubic-bezier(.22,1,.36,1)}.seeV.on img{transform:none}
+.seeV button{min-height:44px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font:600 15px/1 system-ui,sans-serif}
 </style>
 </head>
 <body>
@@ -94,7 +103,7 @@ input:focus,textarea:focus{border-color:rgba(212,42,53,.8);box-shadow:0 0 0 4px 
 
 <section class="sec">
   <h2><span class="n">1</span>ชื่อของคุณสองคน</h2>
-  <p class="hint">ชื่อจะขึ้นตอนเปิดเว็บ บนโปรไฟล์ และท้ายจดหมาย</p>
+  <p class="hint">ชื่อจะขึ้นตอนเปิดเว็บ บนโปรไฟล์ และท้ายจดหมาย</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/intro.jpg"><img src="guide/intro.jpg" alt="ชื่อสองคนตอนเปิดเว็บ" loading="lazy"><span>ชื่อสองคนตอนเปิดเว็บ</span></button><button type="button" class="seeI" data-src="guide/who.jpg"><img src="guide/who.jpg" alt="ชื่อแฟนบนโปรไฟล์" loading="lazy"><span>ชื่อแฟนบนโปรไฟล์</span></button><button type="button" class="seeI" data-src="guide/browse.jpg"><img src="guide/browse.jpg" alt="นับวันที่คบกัน" loading="lazy"><span>นับวันที่คบกัน</span></button></div></div>
   <div class="row">
     <label><span>ชื่อคุณ</span><input type="text" name="from" placeholder="เช่น ภูมิ" maxlength="30"></label>
     <label><span>ชื่อแฟน</span><input type="text" name="to" placeholder="เช่น มายด์" maxlength="30"></label>
@@ -105,7 +114,7 @@ input:focus,textarea:focus{border-color:rgba(212,42,53,.8);box-shadow:0 0 0 4px 
 
 <section class="sec">
   <h2><span class="n">2</span>รหัสเข้าดู และคำใบ้</h2>
-  <p class="hint">แฟนใส่ผิดครั้งที่ 1 เห็นคำใบ้ 1 · ผิดครั้งที่ 2 เห็นคำใบ้ 2 · ผิดครั้งที่ 3 เว็บบอกรหัสให้เลย</p>
+  <p class="hint">แฟนใส่ผิดครั้งที่ 1 เห็นคำใบ้ 1 · ผิดครั้งที่ 2 เห็นคำใบ้ 2 · ผิดครั้งที่ 3 เว็บบอกรหัสให้เลย</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/pin.jpg"><img src="guide/pin.jpg" alt="แป้นรหัส + คำใบ้" loading="lazy"><span>แป้นรหัส + คำใบ้</span></button></div></div>
   <label><span>รหัส 4 หลัก</span><input type="tel" class="pin" name="pin" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="1402"></label>
   <label><span>คำใบ้ 1</span><input type="text" name="hint1" placeholder="กรอกคำใบ้ เช่น ลองนึกถึงวันครบรอบของเราดูสิ"></label>
   <label><span>คำใบ้ 2</span><input type="text" name="hint2" placeholder="กรอกคำใบ้ เช่น วันที่ทั้งโลกให้ดอกไม้กันไง"></label>
@@ -113,49 +122,49 @@ input:focus,textarea:focus{border-color:rgba(212,42,53,.8);box-shadow:0 0 0 4px 
 
 <section class="sec">
   <h2><span class="n">3</span>เพลงประกอบภาพยนตร์</h2>
-  <p class="hint">เพลงที่เล่นตอนดูภาพยนตร์ทั้ง 4 ตอน เปิดเพลงใน YouTube กดแชร์ แล้วคัดลอกลิงก์มาวาง</p>
+  <p class="hint">เพลงที่เล่นตอนดูภาพยนตร์ทั้ง 4 ตอน เปิดเพลงใน YouTube กดแชร์ แล้วคัดลอกลิงก์มาวาง</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI w" data-src="guide/player.jpg"><img src="guide/player.jpg" alt="เพลงเล่นตอนดูภาพยนตร์" loading="lazy"><span>เพลงเล่นตอนดูภาพยนตร์</span></button></div></div>
   <label><span>ลิงก์เพลงจาก YouTube</span><input type="url" name="trackUrl" placeholder="วางลิงก์ เช่น https://youtu.be/..."></label>
 </section>
 
 <section class="sec">
   <h2><span class="n">4</span>ภาพยนตร์ของเรา 4 ตอน</h2>
-  <p class="hint">เรื่องเดินจากตอน 1 ไปตอน 4 ใส่คลิปตอนละหลายคลิปได้ แคปชันพิมพ์บรรทัดละประโยค ขึ้นทีละบรรทัดตามเพลง</p>
+  <p class="hint">เรื่องเดินจากตอน 1 ไปตอน 4 ใส่คลิปตอนละหลายคลิปได้ แคปชันพิมพ์บรรทัดละประโยค ขึ้นทีละบรรทัดตามเพลง</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/rail.jpg"><img src="guide/rail.jpg" alt="ชื่อตอน + คำโปรย" loading="lazy"><span>ชื่อตอน + คำโปรย</span></button><button type="button" class="seeI w" data-src="guide/player.jpg"><img src="guide/player.jpg" alt="คลิป + แคปชัน" loading="lazy"><span>คลิป + แคปชัน</span></button></div></div>
   <div id="eps"></div>
 </section>
 
 <section class="sec">
   <h2><span class="n">5</span>ข้อความในซองตอนจบ</h2>
-  <p class="hint">ขึ้นหลังดูตอน 4 จบ ตอนแฟนเปิดซองของขวัญ ขึ้นบรรทัดใหม่ = ย่อหน้าใหม่</p>
+  <p class="hint">ขึ้นหลังดูตอน 4 จบ ตอนแฟนเปิดซองของขวัญ ขึ้นบรรทัดใหม่ = ย่อหน้าใหม่</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI w" data-src="guide/endletter.jpg"><img src="guide/endletter.jpg" alt="ข้อความในซองตอนจบ" loading="lazy"><span>ข้อความในซองตอนจบ</span></button></div></div>
   <label><span>ข้อความสุดท้าย</span><textarea name="endLetter" placeholder="กรอกข้อความ เช่น&#10;ถึงมายด์&#10;ขอบคุณที่อยู่ข้างกันมาตลอดหนึ่งปีนะ&#10;รักนะ"></textarea></label>
 </section>
 
 <section class="sec">
   <h2><span class="n">6</span>จดหมายถึงเธอ</h2>
-  <p class="hint">อยู่ในช่องจดหมาย แฟนแตะตราประทับเพื่อเปิดอ่าน</p>
+  <p class="hint">อยู่ในช่องจดหมาย แฟนแตะตราประทับเพื่อเปิดอ่าน</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/letter.jpg"><img src="guide/letter.jpg" alt="จดหมาย" loading="lazy"><span>จดหมาย</span></button></div></div>
   <label><span>จดหมาย</span><textarea name="letter" style="min-height:160px" placeholder="กรอกจดหมาย ขึ้นบรรทัดใหม่ = ย่อหน้าใหม่"></textarea></label>
 </section>
 
 <section class="sec">
   <h2><span class="n">7</span>เพลงของเรา 3 เพลง</h2>
-  <p class="hint">เปิดเพลงใน YouTube กดแชร์ แล้วคัดลอกลิงก์มาวางได้เลย เพลงเล่นในหน้าเว็บ</p>
+  <p class="hint">เปิดเพลงใน YouTube กดแชร์ แล้วคัดลอกลิงก์มาวางได้เลย เพลงเล่นในหน้าเว็บ</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/songs.jpg"><img src="guide/songs.jpg" alt="เพลง 3 เพลง" loading="lazy"><span>เพลง 3 เพลง</span></button></div></div>
   <div id="songs"></div>
 </section>
 
 <section class="sec">
   <h2><span class="n">8</span>ช่วงเวลาของเรา</h2>
-  <p class="hint">รูปแบบม้วนฟิล์ม ใส่ได้สูงสุด 6 รูป</p>
+  <p class="hint">รูปแบบม้วนฟิล์ม ใส่ได้สูงสุด 6 รูป</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/moments.jpg"><img src="guide/moments.jpg" alt="ม้วนฟิล์มรูป" loading="lazy"><span>ม้วนฟิล์มรูป</span></button></div></div>
   <div id="moments"></div>
 </section>
 
 <section class="sec">
   <h2><span class="n">9</span>เหตุผลที่รักเธอ</h2>
-  <p class="hint">บรรทัดละหนึ่งเหตุผล จะกลายเป็นการ์ดให้ปัดทีละใบ</p>
+  <p class="hint">บรรทัดละหนึ่งเหตุผล จะกลายเป็นการ์ดให้ปัดทีละใบ</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/reasons.jpg"><img src="guide/reasons.jpg" alt="การ์ดเหตุผล" loading="lazy"><span>การ์ดเหตุผล</span></button></div></div>
   <label><span>เหตุผล</span><textarea name="reasons" placeholder="กรอกเหตุผล เช่น&#10;เธอหัวเราะเสียงดังกับมุกฝืดๆ ของเรา&#10;เธอรอเราได้เสมอ"></textarea></label>
 </section>
 
 <section class="sec">
   <h2><span class="n">10</span>คูปองของขวัญ</h2>
-  <p class="hint">แฟนกดใช้คูปองได้ในเว็บ</p>
+  <p class="hint">แฟนกดใช้คูปองได้ในเว็บ</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/coupons.jpg"><img src="guide/coupons.jpg" alt="คูปอง" loading="lazy"><span>คูปอง</span></button></div></div>
   <div id="coupons"></div>
 </section>
 
@@ -346,6 +355,9 @@ const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEac
 $$('.sec').forEach(s=>io?io.observe(s):s.classList.add('in'));
 progress();
 })();
+</script>
+<script>
+document.addEventListener('click',e=>{const b=e.target.closest('.seeI');if(!b)return;const V=document.createElement('div');V.className='seeV';V.innerHTML='<img alt="" src="'+b.dataset.src+'"><button type="button">ปิด</button>';document.body.appendChild(V);requestAnimationFrame(()=>V.classList.add('on'));V.addEventListener('click',()=>{V.classList.remove('on');setTimeout(()=>V.remove(),300)})});
 </script>
 </body>
 </html>
