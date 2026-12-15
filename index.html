@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NetUs ตัวอย่าง</title>
+<title>Net1ove ตัวอย่าง</title>
 <meta name="claude:search" content="ตัวอย่างเว็บของขวัญสำหรับแฟนแบบแอปดูหนัง เริ่มจากฉีกตั๋วรอบพิเศษ เลือกโปรไฟล์ ใส่รหัสที่มีคำใบ้ แล้วดูคลิปความทรงจำที่ตัดตามจังหวะเพลง ปิดท้ายด้วยซองจดหมาย อีกสี่โปรไฟล์เป็นจดหมาย แผ่นเสียงเพลงของเรา ฟิล์มภาพช่วงเวลา และการ์ดเหตุผลที่รักกับคูปอง โทนดำ ทองหม่น ตัวอักษรเซริฟ">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -889,7 +889,7 @@ const deck=$('#deck');let top=0;
 function drawDeck(){
   const R=DATA.reasons;deck.innerHTML='';
   for(let k=Math.min(2,R.length-1);k>=0;k--){const i=(top+k)%R.length;const c=document.createElement('div');c.className='rc';
-    c.innerHTML=`<div class="k"><span>เหตุผลข้อที่ ${i+1}</span><span>NetUs</span></div><div class="q">${esc(R[i])}</div><div class="k"><span>${esc(DATA.from)} ถึง ${esc(DATA.to)}</span><span>${i+1}/${R.length}</span></div>`;
+    c.innerHTML=`<div class="k"><span>เหตุผลข้อที่ ${i+1}</span><span>Net1ove</span></div><div class="q">${esc(R[i])}</div><div class="k"><span>${esc(DATA.from)} ถึง ${esc(DATA.to)}</span><span>${i+1}/${R.length}</span></div>`;
     c.style.transform=`translateY(${k*12}px) scale(${1-k*.05})`;c.style.opacity=k===2?.5:1;deck.appendChild(c)}
   roll($('#rcount'),top%R.length+1);
 }
