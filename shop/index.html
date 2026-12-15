@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0d231c">
+<meta name="theme-color" content="#e8e6e2">
 <title>Net1ove · เลือกแบบเว็บของขวัญ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chonburi&family=Anuphan:wght@400;500;600&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <style>
-/* ธีมคริสต์มาส ลักชู น่ารัก (ซินสั่ง 15 ธ.ค.): เขียวสนกำมะหยี่ + ทอง + แดงแครนเบอร์รี + ขาวหิมะ */
-:root{--bg:#0d231c;--bg2:#12301f;--ink:#fbf4e6;--mute:rgba(251,244,230,.66);--line:rgba(231,196,128,.22);--acc:#e7c480;--gold:#e7c480;--gold2:#b8893c;--red:#c22b3d;--red2:#8d1828;--cream:#f8eedb;
+/* ธีมคริสต์มาส ลักชู น่ารัก (ซินสั่ง 15 ธ.ค.): พื้นเทาอ่อนมุก + ทอง + แดงแครนเบอร์รี + ขาวหิมะ (รอบ 2: เปลี่ยนจากเขียวสน) */
+:root{--bg:#e8e6e2;--bg2:#dcd9d4;--ink:#25211e;--mute:rgba(37,33,30,.64);--line:rgba(37,33,30,.13);--acc:#a87d36;--gold:#a87d36;--gold2:#b8893c;--red:#c22b3d;--red2:#8d1828;--cream:#f8eedb;
   --ease:cubic-bezier(.22,1,.36,1);--se:"Chonburi",serif;--sa:"Anuphan",system-ui,sans-serif;--it:"Playfair Display",serif}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:400 16px/1.6 var(--sa);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;
-  background:radial-gradient(120% 70% at 50% -10%,rgba(231,196,128,.16),transparent 60%),radial-gradient(90% 60% at 50% 115%,rgba(194,43,61,.16),transparent 65%),linear-gradient(180deg,#0f2a21,#0b1e18 60%,#0d231c);background-attachment:fixed}
+  background:radial-gradient(110% 60% at 50% -8%,#fbfaf8,transparent 62%),radial-gradient(80% 50% at 100% 100%,rgba(210,190,150,.18),transparent 70%),linear-gradient(180deg,#eeece9,#e3e0dc 55%,#d9d6d1);background-attachment:fixed}
 #snow,#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #snow{z-index:0}#fx{z-index:95}
 #viewport{width:100%;overflow:hidden;position:relative;z-index:1}
@@ -22,9 +22,10 @@ body{font:400 16px/1.6 var(--sa);-webkit-font-smoothing:antialiased;-webkit-tap-
 html[data-view="desktop"] #stage{width:1440px}
 .grain{position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-/* สายไฟประดับ แตะหลอดไฟแล้วมีเสียงโน้ต */
-.garland{position:absolute;left:0;top:0;width:100%;height:64px;overflow:visible;z-index:3}
-.garland .cord{fill:none;stroke:#2c4a38;stroke-width:1.6}
+/* หิมะเกาะขอบบน + น้ำแข็งย้อย แตะแล้วมีเสียงโน้ต */
+.garland{position:absolute;left:0;top:0;width:100%;height:64px;overflow:visible;z-index:3;filter:drop-shadow(0 3px 3px rgba(80,75,70,.22))}
+.garland .drift{fill:#fff}
+.garland .ice{fill:url(#gIce)}
 .bulb{cursor:pointer}
 .bulb .hit{fill:transparent}
 .bulb .halo{opacity:.35;animation:twk 2.8s ease-in-out infinite;animation-delay:var(--d)}
@@ -47,7 +48,7 @@ header small{color:var(--mute);font-size:13px;text-align:right;line-height:1.35}
 .eyebrow{display:inline-flex;align-items:center;gap:9px;font:500 13px/1.4 var(--sa);letter-spacing:.14em;color:var(--gold)}
 .eyebrow::before,.eyebrow::after{content:"";width:5px;height:5px;transform:rotate(45deg);background:var(--gold);opacity:.8}
 h1{font:400 clamp(27px,7.6cqw,58px)/1.42 var(--se);letter-spacing:0;margin:12px 0 12px;color:var(--ink);text-wrap:balance}
-h1 em{font-style:normal;color:var(--gold);background:linear-gradient(100deg,#f6dea4,#d9a955 45%,#fbe7b6 60%,#c99643);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 em{font-style:normal;color:var(--gold);background:linear-gradient(100deg,#b8893c,#8a6222 45%,#c99a4a 60%,#94692a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{color:var(--mute);margin:0;max-width:34em}
 
 /* หน้าเลือกหมวด + สลับหน้า */
@@ -70,9 +71,9 @@ h1 em{font-style:normal;color:var(--gold);background:linear-gradient(100deg,#f6d
 .cat.main{cursor:pointer;padding-right:52px}
 .cat.main .rb{position:absolute;top:0;bottom:0;right:24px;width:13px;z-index:1;background:linear-gradient(90deg,var(--gold2),#f6dc9c 45%,#d6a755 60%,var(--gold2));box-shadow:0 0 0 1px rgba(0,0,0,.08)}
 .cat.main .bow{position:absolute;right:4px;top:4px;width:54px;height:40px;z-index:4;transform-origin:50% 70%;transition:transform .5s var(--ease),opacity .4s var(--ease)}
-.box-red{background:radial-gradient(120% 80% at 20% 0%,#d83a4b,transparent 60%),linear-gradient(160deg,var(--red),var(--red2));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,220,170,.22),0 22px 34px -20px rgba(0,0,0,.75)}
+.box-red{color:#fff8ec;background:radial-gradient(120% 80% at 20% 0%,#d83a4b,transparent 60%),linear-gradient(160deg,var(--red),var(--red2));box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1px rgba(255,220,170,.22),0 22px 34px -18px rgba(120,20,35,.55)}
 .box-red>svg.ic{color:#ffe3a6}
-.box-cream{background:radial-gradient(120% 80% at 20% 0%,#fffaf0,transparent 60%),linear-gradient(160deg,#f8eedb,#ead9b8);color:#3a1c1f;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(184,137,60,.35),0 22px 34px -20px rgba(0,0,0,.75)}
+.box-cream{background:radial-gradient(120% 80% at 20% 0%,#fffaf0,transparent 60%),linear-gradient(160deg,#f8eedb,#ead9b8);color:#3a1c1f;box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(184,137,60,.35),0 22px 34px -18px rgba(90,70,40,.45)}
 .box-cream>svg.ic{color:var(--red)}
 .box-cream .rb{background:linear-gradient(90deg,#8d1828,#e04a5c 45%,#b72437 60%,#8d1828)!important}
 .cat.main::after{content:"";position:absolute;inset:-4px;border-radius:24px;border:1.5px solid var(--gold);opacity:0;animation:tabBlink 2s ease-in-out 1.2s infinite;pointer-events:none}
@@ -83,20 +84,20 @@ html[data-fx="pointer"] .cat.main:hover{transform:translateY(-4px) rotate(var(--
 html[data-fx="pointer"] .cat.main:hover .bow{transform:rotate(-8deg) scale(1.08)}
 html[data-fx="pointer"] .cat.main:hover .meta svg{transform:translateX(3px)}
 /* หมวดที่ยังไม่เปิด = กล่องกระจกฝ้า มีกุญแจ */
-.cat.soon{cursor:pointer;background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.025));border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.cat.soon{cursor:pointer;background:linear-gradient(160deg,rgba(255,255,255,.72),rgba(255,255,255,.4));border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 #fff,0 18px 30px -22px rgba(60,50,40,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .cat.soon::before{opacity:.75}
 .cat.soon>svg.ic{color:var(--gold);opacity:.55}
 .cat.soon b{opacity:.72}
 .cat.soon .meta{color:var(--gold);border-color:rgba(231,196,128,.4)}
 .cat.soon .lock{position:absolute;right:14px;top:18px;width:18px;height:18px;fill:none;stroke:var(--gold);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.7;z-index:2}
 
-.back{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;height:40px;padding:0 16px 0 12px;margin:0 0 22px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06);font:500 14px var(--sa);color:var(--ink);cursor:pointer;transition:transform .15s var(--ease)}
+.back{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;height:40px;padding:0 16px 0 12px;margin:0 0 22px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.7);font:500 14px var(--sa);color:var(--ink);cursor:pointer;transition:transform .15s var(--ease)}
 .back:active{transform:scale(.96)}
 .back svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .h1s{font-size:clamp(26px,7cqw,48px)}
 
 /* แท็บเลือกแบบ */
-.tabs{position:relative;display:inline-flex;align-self:flex-start;margin:26px 0 0;padding:4px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.06)}
+.tabs{position:relative;display:inline-flex;align-self:flex-start;margin:26px 0 0;padding:4px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.65)}
 .tabs .ind{position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;background:linear-gradient(180deg,#f3d896,#d2a253);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 14px -4px rgba(231,196,128,.6);transition:transform .45s var(--ease),width .45s var(--ease)}
 .tabs button{position:relative;z-index:1;height:44px;padding:0 20px;border:0;background:none;border-radius:999px;font:500 15px var(--sa);color:var(--mute);cursor:pointer;transition:color .3s var(--ease),transform .15s var(--ease)}
 .tabs button:active{transform:scale(.96)}
@@ -115,7 +116,7 @@ html[data-fx="pointer"] .cat.main:hover .meta svg{transform:translateX(3px)}
 .label i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold);animation:pulse 1.8s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.25}}
 .phone{--w:min(76cqw,330px);position:relative;width:var(--w);border-radius:calc(var(--w)*.15);padding:calc(var(--w)*.035);
-  background:linear-gradient(150deg,#3a3125,#0f0d0b 55%,#2e271d);box-shadow:inset 0 1px 0 rgba(255,230,180,.25),0 0 0 1px rgba(231,196,128,.35),0 40px 70px -30px rgba(0,0,0,.8),0 0 60px -20px rgba(231,196,128,.25);
+  background:linear-gradient(150deg,#3a3125,#0f0d0b 55%,#2e271d);box-shadow:inset 0 1px 0 rgba(255,230,180,.25),0 0 0 1px rgba(231,196,128,.35),0 40px 70px -30px rgba(40,30,20,.55),0 0 60px -20px rgba(200,160,90,.3);
   transform:perspective(1400px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .6s var(--ease)}
 .phone .scr{position:relative;width:100%;aspect-ratio:390/844;border-radius:calc(var(--w)*.12);overflow:hidden;background:#000}
 .phone iframe{position:absolute;left:0;top:0;width:390px;height:844px;border:0;transform-origin:0 0;opacity:1;transition:opacity .5s var(--ease)}
@@ -124,21 +125,21 @@ html[data-fx="pointer"] .cat.main:hover .meta svg{transform:translateX(3px)}
 .phone .isl{position:absolute;left:50%;top:calc(var(--w)*.055);width:28%;height:calc(var(--w)*.075);transform:translateX(-50%);border-radius:999px;background:#000;z-index:2;pointer-events:none}
 .phone.turn{animation:turn .7s var(--ease)}
 @keyframes turn{40%{transform:perspective(1400px) rotateY(-14deg) scale(.97)}}
-.shadow{width:calc(min(76cqw,330px)*.8);height:18px;margin-top:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent)}
+.shadow{width:calc(min(76cqw,330px)*.8);height:18px;margin-top:18px;border-radius:50%;background:radial-gradient(closest-side,rgba(40,30,20,.28),transparent)}
 
 /* รายละเอียดแต่ละแบบ */
 .detail{margin-top:26px}
 .pane{display:none}
 .pane.on{display:block}
 .pane h2{font:italic 600 27px/1.35 var(--it);margin:0 0 4px;display:flex;align-items:center;gap:12px;color:var(--ink)}
-.sw{display:inline-flex;gap:4px}.sw i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.sw{display:inline-flex;gap:4px}.sw i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
 .pane>p{margin:0 0 16px;color:var(--mute)}
 .steps{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .steps li{display:grid;grid-template-columns:34px 1fr;gap:6px;padding:11px 0;border-bottom:1px solid var(--line);opacity:0;transform:translateY(8px)}
 .pane.on .steps li{opacity:1;transform:none;transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--i)*50ms)}
 .steps b{font:italic 600 19px/1.4 var(--it);color:var(--gold)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
-.chips span{font:400 13px var(--sa);padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05)}
+.chips span{font:400 13px var(--sa);padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.6)}
 .full{display:inline-flex;align-items:center;gap:10px;margin-top:22px;height:50px;padding:0 24px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font:500 15px var(--sa);transition:transform .15s var(--ease),background .3s var(--ease),color .3s var(--ease)}
 .full:active{transform:scale(.96)}
 .full svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}
@@ -174,7 +175,7 @@ footer span:first-child{font:italic 500 15px var(--it);color:var(--gold)}
 
 /* ปุ่มเปิด/ปิดเสียง (ลอยมุมขวาล่าง) */
 .snd{position:fixed;right:16px;bottom:20px;z-index:100;width:48px;height:48px;border-radius:50%;border:1px solid rgba(231,196,128,.3);display:grid;place-items:center;cursor:pointer;color:var(--gold);
-  background:rgba(14,30,24,.6);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.4);transition:transform .15s var(--ease)}
+  background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 1px 0 #fff,0 10px 26px rgba(60,50,40,.22);transition:transform .15s var(--ease)}
 .snd:active{transform:scale(.92)}
 .snd .bars{display:flex;align-items:flex-end;gap:3px;height:16px}
 .snd .bars i{width:3px;height:100%;border-radius:2px;background:currentColor;transform-origin:50% 100%;transform:scaleY(.25);transition:transform .3s var(--ease)}
@@ -183,7 +184,7 @@ footer span:first-child{font:italic 500 15px var(--it);color:var(--gold)}
 @keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
 .snd .slash{position:absolute;width:26px;height:1.5px;background:currentColor;transform:rotate(-45deg) scaleX(0);transition:transform .3s var(--ease)}
 .snd.off .slash{transform:rotate(-45deg) scaleX(1)}
-.snd.off{color:rgba(251,244,230,.5)}
+.snd.off{color:rgba(37,33,30,.4)}
 .snd::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px solid var(--gold);opacity:0;pointer-events:none}
 .snd.wait::after{animation:ping 1.8s ease-out infinite}
 @keyframes ping{0%{opacity:.8;transform:scale(.9)}100%{opacity:0;transform:scale(1.35)}}
@@ -205,6 +206,7 @@ html[data-view="mobile"] .device-toggle .pill{transform:translateX(54px)}
 <div id="viewport"><div id="stage">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
     <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe5ac"/><stop offset=".5" stop-color="#d9a955"/><stop offset="1" stop-color="#f4d68f"/></linearGradient>
+    <linearGradient id="gIce" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dfe9f2" stop-opacity=".6"/></linearGradient>
     <linearGradient id="gRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ef5a6c"/><stop offset=".55" stop-color="#b72437"/><stop offset="1" stop-color="#e04a5c"/></linearGradient></defs></svg>
   <svg class="garland" id="garland" aria-hidden="true"></svg>
   <header><div class="brand"><svg class="hat" viewBox="0 0 26 22" aria-hidden="true"><path d="M3 17C5 8 11 2 19 4c3 1 4 5 3 9" fill="#c22b3d"/><rect x="1" y="15" width="22" height="5" rx="2.5" fill="#fdf8ee"/><circle cx="22" cy="13" r="3" fill="#fdf8ee"/></svg>Net<i style="font-variant-numeric:lining-nums">1ove</i></div><small>เว็บของขวัญ<br>สำหรับคนที่คุณรัก</small></header>
@@ -451,7 +453,7 @@ function frameChanged(){if(frTouched){frTouched=false;applyBgm()}}
 /* --- ประกายทองตอนแตะ --- */
 const fx=$('#fx'),fc=fx.getContext('2d');let parts=[],fxRun=false,DPR=Math.min(2,devicePixelRatio||1);
 function sizeFx(){fx.width=innerWidth*DPR;fx.height=innerHeight*DPR}sizeFx();addEventListener('resize',sizeFx);
-const COLS=['#f6dc9c','#e7c480','#fff6dc','#ef5a6c','#fdf8ee'];
+const COLS=['#e7c480','#c99a4a','#ef5a6c','#fff','#d9a955'];
 function burst(x,y,n=12,pow=1){if(RM)return;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=(1.2+Math.random()*2.6)*pow;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.2*pow,l:1,s:1.5+Math.random()*2.6,c:COLS[i%COLS.length],st:Math.random()<.45,r:Math.random()*6})}
   if(!fxRun){fxRun=true;requestAnimationFrame(fxLoop)}}
 function star(x,y,r){fc.beginPath();for(let i=0;i<8;i++){const rr=i%2?r*.35:r,a=i*Math.PI/4;fc.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}fc.closePath();fc.fill()}
@@ -466,20 +468,24 @@ if(!RM){const sn=$('#snow'),sc=sn.getContext('2d');let fl=[],W=0,H=0;
   function sz(){W=innerWidth;H=innerHeight;sn.width=W*DPR;sn.height=H*DPR;const n=Math.min(90,Math.round(W*H/9000));while(fl.length<n)fl.push(mk(true));fl.length=n}
   function mk(any){return{x:Math.random()*W,y:any?Math.random()*H:-8,r:.6+Math.random()*2.1,v:.25+Math.random()*.6,w:Math.random()*6.28,o:.25+Math.random()*.55}}
   sz();addEventListener('resize',sz);
-  (function loop(){if(!document.hidden){sc.setTransform(DPR,0,0,DPR,0,0);sc.clearRect(0,0,W,H);sc.fillStyle='#fffaf0';
+  (function loop(){if(!document.hidden){sc.setTransform(DPR,0,0,DPR,0,0);sc.clearRect(0,0,W,H);sc.fillStyle='#fff';sc.shadowColor='rgba(70,70,85,.35)';sc.shadowBlur=3;
     fl.forEach((f,i)=>{f.y+=f.v;f.w+=.012;f.x+=Math.sin(f.w)*.35;if(f.y>H+6)fl[i]=mk(false);sc.globalAlpha=f.o;sc.beginPath();sc.arc(f.x,f.y,f.r,0,7);sc.fill()});sc.globalAlpha=1}
     requestAnimationFrame(loop)})()}
 
 /* --- สายไฟประดับด้านบน แตะหลอดไฟได้ (เป็นโน้ต) --- */
-const gar=$('#garland'),NS='http://www.w3.org/2000/svg',BC=['#ef4a5e','#f3cf7a','#7fe0a8','#fff1c9','#ff9fb6'];let garW=0;
-function buildGarland(){const W=stage.clientWidth;if(!W||W===garW)return;garW=W;const sw=W/Math.max(2,Math.round(W/170)),dip=22;gar.setAttribute('viewBox',`0 0 ${W} 64`);
-  const y=x=>8+dip*Math.sin(Math.PI*((x%sw)/sw));let d=`M0 ${y(0)}`;for(let x=4;x<=W;x+=4)d+=`L${x} ${y(x).toFixed(1)}`;
-  let h=`<path class="cord" d="${d}"/>`;const n=Math.round(W/36);
-  for(let i=0;i<n;i++){const x=(i+.5)*W/n,yy=y(x),c=BC[i%BC.length],dl=(-Math.random()*2.8).toFixed(2);
-    h+=`<g class="bulb" data-n="${i}" style="--d:${dl}s"><circle class="hit" cx="${x}" cy="${yy+10}" r="16"/><circle class="halo" cx="${x}" cy="${yy+12}" r="11" fill="${c}" opacity=".35" filter="url(#)" /><g class="glass"><rect x="${x-2.6}" y="${yy}" width="5.2" height="4" rx="1" fill="#8a7a55"/><ellipse cx="${x}" cy="${yy+10.5}" rx="4.6" ry="7" fill="${c}"/><ellipse cx="${x-1.4}" cy="${yy+8}" rx="1.3" ry="2.4" fill="#fff" opacity=".6"/></g></g>`}
-  gar.innerHTML=h.replace(/ filter="url\(#\)"/g,'')}
+const gar=$('#garland');let garW=0;
+/* หิมะเกาะขอบจอด้านบน + น้ำแข็งย้อย (แตะน้ำแข็งย้อยได้ เป็นโน้ต) — รอบ 2 แทนสายไฟประดับ */
+function buildGarland(){const W=stage.clientWidth;if(!W||W===garW)return;garW=W;gar.setAttribute('viewBox',`0 0 ${W} 64`);
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const pts=[];for(let x=0;x<=W+30;x+=30)pts.push([x,13+rnd()*9]);
+  let d=`M0 0L0 ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const [x0,y0]=pts[i-1],[x1,y1]=pts[i];d+=`Q${x0+15} ${Math.max(y0,y1)+5} ${x1} ${y1}`}d+=`L${W+30} 0Z`;
+  let h=`<path class="drift" d="${d}"/>`;const n=Math.round(W/44);
+  const yAt=x=>{const i=Math.min(pts.length-2,Math.floor(x/30));return Math.max(pts[i][1],pts[i+1][1])+2};
+  for(let i=0;i<n;i++){const x=(i+.3+rnd()*.4)*W/n,y=yAt(x)-3,len=8+rnd()*22,w=3+rnd()*3;
+    h+=`<g class="bulb" data-n="${i}"><rect class="hit" x="${x-12}" y="${y}" width="24" height="${len+10}"/><g class="glass"><path class="ice" d="M${x-w} ${y}Q${x} ${y+len*.6} ${x} ${y+len}Q${x+.3} ${y+len*.5} ${x+w} ${y}Z"/></g></g>`}
+  gar.innerHTML=h}
 gar.addEventListener('pointerdown',e=>{const b=e.target.closest('.bulb');if(!b)return;const n=+b.dataset.n;b.classList.remove('ring');void b.getBoundingClientRect();b.classList.add('ring');play('note',n);buzz(6);
-  const r=b.querySelector('.glass').getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height,8,.6)});
+  const r=b.querySelector('.glass').getBoundingClientRect();burst(r.left+r.width/2,r.bottom,8,.6)});
 new ResizeObserver(buildGarland).observe(stage);buildGarland();
 
 /* --- หมวด: กล่องของขวัญเปิด (กระดิ่ง+ประกาย) แล้วค่อยเข้าหน้า / หมวดที่ยังไม่เปิด สั่น+เสียงล็อก --- */
