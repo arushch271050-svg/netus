@@ -92,6 +92,14 @@ label.f span{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
 .pin{width:100%;font:700 26px/1 var(--f);letter-spacing:.5em;text-align:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 0 12px .5em;outline:none;color:var(--ink)}
 .pin:focus{border-color:var(--gold)}
 .nocp{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.nocp .btn{min-height:38px;padding:0 14px;font-size:14px}
+.plans{display:grid;gap:10px}
+.plans label{display:grid;grid-template-columns:24px 1fr auto;gap:10px;align-items:center;padding:14px;border:1.5px solid var(--line);border-radius:16px;background:#fff;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.plans input{width:20px;height:20px;accent-color:var(--red);margin:0}
+.plans b{display:block;font:700 17px/1.3 var(--f)}.plans small{color:var(--mute);font-size:13px;line-height:1.45;display:block}
+.plans .pp{font:700 19px var(--f);color:var(--red)}
+.plans label:has(input:checked){border-color:var(--red);box-shadow:0 0 0 4px rgba(194,43,61,.12)}
+label.f .amt{display:flex;align-items:center;gap:8px;margin:0}label.f .amt span.b{display:inline;margin:0;color:var(--ink);font:700 22px var(--f)}.amt input{font:700 22px var(--f)}
+.amt.bad input{border-color:var(--red)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -104,11 +112,17 @@ label.f span{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
     <h1>สั่งซื้อ</h1><p class="mute">จ่ายเงิน ส่งสลิป แล้วกรอกข้อมูลได้เลย</p>
     <div class="hours"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>ร้านเปิด 09:00 – 21:00 น. ทุกวัน</b>ในเวลาทำการ ร้านจะอนุมัติออเดอร์ภายใน 1 ชั่วโมง ถ้าเกิน 1 ชั่วโมง ทักร้านในแชตหน้าออเดอร์ได้เลย</div></div>
     <div class="card"><div class="tpl"><div><div class="mute">แบบที่เลือก</div><b id="bName"></b><span class="sw" id="bSw"></span></div><div class="price" id="bPrice">฿000</div></div></div>
-    <div class="card"><h2><span class="num">1</span>สแกนจ่าย</h2>
+    <div class="card"><h2><span class="num">1</span>เลือกแพ็กเกจ</h2>
+      <div class="plans" id="plans">
+        <label><input type="radio" name="plan" value="normal"><span><b>30 วัน</b><small>ลิงก์ของขวัญใช้ได้ 30 วัน นับจากวันที่ร้านอนุมัติ</small></span><span class="pp" data-p="normal"></span></label>
+        <label><input type="radio" name="plan" value="premium"><span><b>ถาวร</b><small>เก็บไว้ตลอด เปิดดูได้ไม่มีวันหมดอายุ</small></span><span class="pp" data-p="premium"></span></label>
+      </div></div>
+    <div class="card"><h2><span class="num">2</span>สแกนจ่าย</h2>
       <img class="qr" id="payQR" alt="QR รับเงินของร้าน" hidden><div class="noqr" id="noQR" hidden>ร้านกำลังเพิ่ม QR รับเงิน<br>ทักร้านในหน้าออเดอร์ได้</div>
       <p class="mute" style="text-align:center;margin:6px 0 0">กดค้างที่รูปเพื่อบันทึก แล้วสแกนในแอปธนาคาร</p></div>
-    <div class="card"><h2><span class="num">2</span>แนบสลิป</h2>
+    <div class="card"><h2><span class="num">3</span>แนบสลิป</h2>
       <label class="file" id="slipBox"><input type="file" accept="image/*" id="slip"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span id="slipT">แตะเพื่อเลือกรูปสลิป</span></label>
+      <label class="f" style="display:block;margin-top:14px"><span id="amtL">ยอดที่โอน (บาท) ต้องตรงกับแพ็กเกจที่เลือก</span><span class="amt" id="amtBox"><span class="b">฿</span><input type="text" inputmode="decimal" id="amt" maxlength="9" autocomplete="off" placeholder="0"></span></label>
       <label class="f" style="display:block;margin-top:14px"><span>ชื่อเล่นของคุณ (ไม่บังคับ ให้ร้านเรียก)</span><input type="text" id="nick" maxlength="40" placeholder="เช่น มิ้นท์"></label>
       <label class="f" style="display:block;margin-top:14px"><span>ตั้งรหัส 4 หลัก (จำไว้ ใช้คู่กับเลขออเดอร์ เพื่อกลับมาดูออเดอร์จากเครื่องไหนก็ได้)</span><input class="pin" type="tel" inputmode="numeric" id="pin" maxlength="4" autocomplete="off" placeholder="••••"></label>
       <button class="btn pri full" id="buyBtn" type="button" disabled>ส่งสลิป สั่งซื้อ</button></div>
@@ -181,7 +195,15 @@ const q=new URLSearchParams(location.search),R=/^[0-9a-f-]{36}$/i;
 
 /* ===== 1) สั่งซื้อใหม่ ===== */
 if(q.get('tpl')&&T[q.get('tpl')]){
-  const tpl=q.get('tpl'),t=T[tpl];$('#buy').hidden=false;$('#bName').textContent=t.n;$('#bSw').innerHTML=t.c.map(c=>`<i style="background:${c}"></i>`).join('');$('#bPrice').textContent='฿'+t.p;
+  const tpl=q.get('tpl'),t=T[tpl];$('#buy').hidden=false;$('#bName').textContent=t.n;$('#bSw').innerHTML=t.c.map(c=>`<i style="background:${c}"></i>`).join('');
+  const PR=(NETUS.price||{normal:0,premium:0}),money=v=>v>0?'฿'+Number(v).toLocaleString('th-TH'):'฿000';const amtHint=v=>v>0?'':' (พิมพ์ 0)';
+  document.querySelectorAll('.pp').forEach(e=>e.textContent=money(PR[e.dataset.p]));
+  const planOf=()=>{const r=document.querySelector('input[name=plan]:checked');return r?r.value:''};
+  const amtOf=()=>{const v=$('#amt').value.replace(/[,\s฿]/g,'');return /^\d+(\.\d{1,2})?$/.test(v)?Number(v):NaN};
+  function planUI(){const pl=planOf();$('#bPrice').textContent=pl?money(PR[pl]):'฿000';
+    $('#amtL').textContent=pl?`ยอดที่โอน (บาท) ต้องตรงกับแพ็กเกจ ${pl==='premium'?'ถาวร':'30 วัน'} = ${money(PR[pl])}${amtHint(PR[pl])}`:'ยอดที่โอน (บาท) ต้องตรงกับแพ็กเกจที่เลือก';
+    const a=amtOf();$('#amtBox').classList.toggle('bad',!!pl&&$('#amt').value!==''&&a!==(PR[pl]||0))}
+  document.querySelectorAll('input[name=plan]').forEach(r=>r.addEventListener('change',planUI));$('#amt').addEventListener('input',planUI);planUI();
   const img=$('#payQR');img.onload=()=>{img.hidden=false};img.onerror=()=>{$('#noQR').hidden=false};
   img.src=`${NETUS.url}/storage/v1/object/public/media/shop/pay-qr.jpg?v=${Math.floor(Date.now()/6e5)}`;
   let slip=null;
@@ -189,11 +211,15 @@ if(q.get('tpl')&&T[q.get('tpl')]){
     let im=box.querySelector('img');if(!im){im=document.createElement('img');box.appendChild(im)}im.src=URL.createObjectURL(f);$('#slipT').textContent='เปลี่ยนรูปสลิป';$('#buyBtn').disabled=false});
   const pinEl=$('#pin');pinEl.addEventListener('input',()=>{pinEl.value=pinEl.value.replace(/\D/g,'').slice(0,4)});
   $('#buyBtn').addEventListener('click',async()=>{if(!slip){toast('แนบรูปสลิปก่อน');return}
+    const pl=planOf(),am=amtOf();
+    if(!pl){toast('เลือกแพ็กเกจก่อน');$('#plans').scrollIntoView({behavior:'smooth',block:'center'});return}
+    if(isNaN(am)){toast('กรอกยอดที่โอน');$('#amt').focus();return}
+    if(am!==(PR[pl]||0)){toast(`ยอดต้องเป็น ${money(PR[pl])}${amtHint(PR[pl])} ตามแพ็กเกจที่เลือก`);$('#amt').focus();return}
     if(!/^\d{4}$/.test(pinEl.value)){toast('ตั้งรหัส 4 หลักก่อน');pinEl.focus();return}
     busy(true,'กำลังส่งสลิป…');const id=uuid();
     try{const b=await shrink(slip),ext=b.type==='image/jpeg'?'jpg':((slip.name.split('.').pop()||'jpg').toLowerCase()),path=`orders/${id}/slip.${ext}`;
       const up=await sb.storage.from('media').upload(path,b,{contentType:b.type||slip.type,upsert:false});if(up.error)throw up.error;
-      const {data,error}=await sb.rpc('buy_order',{p_id:id,p_tpl:tpl,p_slip:path,p_nick:$('#nick').value,p_pin:pinEl.value});if(error)throw error;
+      const {data,error}=await sb.rpc('buy_order',{p_id:id,p_tpl:tpl,p_slip:path,p_nick:$('#nick').value,p_pin:pinEl.value,p_plan:pl,p_amount:am});if(error)throw error;
       remember({o:id,t:data.token,tpl,no:data.no,at:Date.now()});location.replace(`order.html?o=${id}&t=${data.token}&new=1`)}
     catch(e){busy(false);toast('ส่งไม่สำเร็จ ลองอีกครั้ง');console.warn(e)}});
 }
@@ -207,7 +233,7 @@ else if(R.test(q.get('o')||'')&&R.test(q.get('t')||'')){
   function draw(){const t=T[O.tpl]||{n:O.tpl};
     const due=O.status==='paid'&&O.pay!=='bad';$('#mWarn').hidden=!due;
     if(due){const d=new Date(new Date(O.created_at).getTime()+36e5);$('#mDl').textContent='ภายใน '+d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})+' น. · '+d.toLocaleDateString('th-TH',{day:'numeric',month:'short'})}
-    if(q.get('new')==='1'&&!draw.sheet){draw.sheet=1;history.replaceState(null,'',`order.html?o=${id}&t=${tok}`);sheet(O)}$('#mNo').textContent='#'+O.no;$('#mTpl').textContent=`${t.n} · สั่งเมื่อ ${fmt(O.created_at)}`;
+    if(q.get('new')==='1'&&!draw.sheet){draw.sheet=1;history.replaceState(null,'',`order.html?o=${id}&t=${tok}`);sheet(O)}$('#mNo').textContent='#'+O.no;$('#mTpl').textContent=`${t.n} · ${O.plan==='premium'?'ถาวร':'30 วัน'}${O.amount!=null?' · โอน ฿'+Number(O.amount).toLocaleString('th-TH'):''} · สั่งเมื่อ ${fmt(O.created_at)}`;
     const payOk=O.pay==='ok',bad=O.pay==='bad',filled=O.filled,appr=O.status==='approved',rej=O.status==='rejected';
     const S=[['ส่งสลิปแล้ว','done'],[bad?'สลิปไม่ถูกต้อง':(payOk?'ร้านยืนยันเงินเข้าแล้ว':'ร้านกำลังตรวจสลิป'),bad?'bad':(payOk?'done':'now')],
       [filled?'กรอกข้อมูลแล้ว (แก้ได้จนกว่าร้านอนุมัติ)':'กรอกข้อมูลของขวัญ',filled?'done':'now'],

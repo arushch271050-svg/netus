@@ -119,7 +119,7 @@ async function show(){$('#login').hidden=true;$('#app').hidden=false;$('#out').h
 sb.auth.getSession().then(({data})=>{if(data.session)show()});
 
 async function load(){
-  const {data,error}=await sb.from('orders').select('id,code,created_at,status,plan,approved_at,expires_at,purged_at,contact,data,hidden,web,tpl,pay,slip,token,nick,unread,last_msg_at').order('created_at',{ascending:false});
+  const {data,error}=await sb.from('orders').select('id,code,created_at,status,plan,approved_at,expires_at,purged_at,contact,data,hidden,web,tpl,pay,slip,token,nick,unread,last_msg_at,amount').order('created_at',{ascending:false});
   if(error){toast(error.message);return}
   orders=data;render();badge();
 }
@@ -133,13 +133,16 @@ function render(){
   $('#list').innerHTML=L.map(o=>{const d=o.data||{},no=o.id.slice(0,8).toUpperCase();
     const st={paid:'รอลูกค้ากรอก',pending:'รอตรวจ',approved:'อนุมัติแล้ว',rejected:'ไม่ผ่าน'}[o.status];const tn=(QRT[o.tpl||d.tpl]||{}).n||'';
     const exp=o.status==='approved'?(o.plan==='premium'?'พรีเมียม · เก็บถาวร':(o.purged_at?'ลบไฟล์แล้ว':`ปกติ · หมดอายุ ${fmt(o.expires_at)}`)):'';
-    return `<div class="card" data-id="${o.id}"><div class="h"><div><b>${o.web?(esc(d.from||o.nick||'ลูกค้าเว็บ')):esc(d.from)}${d.to?' ถึง '+esc(d.to):''}</b><div class="mute">#${no} · ${fmt(o.created_at)}${o.web?' · สั่งจากเว็บ':''}</div><div class="mute">${o.web?(tn+(o.nick?' · ชื่อเล่น '+esc(o.nick):'')+(o.status==='paid'?' · ยังไม่กรอกข้อมูล':' · '+count(d))):'ติดต่อ: '+esc(o.contact)+' · '+count(d)}</div>${o.web?`<span class="pay ${o.pay}">${{sent:'สลิปรอตรวจ',ok:'เงินเข้าแล้ว',bad:'สลิปไม่ถูก'}[o.pay]||''}</span>`:''}${exp?`<div class="mute">${exp}</div>`:''}</div><span class="tag ${o.status}">${st}</span></div>
+    return `<div class="card" data-id="${o.id}"><div class="h"><div><b>${o.web?(esc(d.from||o.nick||'ลูกค้าเว็บ')):esc(d.from)}${d.to?' ถึง '+esc(d.to):''}</b><div class="mute">#${no} · ${fmt(o.created_at)}${o.web?' · สั่งจากเว็บ':''}</div><div class="mute">${o.web?(tn+(o.nick?' · ชื่อเล่น '+esc(o.nick):'')+(o.status==='paid'?' · ยังไม่กรอกข้อมูล':' · '+count(d))+(o.status!=='approved'?webPlan(o):'')):'ติดต่อ: '+esc(o.contact)+' · '+count(d)}</div>${o.web?`<span class="pay ${o.pay}">${{sent:'สลิปรอตรวจ',ok:'เงินเข้าแล้ว',bad:'สลิปไม่ถูก'}[o.pay]||''}</span>`:''}${exp?`<div class="mute">${exp}</div>`:''}</div><span class="tag ${o.status}">${st}</span></div>
     ${o.web?`<div class="slip">${o.slip?`<img data-a="slip" src="${NETUS.url}/storage/v1/object/public/media/${esc(o.slip)}" alt="สลิป">`:''}<div class="acts" style="margin-top:0">${o.pay!=='ok'?'<button class="btn pri" data-a="payok">เงินเข้าแล้ว</button>':''}${o.pay!=='bad'?'<button class="btn gh" data-a="paybad">สลิปไม่ถูก</button>':''}<button class="btn gh" data-a="chat">แชต ${o.unread>0?`<span class="unread">${o.unread}</span>`:''}</button></div></div>`:''}
     ${o.status==='approved'?`<div class="link"><input readonly value="${esc(linkOf(o))}"><button class="btn gh" data-a="copy">คัดลอก</button><button class="btn pri" data-a="qr">การ์ด QR</button></div>`:''}
-    ${o.status==='pending'?`<div class="plan"><label><input type="radio" name="p${o.id}" value="normal" checked>ปกติ · 30 วัน</label><label><input type="radio" name="p${o.id}" value="premium">พรีเมียม · ถาวร</label></div>`:''}
+    ${o.status==='pending'?`<div class="plan"><label><input type="radio" name="p${o.id}" value="normal" ${o.web&&o.plan==='premium'?'':'checked'}>ปกติ · 30 วัน</label><label><input type="radio" name="p${o.id}" value="premium" ${o.web&&o.plan==='premium'?'checked':''}>พรีเมียม · ถาวร</label></div>`:''}
     <div class="acts">${o.status!=='paid'?'<button class="btn gh" data-a="view">ดูงาน</button>':''}${o.status==='pending'?'<button class="btn pri" data-a="ok">อนุมัติ + ออกลิงก์</button><button class="btn gh" data-a="no">ไม่ผ่าน</button>':''}${o.status!=='pending'&&o.status!=='paid'&&!o.hidden?'<button class="btn gh" data-a="back">กลับไปรอตรวจ</button>':''}${o.hidden?'<button class="btn gh" data-a="show">เอากลับมา</button>':(o.status==='approved'?'<button class="btn gh" data-a="hide">ซ่อน</button>':'')}${o.status!=='approved'?'<button class="btn gh del" data-a="del">ลบออเดอร์</button>':''}</div></div>`}).join('');
 }
 
+// แพ็กเกจที่ลูกค้าเลือก + ยอดที่กรอก (ซินสั่ง 16 ธ.ค.) · ยอดไม่ตรงราคาใน config.js ขึ้นสีแดง
+function webPlan(o){if(!o.web)return'';const P=(NETUS.price||{})[o.plan]||0,a=o.amount==null?null:Number(o.amount);
+  const bad=a!=null&&a!==P;return ` · <b style="color:${bad?'#d42a35':'inherit'}">ลูกค้าเลือก ${o.plan==='premium'?'ถาวร':'30 วัน'}${a!=null?' · โอน ฿'+a.toLocaleString('th-TH'):''}${bad?' (ไม่ตรงราคา ฿'+P+')':''}</b>`}
 // ---- การ์ด QR (บังสั่ง 15 ธ.ค.): ร้านบันทึกรูปส่งลูกค้า ลูกค้าส่งให้แฟนสแกน ----
 const QRT={'':{n:'Net1ove',bg:'#0b0b0c',bg2:'#1a0c0e',ink:'#f3efe8',ac:'#d42a35'},
  gacha:{n:'Love Gachapon',bg:'#fff1ee',bg2:'#ffd9df',ink:'#3a2326',ac:'#e23a4c'},
