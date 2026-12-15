@@ -289,16 +289,20 @@ const WORDS={
 const SAMPLE_CAPS=['คืนที่หัวเราะกันจนลืมเวลา','รอยยิ้มนี้ อยากเห็นทุกวัน','ทุกความทรงจำดีๆ มีเธออยู่ในนั้นเสมอ','ขอบคุณที่ทำให้วันธรรมดากลายเป็นวันพิเศษ','ปีนี้ขอให้มีรูปสวยๆ แบบนี้อีกเยอะๆ'];
 
 /* ===== ข้อมูล ===== */
+let REAL=false;
 const DATA={rel:'lover',to:'ที่รัก',from:'เรา',age:'25',photos:[],letter:'',end:'',music:null,musicStart:0};
 function applyDraft(d){if(!d)return;if(['lover','family','friend'].includes(d.rel))DATA.rel=d.rel;
   ['to','from','letter','end'].forEach(k=>{if(d[k]&&String(d[k]).trim())DATA[k]=d[k]});
-  if(d.age!=null&&String(d.age).trim()!=='')DATA.age=String(d.age).replace(/\D/g,'').slice(0,3);else if('age' in d&&(PREVIEW||OCODE))DATA.age='';
+  if(d.age!=null&&String(d.age).trim()!=='')DATA.age=String(d.age).replace(/\D/g,'').slice(0,3);else if('age' in d&&(PREVIEW||OCODE||REAL))DATA.age='';
   if(Array.isArray(d.photos))DATA.photos=d.photos.slice(0,5);if(d.music){DATA.music=d.music;DATA.musicStart=+d.musicStart||0}}
 const getOrder=async code=>{const K=window.NETUS;const r=await fetch(`${K.url}/rest/v1/rpc/get_order`,{method:'POST',headers:{apikey:K.key,Authorization:'Bearer '+K.key,'Content-Type':'application/json'},body:JSON.stringify({p_code:code})});const j=await r.json();return Array.isArray(j)&&j[0]?j[0].data:null};
 if(PREVIEW){let d=null;try{d=window.parent&&window.parent.__vipDraft}catch(e){}applyDraft(d)}
 if(OCODE){let d=null;try{d=await getOrder(OCODE)}catch(e){}
   if(!d){document.body.innerHTML='<div style="position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;font:500 17px sans-serif;color:#f3ece0;background:#0a0908"><p>ลิงก์นี้หมดอายุแล้ว หรือยังไม่เปิดใช้งาน</p></div>';return}
   applyDraft(d)}
+/* หน้าตัวอย่าง (ไม่มี ?o / ?preview) = ออเดอร์จริงที่ซินเลือก ถ้าโหลดไม่ได้ใช้ตัวอย่างวาดเอง */
+const SAMPLE_CODE='05fd5bec7b7d72f9';
+if(!PREVIEW&&!OCODE){try{const d=await getOrder(SAMPLE_CODE);if(d){REAL=true;applyDraft(d)}}catch(e){}}
 const W=WORDS[DATA.rel];if(!DATA.letter)DATA.letter=W.letter;if(!DATA.end)DATA.end=W.end;
 const AGE=DATA.age&&/^\d{1,3}$/.test(DATA.age)&&+DATA.age>0?String(+DATA.age):'';
 const pub=p=>/^(https?:|data:|blob:)/.test(p)?p:`${window.NETUS.url}/storage/v1/object/public/media/${p}`;
@@ -313,6 +317,7 @@ function samplePhoto(i){const c=document.createElement('canvas');c.width=640;c.h
   g.textAlign='center';g.fillStyle='#f1dca4';g.font='italic 500 120px "Cormorant Garamond", Georgia, serif';g.fillText(['I','II','III','IV','V'][i],320,380);
   g.font='600 40px "Noto Serif Thai", serif';g.fillText('รูปของคุณ',320,480);g.font='500 26px "IBM Plex Sans Thai", sans-serif';g.fillStyle='rgba(243,236,224,.6)';g.fillText('ตัวอย่าง',320,530);return c.toDataURL('image/jpeg',.86)}
 const PHOTOS=[0,1,2,3,4].map(i=>{const p=DATA.photos[i]||{};return{src:p.photo?srcOf(p.photo):null,cap:(p.cap&&String(p.cap).trim())?p.cap:(p.photo?'':SAMPLE_CAPS[i])}});
+PHOTOS.forEach(p=>{if(p.src){const im=new Image();im.src=p.src}});
 PHOTOS.forEach(p=>{if(p.src){const im=new Image();im.src=p.src}});
 
 /* ===== มุมมองคอม/มือถือ ===== */
