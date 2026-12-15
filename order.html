@@ -216,7 +216,7 @@ if(q.get('tpl')&&T[q.get('tpl')]){
     const pl=planOf(),am=amtOf();
     if(!pl){toast('เลือกแพ็กเกจก่อน');$('#plans').scrollIntoView({behavior:'smooth',block:'center'});return}
     if(isNaN(am)){toast('กรอกยอดที่โอน');$('#amt').focus();return}
-    if(!amtOk(pl)){toast(`ยอดต้องเป็น ${money(PR[pl])}${amtHint(PR[pl])} ตามแพ็กเกจที่เลือก`);$('#amt').focus();return}
+    if(!amtOk(pl)){toast('โอนเงินให้ตรงกับแพ็กเกจด้วยค่ะ');$('#amt').focus();return}
     if(!/^\d{4}$/.test(pinEl.value)){toast('ตั้งรหัส 4 หลักก่อน');pinEl.focus();return}
     busy(true,'กำลังส่งสลิป…');const id=uuid();
     try{const b=await shrink(slip),ext=b.type==='image/jpeg'?'jpg':((slip.name.split('.').pop()||'jpg').toLowerCase()),path=`orders/${id}/slip.${ext}`;
