@@ -57,7 +57,7 @@ input:focus{border-color:rgba(212,42,53,.8)}
   </div>
 
   <div id="app" hidden>
-    <h1>ออเดอร์</h1><p class="mute">ตรวจงาน เลือกแพ็กเกจ แล้วกดอนุมัติ เพื่อได้การ์ด QR (และลิงก์) ส่งให้ลูกค้า</p>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h1>ออเดอร์</h1><button class="btn gh" id="shopQR" type="button">QR หน้าร้าน</button></div><p class="mute">ตรวจงาน เลือกแพ็กเกจ แล้วกดอนุมัติ เพื่อได้การ์ด QR (และลิงก์) ส่งให้ลูกค้า</p>
     <div class="tabs" id="tabs"><button data-f="pending" class="on">รอตรวจ</button><button data-f="approved">อนุมัติแล้ว</button><button data-f="rejected">ไม่ผ่าน</button><button data-f="all">ทั้งหมด</button><button data-f="hidden">ซ่อนไว้</button></div>
     <div id="list"></div>
   </div>
@@ -147,9 +147,25 @@ async function drawQR(o){
   g.fillStyle=T.ink;g.globalAlpha=.45;g.font='600 28px "IBM Plex Sans Thai",system-ui,sans-serif';g.fillText('Net1ove',W/2,H-104);g.globalAlpha=1;
   return c;
 }
-async function qrCard(o){
-  const c=await drawQR(o),blob=await new Promise(r=>c.toBlob(r,'image/png')),u=URL.createObjectURL(blob),no=o.id.slice(0,8);
-  const fname=`net1ove-qr-${no}.png`,file=new File([blob],fname,{type:'image/png'});
+async function qrCard(o){return showQR(await drawQR(o),`net1ove-qr-${o.id.slice(0,8)}.png`)}
+async function drawShop(){const url=base+'shop/';
+  try{await Promise.all([document.fonts.load('700 96px "IBM Plex Sans Thai"'),document.fonts.load('500 40px "IBM Plex Sans Thai"')])}catch(e){}
+  const W=1080,H=1440,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),F='"IBM Plex Sans Thai",system-ui,sans-serif',BG='#f3efe8',INK='#1b1714',AC='#7a1f2b';
+  g.fillStyle=BG;g.fillRect(0,0,W,H);g.strokeStyle=AC+'55';g.lineWidth=2;rr(g,44,44,W-88,H-88,34);g.stroke();
+  g.strokeStyle=AC;g.lineWidth=5;g.lineCap='round';[[70,70,1,1],[W-70,70,-1,1],[70,H-70,1,-1],[W-70,H-70,-1,-1]].forEach(([x,y,sx,sy])=>{g.beginPath();g.moveTo(x,y+sy*46);g.lineTo(x,y);g.lineTo(x+sx*46,y);g.stroke()});
+  g.textAlign='center';g.fillStyle=INK;g.globalAlpha=.55;g.font='600 30px '+F;if(g.letterSpacing!==undefined)g.letterSpacing='8px';g.fillText('GIFT WEBSITES',W/2,168);if(g.letterSpacing!==undefined)g.letterSpacing='0px';g.globalAlpha=1;
+  g.font='700 96px '+F;const w1=g.measureText('Net').width,w2=g.measureText('1ove').width,x0=W/2-(w1+w2)/2;g.textAlign='left';g.fillStyle=INK;g.fillText('Net',x0,272);g.fillStyle=AC;g.fillText('1ove',x0+w1,272);g.textAlign='center';
+  g.fillStyle=INK;g.globalAlpha=.8;g.font='600 42px '+F;g.fillText('เว็บของขวัญ ให้คนที่คุณรัก',W/2,340);g.globalAlpha=1;
+  const q=qrcode(0,'M');q.addData(url);q.make();const n=q.getModuleCount(),box=600,pad=48,cell=Math.floor((box-pad*2)/n),qs=cell*n,bx=(W-box)/2,by=400;
+  g.save();g.shadowColor='rgba(27,23,20,.18)';g.shadowBlur=40;g.shadowOffsetY=14;g.fillStyle='#fff';rr(g,bx,by,box,box,40);g.fill();g.restore();
+  const ox=Math.round(bx+(box-qs)/2),oy=Math.round(by+(box-qs)/2);g.fillStyle='#111';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))g.fillRect(ox+k*cell,oy+r*cell,cell,cell);
+  g.fillStyle=INK;g.font='700 52px '+F;g.fillText('สแกนเพื่อดูแบบทั้งหมด',W/2,by+box+110);
+  g.globalAlpha=.6;g.font='500 32px '+F;g.fillText('เลือกแบบที่ชอบ แล้วแคปหน้าจอส่งมาในไลน์',W/2,by+box+165);g.globalAlpha=1;
+  g.fillStyle=AC;g.font='600 30px '+F;g.fillText(url.replace(/^https?:\/\//,'').replace(/\/$/,''),W/2,H-120);return c}
+$('#shopQR').addEventListener('click',async()=>showQR(await drawShop(),'net1ove-shop-qr.png'));
+async function showQR(c,fname){
+  const blob=await new Promise(r=>c.toBlob(r,'image/png')),u=URL.createObjectURL(blob);
+  const file=new File([blob],fname,{type:'image/png'});
   const V=document.createElement('div');V.className='qrv';
   V.innerHTML=`<img alt="การ์ด QR" src="${u}"><p class="mute">กดค้างที่รูปเพื่อบันทึกก็ได้</p><div class="acts"><button class="btn pri" data-q="save">บันทึก / ส่งต่อ</button><button class="btn gh" data-q="x">ปิด</button></div>`;
   document.body.appendChild(V);requestAnimationFrame(()=>V.classList.add('on'));
