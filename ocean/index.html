@@ -40,27 +40,29 @@ html.preview .tag{visibility:hidden}
 .mus .x{display:none}.mus.muted .x{display:block}.mus.muted .w{display:none}
 
 /* ล็อก */
-.lock{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 6cqw 40px;
+.lock{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:50px 6cqw calc(78px + env(safe-area-inset-bottom));
   background:radial-gradient(ellipse at 50% 30%,rgba(4,20,44,.35),rgba(1,6,15,.78));transition:opacity 1s var(--ease),visibility 0s 1s}
 .lock.off{opacity:0;visibility:hidden}
 .lock .to{font:italic 500 clamp(20px,4.4cqmin,26px) var(--it);color:var(--pearl)}
-.dots{display:flex;gap:16px;margin:18px 0 12px}
+.dots{display:flex;gap:16px;margin:min(18px,2cqh) 0 min(12px,1.4cqh)}
 .dots i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(127,233,255,.6);transition:background .2s,box-shadow .2s,transform .2s var(--ease)}
 .dots i.on{background:var(--glow);box-shadow:0 0 14px var(--glow);transform:scale(1.1)}
 .dots.bad i{border-color:#ff8aa8;background:#ff8aa8;box-shadow:0 0 14px #ff8aa8}
 .dots.bad{animation:shake .45s}
 @keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
 .dots.ok i{background:var(--pearl);box-shadow:0 0 18px var(--pearl)}
-.pad{display:grid;grid-template-columns:repeat(3,min(18cqw,68px));gap:min(3.6cqw,16px) min(6cqw,26px)}
+.pad{display:grid;grid-template-columns:repeat(3,min(18cqw,68px,9cqh));gap:min(3.6cqw,16px,1.8cqh) min(6cqw,26px)}
+html.preview .lock{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
 .key{position:relative;aspect-ratio:1;border-radius:50%;border:1px solid rgba(160,230,255,.32);color:var(--ink);font:500 clamp(20px,4.6cqmin,25px) var(--it);cursor:pointer;
   background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.38) 0 6%,rgba(255,255,255,.06) 14%,transparent 40%),radial-gradient(circle at 50% 50%,rgba(40,120,180,.12),rgba(127,233,255,.12) 70%,rgba(160,240,255,.28) 100%);
   box-shadow:inset 0 0 18px rgba(127,233,255,.12);transition:transform .15s var(--ease),box-shadow .2s}
 .key:active,.key.hit{transform:scale(.9);box-shadow:inset 0 0 22px rgba(127,233,255,.35),0 0 20px rgba(127,233,255,.25)}
 .key.fn{background:none;border-color:transparent;font:500 14px var(--sa);color:var(--mute)}
 .key.fn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
-.lock .hint{margin-top:10px;padding:5px 14px;border-radius:999px;border:1px solid rgba(255,214,231,.35);font-size:13px;color:var(--pearl);text-align:center}
+.lock .hint{margin:0;padding:5px 14px;border-radius:999px;border:1px solid rgba(255,214,231,.35);font-size:13px;color:var(--pearl);text-align:center}
 .lock .hint:empty{display:none}
-.clue{min-height:46px;margin-bottom:12px;display:grid;place-items:center;text-align:center;max-width:min(86cqw,360px)}
+.clue{position:relative;min-height:50px;margin-top:6px;display:grid;place-items:center;text-align:center;max-width:min(86cqw,360px)}
+.clue>*{grid-area:1/1}.clue .hint{transition:opacity .3s}.clue:has(p.on) .hint,.clue.on .hint{opacity:0}
 .clue p{margin:0;padding:8px 16px;border-radius:16px;font:500 15px/1.5 var(--sa);color:var(--ink);opacity:0;transform:translateY(6px) scale(.96);transition:opacity .5s var(--ease),transform .5s var(--ease)}
 .clue p.on{opacity:1;transform:none}
 .clue small{display:block;font:italic 500 15px var(--it);color:var(--glow)}
@@ -138,9 +140,8 @@ html.preview .device-toggle{display:none}
     <div class="eyebrow">Deep Blue Love</div>
     <div class="to" id="lockTo"></div>
     <h2>ใส่รหัส 4 หลัก เพื่อดำลงไป</h2>
-    <div class="hint" id="lockHint"></div>
+    <div class="clue"><div class="hint" id="lockHint"></div><p class="glass" id="clue"></p></div>
     <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
-    <div class="clue"><p class="glass" id="clue"></p></div>
     <div class="pad" id="pad"></div>
     <button class="skip" id="skip" type="button">ข้ามรหัส (เฉพาะพรีวิว)</button>
   </section>
@@ -396,7 +397,7 @@ $('#letX').addEventListener('click',async()=>{$('#letter').classList.remove('on'
 async function ending(){busy=true;ctl.on=false;const s={th:ctl.th,ph:ctl.ph,r:ctl.r,y:ctl.tgt.y};
   await tw(2600,k=>{ctl.th=s.th+(nearAngle(s.th,0)-s.th)*k;ctl.ph=s.ph+(1.45-s.ph)*k;ctl.r=ctl.tr=s.r+(baseR()-s.r)*k;ctl.tgt.y=s.y+(1.2-s.y)*k});
   const right=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,0),up=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,1),
-    fwd=new THREE.Vector3();cam.getWorldDirection(fwd);const c=cam.position.clone().addScaledVector(fwd,ctl.r*.62).addScaledVector(up,cam.aspect<1?2.2:2.4),sc=cam.aspect<1?.19:.17;
+    fwd=new THREE.Vector3();cam.getWorldDirection(fwd);const dist=ctl.r*.62,hv=Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*dist,sc=Math.min(.025*hv,.8*hv*cam.aspect*2/32),c=cam.position.clone().addScaledVector(fwd,dist).addScaledVector(up,.8*hv-12*sc);
   F.forEach((f,i)=>{const t=i/FN*Math.PI*2,x=16*Math.pow(Math.sin(t),3),y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
     f.t=c.clone().addScaledVector(right,x*sc).addScaledVector(up,y*sc).addScaledVector(fwd,(Math.random()-.5)*.6)});
   const os=orbs.map(o=>o.scale.x);tw(1800,k=>orbs.forEach((o,i)=>o.scale.setScalar(Math.max(.001,os[i]*(1-k)))));
@@ -417,6 +418,7 @@ function loop(){const dt=Math.min(clock.getDelta(),.05);T+=dt;const now=performa
   /* หิมะทะเล ลอยขึ้นช้าๆ */
   {const p=snow.geometry.attributes.position,s=snow.geometry.userData.sp;for(let i=0;i<p.count;i++){let y=p.getY(i)+s[i]*dt*.18;if(y>SURF-.5)y=-20;p.setY(i,y);p.setX(i,p.getX(i)+Math.sin(T*.3+i)*dt*.04)}p.needsUpdate=true}
   {const p=bubbles.geometry.attributes.position,s=bubbles.geometry.userData.sp;for(let i=0;i<p.count;i++){let y=p.getY(i)+s[i]*dt*1.6;if(y>SURF-.5)y=-6;p.setY(i,y);p.setX(i,p.getX(i)+Math.sin(T*2+i)*dt*.12)}p.needsUpdate=true}
+  {const up=cam.position.y>SURF-9&&(mode==='lock'||mode==='diving');surface.visible=stars.visible=moonDisc.visible=moonCore.visible=up}
   rays.forEach(m=>{m.material.opacity=.045+Math.sin(T*.6+m.userData.ph)*.03;m.lookAt(cam.position.x,m.position.y,cam.position.z)});
   glowDots.material.opacity=.55+Math.sin(T*1.3)*.25;
   kelp.forEach(l=>{const u=l.userData,p=l.geometry.attributes.position;for(let k=0;k<u.seg;k++){const t=k/(u.seg-1);p.setXYZ(k,u.x+Math.sin(T*.8+u.ph+t*2)*t*.9,-6+t*u.h,u.z+Math.cos(T*.7+u.ph+t*2)*t*.6)}p.needsUpdate=true});
@@ -449,7 +451,7 @@ async function showClue(){const c=$('#clue');c.classList.remove('on');await wait
   const h=[DATA.hint1,DATA.hint2].map(x=>x&&String(x).trim()),t=h[wrong-1]||(wrong===2&&h[0]);
   if(wrong<3){if(t){c.innerHTML=`<small>คำใบ้</small>`;c.append(t)}else c.textContent='ยังไม่ถูก ลองใหม่อีกครั้งนะ'}
   else{const pin=DATA.pin||await findPin();c.innerHTML=`<small>ไม่เป็นไร บอกให้ก็ได้</small>รหัสคือ <b>${pin||''}</b>`}
-  c.classList.add('on')}
+  c.classList.add('on');c.parentNode.classList.add('on')}
 const KEYS=['1','2','3','4','5','6','7','8','9','','0','del'];
 $('#pad').innerHTML=KEYS.map(k=>k===''?'<span></span>':k==='del'?'<button class="key fn" data-k="del" aria-label="ลบ"><svg viewBox="0 0 24 24"><path d="M9 5h11v14H9l-6-7z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></svg></button>':`<button class="key" data-k="${k}">${k}</button>`).join('');
 let code='';const dots=$$('#dots i');
