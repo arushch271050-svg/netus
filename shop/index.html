@@ -144,6 +144,10 @@ html[data-fx="pointer"] .cat.main:hover .meta svg{transform:translateX(3px)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
 .chips span{font:400 13px var(--sa);padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.6)}
 .full{display:inline-flex;align-items:center;gap:10px;margin-top:22px;height:50px;padding:0 24px;border-radius:999px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font:500 15px var(--sa);transition:transform .15s var(--ease),background .3s var(--ease),color .3s var(--ease)}
+.pkg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.pkg>div{position:relative;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.95);box-shadow:0 10px 24px -20px rgba(60,50,40,.6)}
+.pkg b{display:block;font:700 16px/1.3 var(--sa);color:var(--ink)}.pkg small{display:block;font:400 12.5px/1.45 var(--sa);color:var(--mute);margin-top:2px}
+.pkg em{display:block;font:700 20px/1.2 var(--sa);font-style:normal;color:#c22b3d;margin-top:6px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.acts .full{margin-top:0}
 .buy{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 24px;border-radius:999px;background:#c22b3d;color:#fff8ec;text-decoration:none;font:600 15px var(--sa);box-shadow:0 10px 24px -12px rgba(194,43,61,.75);transition:transform .15s var(--ease)}
 .buy:active{transform:scale(.96)}.buy svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -370,6 +374,7 @@ html.intro .device-toggle,html.intro .snd{opacity:0;pointer-events:none}
           <li style="--i:5"><b>06</b>จดหมาย แล้วปิดท้ายด้วยคำถามที่กด "ไม่" ไม่ได้</li>
         </ol>
         <div class="chips"><span>รูป 9 รูป</span><span>หัวข้อ + ข้อความ 5 อัน</span><span>จดหมาย</span><span>คำถามสุดท้าย</span><span>เพลงของคุณ</span></div>
+        <div class="pkg" data-tpl="gacha"><div><b>30 วัน</b><small>ลิงก์ใช้ได้ 30 วัน นับจากวันที่ร้านอนุมัติ</small><em data-p="normal">฿000</em></div><div><b>ถาวร</b><small>เก็บไว้ตลอด ไม่มีวันหมดอายุ</small><em data-p="premium">฿000</em></div></div>
         <div class="acts"><a class="buy" href="../order.html?tpl=gacha">สั่งซื้อแบบนี้<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="full" href="../gacha/" target="_blank" rel="noopener">เปิดดูเต็มจอ<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
       </section>
       <section class="pane" data-p="cinema">
@@ -383,6 +388,7 @@ html.intro .device-toggle,html.intro .snd{opacity:0;pointer-events:none}
           <li style="--i:4"><b>05</b>เครดิตท้ายเรื่อง ชื่อคุณสองคนเป็นนักแสดงนำ</li>
         </ol>
         <div class="chips"><span>คลิปหนังสั้น 1 คลิป</span><span>ของขวัญในบัตรขูด</span><span>ข้อความ 5 อัน</span><span>เครดิต</span><span>เพลงของคุณ</span></div>
+        <div class="pkg" data-tpl="cinema"><div><b>30 วัน</b><small>ลิงก์ใช้ได้ 30 วัน นับจากวันที่ร้านอนุมัติ</small><em data-p="normal">฿000</em></div><div><b>ถาวร</b><small>เก็บไว้ตลอด ไม่มีวันหมดอายุ</small><em data-p="premium">฿000</em></div></div>
         <div class="acts"><a class="buy" href="../order.html?tpl=cinema">สั่งซื้อแบบนี้<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="full" href="../cinema/" target="_blank" rel="noopener">เปิดดูเต็มจอ<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
       </section>
       <section class="pane" data-p="ocean">
@@ -397,6 +403,7 @@ html.intro .device-toggle,html.intro .snd{opacity:0;pointer-events:none}
           <li style="--i:5"><b>06</b>ฝูงปลาเรืองแสงว่ายเป็นรูปหัวใจ</li>
         </ol>
         <div class="chips"><span>รหัส 4 หลัก + คำใบ้</span><span>รูป 12 รูป + ข้อความ</span><span>จดหมาย</span><span>ข้อความตอนจบ</span><span>เพลงของคุณ</span></div>
+        <div class="pkg" data-tpl="ocean"><div><b>30 วัน</b><small>ลิงก์ใช้ได้ 30 วัน นับจากวันที่ร้านอนุมัติ</small><em data-p="normal">฿000</em></div><div><b>ถาวร</b><small>เก็บไว้ตลอด ไม่มีวันหมดอายุ</small><em data-p="premium">฿000</em></div></div>
         <div class="acts"><a class="buy" href="../order.html?tpl=ocean">สั่งซื้อแบบนี้<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="full" href="../ocean/" target="_blank" rel="noopener">เปิดดูเต็มจอ<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
       </section>
       <section class="pane" data-p="wish">
@@ -410,6 +417,7 @@ html.intro .device-toggle,html.intro .snd{opacity:0;pointer-events:none}
           <li style="--i:4"><b>05</b>เปิดกล่องเค้ก เจอการ์ดวันเกิด</li>
         </ol>
         <div class="chips"><span>ส่งให้ แฟน / ครอบครัว / เพื่อน</span><span>ชื่อ + อายุบนเค้ก</span><span>รูป 1 รูป + ข้อความ</span><span>การ์ดวันเกิด</span><span>เพลงของคุณ</span></div>
+        <div class="pkg" data-tpl="wish"><div><b>30 วัน</b><small>ลิงก์ใช้ได้ 30 วัน นับจากวันที่ร้านอนุมัติ</small><em data-p="normal">฿000</em></div><div><b>ถาวร</b><small>เก็บไว้ตลอด ไม่มีวันหมดอายุ</small><em data-p="premium">฿000</em></div></div>
         <div class="acts"><a class="buy" href="../order.html?tpl=wish">สั่งซื้อแบบนี้<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="full" href="../wish/" target="_blank" rel="noopener">เปิดดูเต็มจอ<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
       </section>
       <section class="pane" data-p="bloom">
@@ -423,6 +431,7 @@ html.intro .device-toggle,html.intro .snd{opacity:0;pointer-events:none}
           <li style="--i:4"><b>05</b>3 ช่อรวมในแจกัน การ์ดมีข้อความของคุณ บันทึกเป็นวอลเปเปอร์ได้</li>
         </ol>
         <div class="chips"><span>เลือก 3 ช่อ จาก 8 แบบ</span><span>หมุนดู 3D</span><span>ข้อความ + การ์ดในแจกัน</span><span>เพลงของคุณ</span></div>
+        <div class="pkg" data-tpl="bloom"><div><b>30 วัน</b><small>ลิงก์ใช้ได้ 30 วัน นับจากวันที่ร้านอนุมัติ</small><em data-p="normal">฿000</em></div><div><b>ถาวร</b><small>เก็บไว้ตลอด ไม่มีวันหมดอายุ</small><em data-p="premium">฿000</em></div></div>
         <div class="acts"><a class="buy" href="../order.html?tpl=bloom">สั่งซื้อแบบนี้<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="full" href="../bloom/" target="_blank" rel="noopener">เปิดดูเต็มจอ<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
       </section>
       <section class="pane" data-p="vip">
@@ -436,6 +445,7 @@ html.intro .device-toggle,html.intro .snd{opacity:0;pointer-events:none}
           <li style="--i:4"><b>05</b>การ์ดอวยพรพิมพ์ทีละตัว</li>
         </ol>
         <div class="chips"><span>ส่งให้ แฟน / ครอบครัว / เพื่อน</span><span>ชื่อ + อายุ</span><span>รูป 5 รูป + ข้อความ</span><span>การ์ดอวยพร</span><span>เพลงของคุณ</span></div>
+        <div class="pkg" data-tpl="vip"><div><b>30 วัน</b><small>ลิงก์ใช้ได้ 30 วัน นับจากวันที่ร้านอนุมัติ</small><em data-p="normal">฿000</em></div><div><b>ถาวร</b><small>เก็บไว้ตลอด ไม่มีวันหมดอายุ</small><em data-p="premium">฿000</em></div></div>
         <div class="acts"><a class="buy" href="../order.html?tpl=vip">สั่งซื้อแบบนี้<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="full" href="../vip/" target="_blank" rel="noopener">เปิดดูเต็มจอ<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div>
       </section>
     </div>
@@ -449,6 +459,8 @@ html.intro .device-toggle,html.intro .snd{opacity:0;pointer-events:none}
   <button type="button" data-set="desktop" aria-label="มุมมองคอม" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="4.5" y="5.5" width="15" height="10" rx="1.2"/><path d="M2.5 18.5h19"/><path d="M10.5 18.5l.5-1h2l.5 1"/></svg></button>
   <button type="button" data-set="mobile" aria-label="มุมมองมือถือ" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="7" y="2.75" width="10" height="18.5" rx="2.4"/><path d="M10.75 5.25h2.5"/><path d="M11.4 18.5h1.2"/></svg></button>
 </nav>
+<script src="../config.js"></script>
+<script>(()=>{const P=(window.NETUS&&NETUS.price)||{};document.querySelectorAll('.pkg em[data-p]').forEach(e=>{const v=P[e.dataset.p];if(v>0)e.textContent='฿'+Number(v).toLocaleString('th-TH')})})()</script>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
