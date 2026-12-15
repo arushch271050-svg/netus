@@ -50,6 +50,7 @@ input:focus{border-color:rgba(212,42,53,.8)}
 .qrv.on{opacity:1}.qrv img{max-width:100%;max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.6);transform:scale(.94);transition:transform .5s var(--ease)}.qrv.on img{transform:none}
 .qrv .acts{margin:0;justify-content:center}.qrv .mute{text-align:center;font-size:13px;margin:0}
 [hidden]{display:none!important}
+.btn.del{color:#ff9aa2;border-color:rgba(212,42,53,.45)}
 .tag.paid{border-color:rgba(120,190,255,.6);color:#a9d4ff}
 .tabs button .bd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:6px;border-radius:999px;background:var(--red);color:#fff;font:600 12px var(--f)}
 .tabs button .bd:empty{display:none}
@@ -136,7 +137,7 @@ function render(){
     ${o.web?`<div class="slip">${o.slip?`<img data-a="slip" src="${NETUS.url}/storage/v1/object/public/media/${esc(o.slip)}" alt="สลิป">`:''}<div class="acts" style="margin-top:0">${o.pay!=='ok'?'<button class="btn pri" data-a="payok">เงินเข้าแล้ว</button>':''}${o.pay!=='bad'?'<button class="btn gh" data-a="paybad">สลิปไม่ถูก</button>':''}<button class="btn gh" data-a="chat">แชต ${o.unread>0?`<span class="unread">${o.unread}</span>`:''}</button></div></div>`:''}
     ${o.status==='approved'?`<div class="link"><input readonly value="${esc(linkOf(o))}"><button class="btn gh" data-a="copy">คัดลอก</button><button class="btn pri" data-a="qr">การ์ด QR</button></div>`:''}
     ${o.status==='pending'?`<div class="plan"><label><input type="radio" name="p${o.id}" value="normal" checked>ปกติ · 30 วัน</label><label><input type="radio" name="p${o.id}" value="premium">พรีเมียม · ถาวร</label></div>`:''}
-    <div class="acts">${o.status!=='paid'?'<button class="btn gh" data-a="view">ดูงาน</button>':''}${o.status==='pending'?'<button class="btn pri" data-a="ok">อนุมัติ + ออกลิงก์</button><button class="btn gh" data-a="no">ไม่ผ่าน</button>':''}${o.status!=='pending'&&o.status!=='paid'&&!o.hidden?'<button class="btn gh" data-a="back">กลับไปรอตรวจ</button>':''}${o.hidden?'<button class="btn gh" data-a="show">เอากลับมา</button>':(o.status==='approved'?'<button class="btn gh" data-a="hide">ซ่อน</button>':'')}</div></div>`}).join('');
+    <div class="acts">${o.status!=='paid'?'<button class="btn gh" data-a="view">ดูงาน</button>':''}${o.status==='pending'?'<button class="btn pri" data-a="ok">อนุมัติ + ออกลิงก์</button><button class="btn gh" data-a="no">ไม่ผ่าน</button>':''}${o.status!=='pending'&&o.status!=='paid'&&!o.hidden?'<button class="btn gh" data-a="back">กลับไปรอตรวจ</button>':''}${o.hidden?'<button class="btn gh" data-a="show">เอากลับมา</button>':(o.status==='approved'?'<button class="btn gh" data-a="hide">ซ่อน</button>':'')}${o.status!=='approved'?'<button class="btn gh del" data-a="del">ลบออเดอร์</button>':''}</div></div>`}).join('');
 }
 
 // ---- การ์ด QR (บังสั่ง 15 ธ.ค.): ร้านบันทึกรูปส่งลูกค้า ลูกค้าส่งให้แฟนสแกน ----
@@ -209,6 +210,17 @@ $('#list').addEventListener('click',async e=>{
   if(a==='qr'){qrCard(o);return}
   if(a==='slip'){const V=document.createElement('div');V.className='qrv on';V.innerHTML=`<img src="${b.src}" alt="สลิป" style="transform:none"><div class="acts"><button class="btn gh" data-q="x">ปิด</button></div>`;document.body.appendChild(V);V.onclick=e=>{if(e.target===V||e.target.closest('[data-q]'))V.remove()};return}
   if(a==='chat'){openChat(o);return}
+  if(a==='del'){/* ลบออเดอร์ (ซินสั่ง 16 ธ.ค.): เฉพาะที่ยังไม่อนุมัติ ลบทั้งข้อมูล แชต และไฟล์ ย้อนกลับไม่ได้ */
+    if(o.status==='approved'){toast('ออเดอร์ที่อนุมัติแล้วลบไม่ได้');return}
+    const no=o.id.slice(0,8).toUpperCase(),ans=prompt(`ลบออเดอร์ #${no} ถาวร (ข้อมูล แชต สลิป รูป คลิป เพลง) ย้อนกลับไม่ได้\nพิมพ์เลขออเดอร์ ${no} เพื่อยืนยัน`);
+    if(ans==null)return;if(ans.trim().toUpperCase().replace(/^#/,'')!==no){toast('เลขไม่ตรง ยังไม่ได้ลบ');return}
+    b.disabled=true;
+    try{const dir='orders/'+o.id;const {data:L,error:le}=await sb.storage.from('media').list(dir,{limit:1000});if(le)throw le;
+      if(L&&L.length){const {error:re}=await sb.storage.from('media').remove(L.map(f=>dir+'/'+f.name));if(re)throw re}
+      const {error:de}=await sb.from('orders').delete().eq('id',o.id).neq('status','approved');if(de)throw de;
+      orders=orders.filter(x=>x.id!==o.id);render();badge();toast(`ลบออเดอร์ #${no} แล้ว`)}
+    catch(err){b.disabled=false;toast('ลบไม่สำเร็จ: '+err.message)}
+    return}
   if(a==='ok'&&o.web&&o.pay!=='ok'&&!confirm('ยังไม่ได้กด "เงินเข้าแล้ว" ให้ออเดอร์นี้ อนุมัติเลยไหม?'))return;
   if(a==='copy'){const inp=card.querySelector('.link input');try{await navigator.clipboard.writeText(inp.value)}catch(err){inp.select();document.execCommand('copy')}toast('คัดลอกลิงก์แล้ว');return}
   if(a==='view'){window.__netusDraft=o.data;window.__gachaDraft=o.data;window.__cinemaDraft=o.data;window.__oceanDraft=o.data;window.__wishDraft=o.data;window.__vipDraft=o.data;window.__bloomDraft=o.data;const L=document.createElement('div');L.className='live';L.innerHTML='<iframe src="'+dirOf(o.data)+'index.html?preview=1" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><button class="btn gh x" style="background:rgba(11,11,12,.7)">ปิด</button>';document.body.appendChild(L);L.querySelector('.x').onclick=()=>L.remove();return}
