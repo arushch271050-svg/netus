@@ -49,6 +49,7 @@ input:focus{border-color:rgba(212,42,53,.8)}
 .qrv{position:fixed;inset:0;z-index:55;background:rgba(5,5,6,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px 18px calc(18px + env(safe-area-inset-bottom));opacity:0;transition:opacity .35s var(--ease)}
 .qrv.on{opacity:1}.qrv img{max-width:100%;max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.6);transform:scale(.94);transition:transform .5s var(--ease)}.qrv.on img{transform:none}
 .qrv .acts{margin:0;justify-content:center}.qrv .mute{text-align:center;font-size:13px;margin:0}
+[hidden]{display:none!important}
 .tag.paid{border-color:rgba(120,190,255,.6);color:#a9d4ff}
 .tabs button .bd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:6px;border-radius:999px;background:var(--red);color:#fff;font:600 12px var(--f)}
 .tabs button .bd:empty{display:none}
@@ -264,7 +265,9 @@ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.sta
 const b64u=s=>{const p='='.repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0))};
 let swReg=null;
 async function pushState(){const T=$('#pushT'),B=$('#pushBtn'),X=$('#pushTest');B.hidden=X.hidden=true;
-  if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){
+  try{await pushState2(T,B,X)}catch(e){T.textContent='เปิดแจ้งเตือนในเครื่องนี้ไม่ได้ ('+e.message+')';B.hidden=X.hidden=true}}
+async function pushState2(T,B,X){
+  if((isIOS&&!standalone)||!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){
     T.textContent=isIOS&&!standalone?'iPhone/iPad: ต้องเปิดหลังบ้านจากไอคอนบนหน้าจอโฮมก่อน (กดปุ่มแชร์ใน Safari → "เพิ่มไปยังหน้าจอโฮม" แล้วเปิดจากไอคอนนั้น ล็อกอินอีกครั้ง)':'เบราว์เซอร์นี้ไม่รองรับแจ้งเตือน';return}
   try{swReg=await navigator.serviceWorker.register('admin-sw.js',{scope:'./admin.html'})}catch(e){T.textContent='เปิดแจ้งเตือนไม่ได้ ('+e.message+')';return}
   const sub=await swReg.pushManager.getSubscription();
