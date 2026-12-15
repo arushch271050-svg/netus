@@ -268,6 +268,9 @@ if(PREVIEW){let d=null;try{d=window.parent&&window.parent.__orbitDraft}catch(e){
 if(OCODE){let d=null;try{d=await getOrder(OCODE)}catch(e){}
   if(!d){document.body.innerHTML='<div style="position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;font:500 17px sans-serif;color:#f4f1ff;background:#060818"><p>ลิงก์นี้หมดอายุแล้ว หรือยังไม่เปิดใช้งาน</p></div>';return}
   applyDraft(d)}
+// ตัวอย่างหน้าร้าน = ออเดอร์จริง (ซินสั่ง 16 ธ.ค.) ถ้าโหลดไม่ได้ใช้ตัวอย่างวาดเอง
+const SAMPLE_CODE='f0de175ba0b76b92';
+if(!PREVIEW&&!OCODE){try{const d=await getOrder(SAMPLE_CODE);if(d)applyDraft(d)}catch(e){}}
 if(!DATA.letter)DATA.letter=DEF_LETTER;if(!DATA.end)DATA.end=DEF_END;
 const pub=p=>/^(https?:|data:|blob:)/.test(p)?p:`${window.NETUS.url}/storage/v1/object/public/media/${p}`;
 const srcOf=b=>typeof b==='string'?pub(b):URL.createObjectURL(b);
