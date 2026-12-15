@@ -196,13 +196,14 @@ const q=new URLSearchParams(location.search),R=/^[0-9a-f-]{36}$/i;
 /* ===== 1) สั่งซื้อใหม่ ===== */
 if(q.get('tpl')&&T[q.get('tpl')]){
   const tpl=q.get('tpl'),t=T[tpl];$('#buy').hidden=false;$('#bName').textContent=t.n;$('#bSw').innerHTML=t.c.map(c=>`<i style="background:${c}"></i>`).join('');
-  const PR=(NETUS.price||{normal:0,premium:0}),money=v=>v>0?'฿'+Number(v).toLocaleString('th-TH'):'฿000';const amtHint=v=>v>0?'':' (พิมพ์ 0)';
+  const PR=(NETUS.price||{normal:0,premium:0}),money=v=>v>0?'฿'+Number(v).toLocaleString('th-TH'):'฿000';const amtHint=v=>v>0?'':' (พิมพ์ 000)';
+  const amtOk=(pl)=>{const P=PR[pl]||0;return P>0?amtOf()===P:$('#amt').value.trim()==='000'};
   document.querySelectorAll('.pp').forEach(e=>e.textContent=money(PR[e.dataset.p]));
   const planOf=()=>{const r=document.querySelector('input[name=plan]:checked');return r?r.value:''};
   const amtOf=()=>{const v=$('#amt').value.replace(/[,\s฿]/g,'');return /^\d+(\.\d{1,2})?$/.test(v)?Number(v):NaN};
   function planUI(){const pl=planOf();$('#bPrice').textContent=pl?money(PR[pl]):'฿000';
     $('#amtL').textContent=pl?`ยอดที่โอน (บาท) ต้องตรงกับแพ็กเกจ ${pl==='premium'?'ถาวร':'30 วัน'} = ${money(PR[pl])}${amtHint(PR[pl])}`:'ยอดที่โอน (บาท) ต้องตรงกับแพ็กเกจที่เลือก';
-    const a=amtOf();$('#amtBox').classList.toggle('bad',!!pl&&$('#amt').value!==''&&a!==(PR[pl]||0))}
+    const a=amtOf();$('#amtBox').classList.toggle('bad',!!pl&&$('#amt').value!==''&&!amtOk(pl))}
   document.querySelectorAll('input[name=plan]').forEach(r=>r.addEventListener('change',planUI));$('#amt').addEventListener('input',planUI);planUI();
   const img=$('#payQR');img.onload=()=>{img.hidden=false};img.onerror=()=>{$('#noQR').hidden=false};
   img.src=`${NETUS.url}/storage/v1/object/public/media/shop/pay-qr.jpg?v=${Math.floor(Date.now()/6e5)}`;
@@ -214,7 +215,7 @@ if(q.get('tpl')&&T[q.get('tpl')]){
     const pl=planOf(),am=amtOf();
     if(!pl){toast('เลือกแพ็กเกจก่อน');$('#plans').scrollIntoView({behavior:'smooth',block:'center'});return}
     if(isNaN(am)){toast('กรอกยอดที่โอน');$('#amt').focus();return}
-    if(am!==(PR[pl]||0)){toast(`ยอดต้องเป็น ${money(PR[pl])}${amtHint(PR[pl])} ตามแพ็กเกจที่เลือก`);$('#amt').focus();return}
+    if(!amtOk(pl)){toast(`ยอดต้องเป็น ${money(PR[pl])}${amtHint(PR[pl])} ตามแพ็กเกจที่เลือก`);$('#amt').focus();return}
     if(!/^\d{4}$/.test(pinEl.value)){toast('ตั้งรหัส 4 หลักก่อน');pinEl.focus();return}
     busy(true,'กำลังส่งสลิป…');const id=uuid();
     try{const b=await shrink(slip),ext=b.type==='image/jpeg'?'jpg':((slip.name.split('.').pop()||'jpg').toLowerCase()),path=`orders/${id}/slip.${ext}`;
@@ -233,7 +234,7 @@ else if(R.test(q.get('o')||'')&&R.test(q.get('t')||'')){
   function draw(){const t=T[O.tpl]||{n:O.tpl};
     const due=O.status==='paid'&&O.pay!=='bad';$('#mWarn').hidden=!due;
     if(due){const d=new Date(new Date(O.created_at).getTime()+36e5);$('#mDl').textContent='ภายใน '+d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})+' น. · '+d.toLocaleDateString('th-TH',{day:'numeric',month:'short'})}
-    if(q.get('new')==='1'&&!draw.sheet){draw.sheet=1;history.replaceState(null,'',`order.html?o=${id}&t=${tok}`);sheet(O)}$('#mNo').textContent='#'+O.no;$('#mTpl').textContent=`${t.n} · ${O.plan==='premium'?'ถาวร':'30 วัน'}${O.amount!=null?' · โอน ฿'+Number(O.amount).toLocaleString('th-TH'):''} · สั่งเมื่อ ${fmt(O.created_at)}`;
+    if(q.get('new')==='1'&&!draw.sheet){draw.sheet=1;history.replaceState(null,'',`order.html?o=${id}&t=${tok}`);sheet(O)}$('#mNo').textContent='#'+O.no;$('#mTpl').textContent=`${t.n} · ${O.plan==='premium'?'ถาวร':'30 วัน'}${O.amount!=null?' · โอน '+(Number(O.amount)>0?'฿'+Number(O.amount).toLocaleString('th-TH'):'฿000'):''} · สั่งเมื่อ ${fmt(O.created_at)}`;
     const payOk=O.pay==='ok',bad=O.pay==='bad',filled=O.filled,appr=O.status==='approved',rej=O.status==='rejected';
     const S=[['ส่งสลิปแล้ว','done'],[bad?'สลิปไม่ถูกต้อง':(payOk?'ร้านยืนยันเงินเข้าแล้ว':'ร้านกำลังตรวจสลิป'),bad?'bad':(payOk?'done':'now')],
       [filled?'กรอกข้อมูลแล้ว (แก้ได้จนกว่าร้านอนุมัติ)':'กรอกข้อมูลของขวัญ',filled?'done':'now'],
