@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#01060f">
+<title>Deep Blue Love</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Noto+Serif+Thai:wght@500;600&family=IBM+Plex+Sans+Thai:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#01060f;--ink:#e9f6ff;--mute:rgba(233,246,255,.62);--line:rgba(150,220,255,.18);--glow:#7fe9ff;--pearl:#ffd6e7;--ease:cubic-bezier(.22,1,.36,1);
+  --se:"Noto Serif Thai",serif;--it:"Cormorant Garamond",serif;--sa:"IBM Plex Sans Thai",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+body{font:400 16px/1.6 var(--sa);-webkit-font-smoothing:antialiased}
+#stage{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100svh;transform-origin:0 0;container-type:size;overflow:hidden;background:var(--bg)}
+html[data-view="desktop"] #stage{width:1440px;height:900px}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.vig{position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,3,10,.75))}
+.grain{position:absolute;inset:0;pointer-events:none;z-index:90;opacity:.045;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.glass{background:rgba(6,26,52,.5);border:1px solid var(--line);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 20px 50px rgba(0,0,0,.45)}
+.eyebrow{font:italic 500 clamp(18px,4.6cqmin,24px)/1.2 var(--it);color:var(--glow);letter-spacing:.04em;text-align:center}
+h2{font:600 clamp(24px,6.4cqmin,42px)/1.35 var(--se);margin:6px 0;text-align:center}
+.sub{color:var(--mute);margin:0;text-align:center;font-size:15px}
+.btn{height:50px;padding:0 28px;border-radius:999px;border:1px solid rgba(127,233,255,.4);background:rgba(6,26,52,.55);color:var(--ink);font:500 16px var(--sa);cursor:pointer;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:transform .16s var(--ease),opacity .4s,background .3s}
+.btn:active{transform:scale(.96)}
+.btn.pearl{border-color:transparent;background:linear-gradient(135deg,#fff3f8,#ffd6e7 45%,#cfeaff);color:#0b1e33}
+
+/* แถบบน */
+.top{position:absolute;left:0;right:0;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 16px 0;pointer-events:none}
+.top>*{pointer-events:auto}
+.tag{padding:4px 12px;border-radius:999px;border:1px solid rgba(127,233,255,.45);color:var(--glow);font:500 12px var(--sa)}
+html.preview .tag{visibility:hidden}
+.count{font:500 13px var(--sa);color:var(--mute);padding:6px 14px;border-radius:999px;opacity:0;transition:opacity .6s}
+.count.on{opacity:1}.count b{color:var(--glow);font-weight:500}
+.mus{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(6,26,52,.5);color:var(--glow);display:grid;place-items:center;visibility:hidden}
+.mus.on{visibility:visible}.mus svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.mus .x{display:none}.mus.muted .x{display:block}.mus.muted .w{display:none}
+
+/* ล็อก */
+.lock{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 6cqw 40px;
+  background:radial-gradient(ellipse at 50% 30%,rgba(4,20,44,.55),rgba(1,6,15,.9));transition:opacity 1s var(--ease),visibility 0s 1s}
+.lock.off{opacity:0;visibility:hidden}
+.lock .to{font:italic 500 clamp(22px,5.6cqmin,30px) var(--it);color:var(--pearl)}
+.dots{display:flex;gap:16px;margin:22px 0 26px}
+.dots i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(127,233,255,.6);transition:background .2s,box-shadow .2s,transform .2s var(--ease)}
+.dots i.on{background:var(--glow);box-shadow:0 0 14px var(--glow);transform:scale(1.1)}
+.dots.bad i{border-color:#ff8aa8;background:#ff8aa8;box-shadow:0 0 14px #ff8aa8}
+.dots.bad{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.dots.ok i{background:var(--pearl);box-shadow:0 0 18px var(--pearl)}
+.pad{display:grid;grid-template-columns:repeat(3,min(19cqw,84px));gap:min(4.4cqw,22px) min(6cqw,30px)}
+.key{position:relative;aspect-ratio:1;border-radius:50%;border:1px solid rgba(160,230,255,.32);color:var(--ink);font:500 clamp(22px,6cqmin,30px) var(--it);cursor:pointer;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.38) 0 6%,rgba(255,255,255,.06) 14%,transparent 40%),radial-gradient(circle at 50% 50%,rgba(40,120,180,.12),rgba(127,233,255,.12) 70%,rgba(160,240,255,.28) 100%);
+  box-shadow:inset 0 0 18px rgba(127,233,255,.12);transition:transform .15s var(--ease),box-shadow .2s}
+.key:active,.key.hit{transform:scale(.9);box-shadow:inset 0 0 22px rgba(127,233,255,.35),0 0 20px rgba(127,233,255,.25)}
+.key.fn{background:none;border-color:transparent;font:500 14px var(--sa);color:var(--mute)}
+.key.fn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.lock .hint{margin-top:22px;font-size:13px;color:var(--mute);text-align:center}
+.lock .skip{margin-top:10px;background:none;border:0;color:var(--glow);font:500 13px var(--sa);text-decoration:underline;cursor:pointer;display:none}
+html.pv .lock .skip{display:inline}
+
+/* ดำน้ำ */
+.dive{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity .8s}
+.dive.on{opacity:1}
+.depth{font:italic 500 clamp(54px,16cqmin,110px)/1 var(--it);color:var(--ink);text-shadow:0 0 30px rgba(127,233,255,.5)}
+.depth small{font:500 14px var(--sa);color:var(--mute);margin-left:6px;font-style:normal}
+.dline{margin-top:16px;font:500 clamp(17px,4.6cqmin,24px)/1.6 var(--se);text-align:center;min-height:2em;opacity:0;transform:translateY(8px);transition:all .8s var(--ease)}
+.dline.on{opacity:1;transform:none}
+
+.hint3d{position:absolute;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,10px);z-index:25;padding:10px 18px;border-radius:999px;font:500 14px var(--sa);white-space:nowrap;opacity:0;transition:all .7s var(--ease);pointer-events:none}
+.hint3d.on{opacity:1;transform:translate(-50%,0)}
+html.preview .hint3d{bottom:calc(30px + env(safe-area-inset-bottom))}
+
+/* การ์ดรูป */
+.card{position:absolute;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(1,6,15,.45);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.card.on{opacity:1;visibility:visible;transition:opacity .4s}
+.card .in{width:min(84cqw,420px);padding:14px 14px 20px;border-radius:26px;text-align:center;transform-origin:var(--ox,50%) var(--oy,50%);transform:scale(.15);opacity:0;transition:transform .6s var(--ease),opacity .35s}
+.card.on .in{transform:none;opacity:1}
+.card .ph{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/5;max-height:58cqh;margin:0 auto;background:#06203a}
+.card .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.card small{display:block;margin-top:14px;font:italic 500 18px var(--it);color:var(--glow)}
+.card p{margin:4px 0 16px;font:500 clamp(17px,4.6cqmin,22px)/1.55 var(--se);white-space:pre-line}
+
+/* จดหมาย */
+.letter{position:absolute;inset:0;z-index:50;display:grid;place-items:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
+.letter.on{opacity:1;visibility:visible;transition:opacity .6s}
+.letter .in{width:min(88cqw,480px);max-height:84cqh;overflow:auto;padding:30px 26px 24px;border-radius:26px;transform:translateY(20px) scale(.96);transition:transform .8s var(--ease)}
+.letter.on .in{transform:none}
+.letter .in p{font:500 clamp(17px,4.4cqmin,21px)/1.8 var(--se);white-space:pre-line;min-height:6em;margin:14px 0 18px}
+.letter .sig{text-align:right;font:italic 500 20px var(--it);color:var(--pearl);opacity:0;transition:opacity 1s}
+.letter .sig.on{opacity:1}
+.letter .btn{display:block;margin:18px auto 0;opacity:0;pointer-events:none}
+.letter .btn.on{opacity:1;pointer-events:auto}
+
+/* ฉากจบ */
+.end{position:absolute;inset:0;z-index:35;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 8cqw calc(100px + env(safe-area-inset-bottom));pointer-events:none;opacity:0;transition:opacity 1.6s}
+.end.on{opacity:1}
+.end::before{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;z-index:-1;background:linear-gradient(transparent,rgba(1,6,15,.82) 55%);pointer-events:none}
+.end .names{font:italic 600 clamp(34px,10cqmin,72px)/1.1 var(--it);text-align:center;text-shadow:0 0 30px rgba(255,214,231,.5)}
+.end p{margin:10px 0 18px;font:500 clamp(17px,4.6cqmin,24px)/1.6 var(--se);text-align:center}
+.end.on .btn{pointer-events:auto}
+html.preview .end{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+
+.toast{position:absolute;left:50%;top:calc(70px + env(safe-area-inset-top));transform:translate(-50%,-10px);z-index:60;padding:10px 18px;border-radius:999px;font:500 14px var(--sa);opacity:0;transition:all .4s var(--ease);pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* สลับคอม/มือถือ */
+.device-toggle{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:100;display:flex;gap:2px;padding:4px;border-radius:999px;
+  background:rgba(20,20,22,.55);border:1px solid rgba(243,239,232,.12);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 10px 30px rgba(0,0,0,.4)}
+.device-toggle .pill{position:absolute;top:4px;bottom:4px;left:4px;width:52px;border-radius:999px;background:rgba(243,239,232,.1);border:1px solid rgba(243,239,232,.14);transition:transform .45s var(--ease)}
+html[data-view="mobile"] .device-toggle .pill{transform:translateX(54px)}
+.device-toggle button{position:relative;width:52px;height:40px;border:0;border-radius:999px;background:none;color:rgba(243,239,232,.55);display:grid;place-items:center;cursor:pointer;transition:color .3s var(--ease),transform .15s var(--ease)}
+.device-toggle button:active{transform:scale(.94)}
+.device-toggle button[aria-pressed="true"]{color:#f3efe8}
+.device-toggle svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+html.preview .device-toggle{display:none}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="gl"></canvas>
+  <div class="vig"></div>
+  <div class="top"><span class="tag">ตัวอย่าง</span><span class="count glass" id="count">ฟองความทรงจำ <b id="cn">0</b>/<span id="ct">12</span></span>
+    <button class="mus" id="mus" aria-label="เปิด/ปิดเพลง"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></div>
+
+  <section class="lock" id="lock">
+    <div class="eyebrow">Deep Blue Love</div>
+    <div class="to" id="lockTo"></div>
+    <h2>ใส่รหัส 4 หลัก เพื่อดำลงไป</h2>
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+    <div class="pad" id="pad"></div>
+    <div class="hint" id="lockHint"></div>
+    <button class="skip" id="skip" type="button">ข้ามรหัส (เฉพาะพรีวิว)</button>
+  </section>
+
+  <div class="dive" id="dive"><div class="depth"><span id="dep">0</span><small>เมตร</small></div><div class="dline" id="dline"></div></div>
+  <div class="hint3d glass" id="hint3d">ลากเพื่อหมุนดูรอบๆ · แตะฟองที่มีรูป</div>
+
+  <div class="card" id="card"><div class="in glass"><div class="ph"><img id="cardImg" alt=""></div><small id="cardK"></small><p id="cardP"></p><button class="btn" id="cardX" type="button">ปล่อยกลับสู่ทะเล</button></div></div>
+  <div class="letter" id="letter"><div class="in glass"><div class="eyebrow">A letter from the deep</div><p id="letP"></p><div class="sig" id="letS"></div><button class="btn pearl" id="letX" type="button">ขึ้นสู่ผิวน้ำด้วยกัน</button></div></div>
+  <div class="end" id="end"><div class="eyebrow">Deep Blue Love</div><div class="names" id="endN"></div><p id="endP"></p><button class="btn pearl" id="again" type="button">ดำอีกรอบ</button></div>
+  <div class="toast glass" id="toast"></div>
+  <div class="grain"></div>
+</div>
+<nav class="device-toggle" aria-label="มุมมอง"><span class="pill" aria-hidden="true"></span>
+  <button type="button" data-set="desktop" aria-label="มุมมองคอม" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="4.5" y="5.5" width="15" height="10" rx="1.2"/><path d="M2.5 18.5h19"/><path d="M10.5 18.5l.5-1h2l.5 1"/></svg></button>
+  <button type="button" data-set="mobile" aria-label="มุมมองมือถือ" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="7" y="2.75" width="10" height="18.5" rx="2.4"/><path d="M10.75 5.25h2.5"/><path d="M11.4 18.5h1.2"/></svg></button>
+</nav>
+<audio id="aud" preload="auto" playsinline></audio>
+<script src="../config.js"></script>
+<script type="module">
+import * as THREE from '../lib/three.min.js';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement,stage=$('#stage');
+const Q=location.search,PREVIEW=/[?&]preview/.test(Q),EMBED=/[?&]embed/.test(Q),OCODE=(Q.match(/[?&]o=([\w-]+)/)||[])[1];
+if(PREVIEW||OCODE||EMBED)root.classList.add('preview');if(PREVIEW)root.classList.add('pv');
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const N=12;
+
+/* ===== ข้อมูลตัวอย่าง ===== */
+const CAPS=['วันแรกที่เราเจอกัน','รอยยิ้มที่ทำให้ใจเต้นแรง','ทะเลครั้งแรกของเรา','มื้อเย็นที่คุยกันไม่หยุด','วันที่ฝนตกแต่เราไม่สนใจ','เพลงที่ฟังด้วยกันทุกคืน',
+  'ทริปที่หลงทางทั้งวัน','วันที่เธอดูแลตอนเราป่วย','ดาวเต็มฟ้าคืนนั้น','ภาพที่ชอบที่สุด','วันธรรมดาที่ไม่ธรรมดา','และอีกหลายวันต่อจากนี้'];
+const DATA={to:'ที่รัก',from:'เรา',pin:'1402',pinHash:null,
+  photos:CAPS.map(c=>({photo:null,cap:c})),
+  letter:'ถึงที่รัก\nถ้าความรักเป็นทะเล เราคงดำลงไปลึกจนหาทางกลับไม่เจอแล้ว\nแต่ไม่เป็นไรเลย เพราะทุกที่ที่มีเธอ คือที่ที่เราอยากอยู่\nขอบคุณที่เป็นแสงเล็กๆ ในทะเลลึกของเรานะ',
+  end:'รักเธอลึกกว่ามหาสมุทร',music:null,musicStart:0};
+function applyDraft(d){if(!d)return;['to','from','letter','end'].forEach(k=>{if(d[k]&&String(d[k]).trim())DATA[k]=d[k]});
+  (d.photos||[]).forEach((p,i)=>{if(!DATA.photos[i]||!p)return;if(p.photo)DATA.photos[i].photo=p.photo;if(p.cap&&p.cap.trim())DATA.photos[i].cap=p.cap});
+  if(d.pinHash){DATA.pinHash=d.pinHash;DATA.pin=null}else if(d.pin&&/^\d{4}$/.test(d.pin)){DATA.pin=d.pin}
+  if(d.music){DATA.music=d.music;DATA.musicStart=+d.musicStart||0}}
+const getOrder=async code=>{const K=window.NETUS;const r=await fetch(`${K.url}/rest/v1/rpc/get_order`,{method:'POST',headers:{apikey:K.key,Authorization:'Bearer '+K.key,'Content-Type':'application/json'},body:JSON.stringify({p_code:code})});const j=await r.json();return Array.isArray(j)&&j[0]?j[0].data:null};
+if(PREVIEW){let d=null;try{d=window.parent&&window.parent.__oceanDraft}catch(e){}applyDraft(d)}
+let SAMPLE=!PREVIEW&&!OCODE;
+if(OCODE){let d=null;try{d=await getOrder(OCODE)}catch(e){}
+  if(!d){document.body.innerHTML='<div style="position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;font:500 17px \'Noto Serif Thai\',serif;color:#e9f6ff;background:#01060f"><p>ลิงก์นี้หมดอายุแล้ว หรือยังไม่เปิดใช้งาน</p></div>';throw 0}
+  applyDraft(d)}
+const pub=p=>/^(https?:|data:|blob:)/.test(p)?p:`${window.NETUS.url}/storage/v1/object/public/media/${p}`;
+const srcOf=b=>typeof b==='string'?pub(b):URL.createObjectURL(b);
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const hashPin=p=>sha('netus-ocean:'+p);
+if(!DATA.pinHash)DATA.pinHash=await hashPin(DATA.pin||'1402');
+
+/* ===== มุมมองคอม/มือถือ ===== */
+const scale=()=>root.dataset.view==='desktop'?Math.min(innerWidth/1440,innerHeight/900):1;
+function fit(){if(root.dataset.view==='desktop'){const s=scale();stage.style.transform=`translate(${(innerWidth-1440*s)/2}px,${(innerHeight-900*s)/2}px) scale(${s})`}else stage.style.transform='';resize()}
+function setView(v){root.dataset.view=v;$$('.device-toggle button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.set===v)));try{localStorage.setItem('view',v)}catch(e){}fit()}
+$$('.device-toggle button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.set)));
+
+/* ===== เสียง ===== */
+let AC=null;const ac=()=>AC||(AC=new (window.AudioContext||window.webkitAudioContext)());
+function tone(f,t,d,type='sine',v=.1){const a=ac(),o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,a.currentTime+t);g.gain.setValueAtTime(0,a.currentTime+t);g.gain.linearRampToValueAtTime(v,a.currentTime+t+.015);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+d);o.connect(g).connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+d+.05);return o}
+function noise(t,d,v,f,f2){const a=ac(),b=a.createBuffer(1,a.sampleRate*d,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=(Math.random()*2-1)*Math.pow(1-i/c.length,1.2);
+  const s=a.createBufferSource(),fl=a.createBiquadFilter(),g=a.createGain();fl.type='lowpass';fl.frequency.setValueAtTime(f,a.currentTime+t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,a.currentTime+t+d);g.gain.value=v;s.buffer=b;s.connect(fl).connect(g).connect(a.destination);s.start(a.currentTime+t)}
+const SFX={key(){const o=tone(520+Math.random()*120,0,.18,'sine',.09);o.frequency.exponentialRampToValueAtTime(1100,ac().currentTime+.12)},
+  bad(){tone(180,0,.25,'triangle',.12);tone(150,.12,.3,'triangle',.1)},
+  ok(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.08,.9,'sine',.07))},
+  whoosh(){noise(0,2.6,.18,2400,200)},pop(){const o=tone(300,0,.12,'sine',.12);o.frequency.exponentialRampToValueAtTime(900,ac().currentTime+.1)},
+  chime(){[784,1175,1568].forEach((f,i)=>tone(f,i*.1,1.4,'sine',.06))},
+  open(){noise(0,1.8,.12,300,1200);[392,494,587,784].forEach((f,i)=>tone(f,.4+i*.15,1.6,'sine',.06))}};
+const aud=$('#aud'),ST=DATA.music?DATA.musicStart:0;let muted=false,audUnlocked=false;
+aud.src=DATA.music?srcOf(DATA.music):'../media/song.mp3';
+aud.addEventListener('ended',()=>{aud.currentTime=ST;aud.play().catch(()=>{})});
+function unlockAudio(){if(audUnlocked)return;audUnlocked=true;try{ac().resume()}catch(e){}const u=aud.play();aud.pause();u&&u.catch(()=>{})}
+function music(){$('#mus').classList.add('on');aud.volume=.85;const sk=()=>{try{if(ST)aud.currentTime=ST}catch(e){}};if(aud.readyState>=1)sk();else aud.addEventListener('loadedmetadata',sk,{once:true});aud.play().catch(()=>{})}
+$('#mus').addEventListener('click',()=>{muted=!muted;$('#mus').classList.toggle('muted',muted);aud.muted=muted});
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2400)}
+
+/* ===== three.js ===== */
+const cv=$('#gl');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();scene.background=new THREE.Color('#01060f');scene.fog=new THREE.FogExp2('#03142c',.03);
+const cam=new THREE.PerspectiveCamera(55,1,.1,300);
+scene.add(new THREE.AmbientLight('#2a5a9a',.9));
+const moon=new THREE.DirectionalLight('#8fc4ff',.9);moon.position.set(4,20,6);scene.add(moon);
+const pearlLight=new THREE.PointLight('#ffd6e7',0,14,1.6);pearlLight.position.set(0,-4.2,0);scene.add(pearlLight);
+
+function cnv(w,h,draw){const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+const TX_SOFT=cnv(64,64,(g,w)=>{const r=g.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.35,'rgba(255,255,255,.45)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,w,w)});
+const TX_BUB=cnv(64,64,(g,w)=>{g.strokeStyle='rgba(200,240,255,.85)';g.lineWidth=3;g.beginPath();g.arc(32,32,26,0,7);g.stroke();g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.arc(23,22,5,0,7);g.fill();const r=g.createRadialGradient(32,32,10,32,32,28);r.addColorStop(0,'rgba(160,230,255,0)');r.addColorStop(1,'rgba(160,230,255,.25)');g.fillStyle=r;g.beginPath();g.arc(32,32,27,0,7);g.fill()});
+const TX_RAY=cnv(64,256,(g,w,h)=>{const r=g.createLinearGradient(0,0,0,h);r.addColorStop(0,'rgba(170,210,255,.9)');r.addColorStop(1,'rgba(170,210,255,0)');g.fillStyle=r;g.fillRect(0,0,w,h);const s=g.createLinearGradient(0,0,w,0);s.addColorStop(0,'rgba(0,0,0,1)');s.addColorStop(.5,'rgba(0,0,0,0)');s.addColorStop(1,'rgba(0,0,0,1)');g.globalCompositeOperation='destination-out';g.fillStyle=s;g.fillRect(0,0,w,h)});
+
+/* ขอบเรืองแสงแบบฟอง/แมงกะพรุน */
+function rimMat(color,base=.05,rim=1,pow=2.2){return new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,
+  uniforms:{c:{value:new THREE.Color(color)},b:{value:base},r:{value:rim},p:{value:pow}},
+  vertexShader:'varying vec3 n;varying vec3 v;void main(){vec4 m=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);v=normalize(-m.xyz);gl_Position=projectionMatrix*m;}',
+  fragmentShader:'uniform vec3 c;uniform float b;uniform float r;uniform float p;varying vec3 n;varying vec3 v;void main(){float f=pow(1.-abs(dot(n,v)),p);gl_FragColor=vec4(c,clamp(b+f*r,0.,1.));}'})}
+
+/* หิมะทะเล + ฟองอากาศ */
+function cloud(n,spread,tex,size,color,op){const g=new THREE.BufferGeometry(),p=new Float32Array(n*3),s=new Float32Array(n);
+  for(let i=0;i<n;i++){p[i*3]=(Math.random()-.5)*spread[0];p[i*3+1]=(Math.random()-.5)*spread[1];p[i*3+2]=(Math.random()-.5)*spread[2];s[i]=.3+Math.random()}
+  g.setAttribute('position',new THREE.BufferAttribute(p,3));g.userData.sp=s;
+  const m=new THREE.PointsMaterial({map:tex,size,color,transparent:true,opacity:op,depthWrite:false,blending:THREE.AdditiveBlending,sizeAttenuation:true});
+  const pts=new THREE.Points(g,m);scene.add(pts);return pts}
+const snow=cloud(1400,[70,40,70],TX_SOFT,.14,'#a6dcff',.55);
+const bubbles=cloud(220,[40,36,40],TX_BUB,.35,'#ffffff',.75);
+
+/* แสงจันทร์ลอดลงมา */
+const rays=[];for(let i=0;i<6;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(3+Math.random()*3,46),new THREE.MeshBasicMaterial({map:TX_RAY,transparent:true,opacity:.07,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false}));
+  m.position.set((Math.random()-.5)*26,10,(Math.random()-.5)*20);m.rotation.z=(Math.random()-.5)*.35;m.userData.ph=Math.random()*6;scene.add(m);rays.push(m)}
+
+/* พื้นทะเล */
+const sea=new THREE.PlaneGeometry(140,140,90,90);sea.rotateX(-Math.PI/2);
+{const p=sea.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),d=Math.hypot(x,z);p.setY(i,(Math.sin(x*.18)*.6+Math.cos(z*.15)*.7+Math.sin((x+z)*.4)*.18)*Math.min(1,Math.max(0,(d-4)/6))-1.4*Math.max(0,1-d/5)+Math.max(0,d-14)*.08)}sea.computeVertexNormals()}
+const seabed=new THREE.Mesh(sea,new THREE.MeshPhongMaterial({color:'#0b2240',emissive:'#020a18',flatShading:true,shininess:4}));seabed.position.y=-6.2;scene.add(seabed);
+/* จุดเรืองแสงบนพื้น */
+const glowDots=(()=>{const n=260,g=new THREE.BufferGeometry(),p=new Float32Array(n*3),c=new Float32Array(n*3),pal=[new THREE.Color('#58f0ff'),new THREE.Color('#8a7bff'),new THREE.Color('#ff9ad5')];
+  for(let i=0;i<n;i++){const a=Math.random()*6.28,r=4+Math.random()*30;p[i*3]=Math.cos(a)*r;p[i*3+1]=-5.7+Math.random()*.6;p[i*3+2]=Math.sin(a)*r;const k=pal[i%3];c[i*3]=k.r;c[i*3+1]=k.g;c[i*3+2]=k.b}
+  g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('color',new THREE.BufferAttribute(c,3));
+  const pts=new THREE.Points(g,new THREE.PointsMaterial({map:TX_SOFT,size:.5,vertexColors:true,transparent:true,opacity:.8,depthWrite:false,blending:THREE.AdditiveBlending}));scene.add(pts);return pts})();
+/* สาหร่ายเรืองแสง */
+const kelp=[];for(let i=0;i<26;i++){const a=Math.random()*6.28,r=9+Math.random()*18,h=3+Math.random()*5,seg=14,g=new THREE.BufferGeometry(),p=new Float32Array(seg*3);
+  g.setAttribute('position',new THREE.BufferAttribute(p,3));const l=new THREE.Line(g,new THREE.LineBasicMaterial({color:i%2?'#3fd6c6':'#4aa8ff',transparent:true,opacity:.45,blending:THREE.AdditiveBlending,depthWrite:false}));
+  l.userData={x:Math.cos(a)*r,z:Math.sin(a)*r,h,seg,ph:Math.random()*6};scene.add(l);kelp.push(l)}
+
+/* แมงกะพรุน */
+const jellies=[];const JC=['#7fe9ff','#ff9ad5','#a98bff','#7fffd0','#ffc6e9','#8ad8ff','#c3a6ff'];
+for(let i=0;i<9;i++){const col=JC[i%JC.length],g=new THREE.Group();
+  const bell=new THREE.Mesh(new THREE.SphereGeometry(1,32,16,0,Math.PI*2,0,Math.PI*.55),rimMat(col,.06,1.1,1.8));g.add(bell);
+  const core=new THREE.Mesh(new THREE.SphereGeometry(.45,20,12,0,Math.PI*2,0,Math.PI*.5),rimMat(col,.25,.6,1.2));core.position.y=-.05;g.add(core);
+  const halo=new THREE.Sprite(new THREE.SpriteMaterial({map:TX_SOFT,color:col,transparent:true,opacity:.35,depthWrite:false,blending:THREE.AdditiveBlending}));halo.scale.set(4,4,1);g.add(halo);
+  const tents=[];for(let k=0;k<8;k++){const seg=18,tg=new THREE.BufferGeometry();tg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(seg*3),3));
+    const t=new THREE.Line(tg,new THREE.LineBasicMaterial({color:col,transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false}));t.userData={a:k/8*6.28,seg,len:2.4+Math.random()*1.8};g.add(t);tents.push(t)}
+  const s=.55+Math.random()*.6;g.scale.setScalar(s);const a=Math.random()*6.28,r=10+Math.random()*12;
+  g.position.set(Math.cos(a)*r,-3+Math.random()*12,Math.sin(a)*r);g.userData={bell,core,tents,ph:Math.random()*6,sp:.25+Math.random()*.3,dr:(Math.random()-.5)*.2};scene.add(g);jellies.push(g)}
+
+/* ฟองความทรงจำ 12 ฟอง */
+function sampleTex(i){const hue=[195,210,225,185,250,170,205,235,190,260,180,215][i];
+  return cnv(512,512,(g,w)=>{const r=g.createLinearGradient(0,0,0,w);r.addColorStop(0,`hsl(${hue},70%,38%)`);r.addColorStop(1,`hsl(${hue+20},80%,12%)`);g.fillStyle=r;g.fillRect(0,0,w,w);
+    g.globalAlpha=.25;for(let k=0;k<5;k++){g.strokeStyle='#bfefff';g.lineWidth=3;g.beginPath();for(let x=0;x<=w;x+=8)g.lineTo(x,330+k*34+Math.sin(x/40+k)*10);g.stroke()}
+    g.globalAlpha=.85;g.fillStyle='#f4e6d0';g.beginPath();g.arc(256,190,62,0,7);g.fill();g.globalAlpha=1;
+    g.fillStyle='rgba(233,246,255,.9)';g.font='italic 500 46px "Cormorant Garamond",serif';g.textAlign='center';g.fillText('memory '+String(i+1).padStart(2,'0'),256,320);
+    g.font='500 26px "IBM Plex Sans Thai",sans-serif';g.fillStyle='rgba(233,246,255,.7)';g.fillText('ตัวอย่าง',256,362)})}
+function photoTex(url,tex){const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{const c=tex.image,g=c.getContext('2d'),w=c.width,s=Math.min(im.width,im.height);
+    g.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,w,w);tex.needsUpdate=true};im.src=url}
+const PURL=DATA.photos.map((p,i)=>p.photo?srcOf(p.photo):null);
+const orbs=[],hitOrbs=[];
+DATA.photos.forEach((p,i)=>{const g=new THREE.Group(),tex=sampleTex(i);if(PURL[i])photoTex(PURL[i],tex);
+  const disc=new THREE.Mesh(new THREE.CircleGeometry(1.08,48),new THREE.MeshBasicMaterial({map:tex,transparent:true,opacity:.95,fog:false}));g.add(disc);
+  const shell=new THREE.Mesh(new THREE.SphereGeometry(1.32,32,24),rimMat('#7fe9ff',.02,1.25,2.6));g.add(shell);
+  const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:TX_SOFT,color:'#58d8ff',transparent:true,opacity:.45,depthWrite:false,blending:THREE.AdditiveBlending}));glow.scale.set(4.4,4.4,1);glow.renderOrder=-1;g.add(glow);
+  const a=i/N*Math.PI*2+(i%2)*.25,r=7.2+(i%3)*.9,y=-1.6+((i*5)%N)/N*6.4;g.position.set(Math.cos(a)*r,y,Math.sin(a)*r);
+  g.userData={i,disc,shell,glow,base:g.position.clone(),ph:Math.random()*6,seen:false};shell.userData.orb=g;scene.add(g);orbs.push(g);hitOrbs.push(shell)});
+
+/* หอยยักษ์ + ไข่มุก */
+const SHELL_TX=cnv(512,256,(g,w,h)=>{const r=g.createLinearGradient(0,0,0,h);r.addColorStop(0,'#3d6fa8');r.addColorStop(1,'#16325a');g.fillStyle=r;g.fillRect(0,0,w,h);
+  for(let x=0;x<w;x+=32){const s=g.createLinearGradient(x,0,x+32,0);s.addColorStop(0,'rgba(0,0,0,.35)');s.addColorStop(.5,'rgba(255,255,255,.18)');s.addColorStop(1,'rgba(0,0,0,.35)');g.fillStyle=s;g.fillRect(x,0,32,h)}});
+SHELL_TX.wrapS=THREE.RepeatWrapping;
+const clam=new THREE.Group();clam.position.set(0,-5.3,0);scene.add(clam);
+const shellMat=new THREE.MeshPhongMaterial({map:SHELL_TX,color:'#9cc4ff',emissive:'#0a1a33',shininess:60,specular:'#9fd8ff',side:THREE.DoubleSide});
+const lower=new THREE.Mesh(new THREE.SphereGeometry(2.3,48,20,0,Math.PI*2,Math.PI/2,Math.PI/2),shellMat);lower.scale.set(1,.42,1);clam.add(lower);
+const inner=new THREE.Mesh(new THREE.CircleGeometry(2.05,48),new THREE.MeshPhongMaterial({color:'#ffe6f1',emissive:'#5a2a44',shininess:90}));inner.rotation.x=-Math.PI/2;inner.position.y=-.04;clam.add(inner);
+const hinge=new THREE.Group();hinge.position.set(0,0,-2.25);clam.add(hinge);
+const upper=new THREE.Mesh(new THREE.SphereGeometry(2.3,48,20,0,Math.PI*2,0,Math.PI/2),shellMat);upper.scale.set(1,.42,1);upper.position.z=2.25;hinge.add(upper);
+const pearl=new THREE.Mesh(new THREE.SphereGeometry(.55,40,30),new THREE.MeshPhongMaterial({color:'#fff6fb',emissive:'#ffc9e0',emissiveIntensity:.35,shininess:120,specular:'#ffffff'}));pearl.position.set(0,.55,.2);clam.add(pearl);
+const pearlGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:TX_SOFT,color:'#ffd6e7',transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));pearlGlow.scale.set(5,5,1);pearlGlow.position.copy(pearl.position);clam.add(pearlGlow);
+const clamGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:TX_SOFT,color:'#7fe9ff',transparent:true,opacity:.12,depthWrite:false,blending:THREE.AdditiveBlending}));clamGlow.scale.set(9,4,1);clamGlow.position.y=.4;clam.add(clamGlow);
+const hitClam=[lower,upper,pearl];
+
+/* ฝูงปลาเรืองแสง */
+const FN=150;
+const fishShape=new THREE.Shape();fishShape.moveTo(.32,0);fishShape.quadraticCurveTo(.12,.13,-.16,.03);fishShape.lineTo(-.3,.11);fishShape.lineTo(-.26,0);fishShape.lineTo(-.3,-.11);fishShape.lineTo(-.16,-.03);fishShape.quadraticCurveTo(.12,-.13,.32,0);
+const fishGeo=new THREE.ShapeGeometry(fishShape);fishGeo.rotateY(-Math.PI/2);
+const fish=new THREE.InstancedMesh(fishGeo,new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}),FN);
+const FC=[new THREE.Color('#7fe9ff'),new THREE.Color('#9fb8ff'),new THREE.Color('#ffb8dc')];
+const F=[];for(let i=0;i<FN;i++){fish.setColorAt(i,FC[i%3]);F.push({p:new THREE.Vector3((Math.random()-.5)*30,Math.random()*8,(Math.random()-.5)*30),v:new THREE.Vector3(),off:new THREE.Vector3((Math.random()-.5)*3,(Math.random()-.5)*2,(Math.random()-.5)*3),t:null,ph:Math.random()*6})}
+scene.add(fish);let heartMode=0;
+const dummy=new THREE.Object3D();
+
+/* ===== กล้องหมุนรอบ ===== */
+const ctl={th:.6,ph:1.25,r:16,tr:16,tgt:new THREE.Vector3(0,.4,0),vth:0,vph:0,auto:true,on:false,idle:0};
+let camOverride=null;
+function baseR(){const a=cam.aspect;return a<.8?23:a<1.2?19:16}
+function camFromCtl(){const s=Math.sin(ctl.ph);cam.position.set(ctl.tgt.x+ctl.r*s*Math.sin(ctl.th),ctl.tgt.y+ctl.r*Math.cos(ctl.ph),ctl.tgt.z+ctl.r*s*Math.cos(ctl.th));cam.lookAt(ctl.tgt)}
+const ptrs=new Map();let down=null,pinch0=0;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);if(ptrs.size===1)down={x:e.clientX,y:e.clientY,t:performance.now(),m:0};if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch0=Math.hypot(a[0]-b[0],a[1]-b[1])}ctl.idle=0});
+cv.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const o=ptrs.get(e.pointerId),dx=e.clientX-o[0],dy=e.clientY-o[1];ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch0){ctl.tr=THREE.MathUtils.clamp(ctl.tr*pinch0/d,9,30);pinch0=d}return}
+  if(!ctl.on)return;if(down)down.m+=Math.abs(dx)+Math.abs(dy);const s=scale();ctl.vth=-dx/s*.0055;ctl.vph=-dy/s*.0045;ctl.idle=0});
+const endPtr=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch0=0;if(down&&ptrs.size===0){if(down.m<10&&performance.now()-down.t<600)tap(e);down=null}};
+cv.addEventListener('pointerup',endPtr);cv.addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId);down=null});
+cv.addEventListener('wheel',e=>{e.preventDefault();ctl.tr=THREE.MathUtils.clamp(ctl.tr*(1+e.deltaY*.001),9,30)},{passive:false});
+
+/* ===== แตะ ===== */
+const ray=new THREE.Raycaster(),mv=new THREE.Vector2();
+let mode='lock',seen=0,clamOpen=false,busy=false;
+function tap(e){if(busy)return;const r=cv.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,cam);
+  if(mode==='explore'){const h=ray.intersectObjects(hitOrbs,false)[0];if(h){openCard(h.object.userData.orb,e);return}
+    if(ray.intersectObjects(hitClam,false)[0])toast(`เปิดฟองความทรงจำให้ครบก่อนนะ (${seen}/${N})`)}
+  else if(mode==='pearl'){if(ray.intersectObjects([pearl,lower,upper],false)[0])openLetter()}}
+function openCard(o,e){const u=o.userData,r=stage.getBoundingClientRect(),s=scale(),x=(e.clientX-r.left)/s,y=(e.clientY-r.top)/s;SFX.pop();
+  const c=$('#card .in');c.style.setProperty('--ox',(x-(stage.clientWidth-c.offsetWidth)/2)+'px');c.style.setProperty('--oy',(y-(stage.clientHeight-c.offsetHeight)/2)+'px');
+  $('#cardImg').src=PURL[u.i]||u.disc.material.map.image.toDataURL('image/jpeg',.85);$('#cardK').textContent=`memory ${u.i+1} / ${N}`;$('#cardP').textContent=DATA.photos[u.i].cap;
+  $('#card').classList.add('on');if(!u.seen){u.seen=true;seen++;$('#cn').textContent=seen;u.shell.material.uniforms.c.value.set('#ffd6e7');u.glow.material.color.set('#ffb8dc')}}
+$('#cardX').addEventListener('click',()=>{$('#card').classList.remove('on');SFX.chime();if(seen>=N&&!clamOpen)setTimeout(openClam,700)});
+
+/* ===== หอยเปิด ===== */
+let tween=[];const tw=(dur,fn,ease=t=>1-Math.pow(1-t,3))=>new Promise(res=>tween.push({t0:performance.now(),dur,fn,ease,res}));
+async function openClam(){clamOpen=true;busy=true;mode='opening';$('#hint3d').classList.remove('on');toast('ทุกความทรงจำถูกเก็บไว้แล้ว');
+  const s={th:ctl.th,r:ctl.r,ph:ctl.ph,y:ctl.tgt.y};ctl.auto=false;
+  const ob=orbs.map(o=>o.userData.base.clone());tw(2200,k=>orbs.forEach((o,i)=>{const b=ob[i];o.userData.base.set(b.x*(1+.9*k),b.y+3*k,b.z*(1+.9*k));o.scale.setScalar(1-.35*k)}));
+  await tw(2200,k=>{ctl.th=s.th+(nearAngle(s.th,0)-s.th)*k;ctl.ph=s.ph+(1.08-s.ph)*k;ctl.r=ctl.tr=s.r+(clamR()-s.r)*k;ctl.tgt.y=s.y+(-4.4-s.y)*k});
+  SFX.open();await tw(2600,k=>{hinge.rotation.x=-1.05*k;pearlLight.intensity=6*k;pearlGlow.material.opacity=.85*k;pearl.material.emissiveIntensity=.35+.9*k});
+  mode='pearl';busy=false;$('#hint3d').textContent='แตะไข่มุกเพื่อเปิดจดหมาย';$('#hint3d').classList.add('on')}
+const clamR=()=>cam.aspect<.8?15:cam.aspect<1.2?13:11;
+const nearAngle=(a,b)=>{const t=Math.PI*2;return b+Math.round((a-b)/t)*t};
+
+/* ===== จดหมาย ===== */
+async function openLetter(){if(busy)return;busy=true;mode='letter';$('#hint3d').classList.remove('on');SFX.chime();$('#letter').classList.add('on');
+  const P=$('#letP');P.textContent='';await wait(700);for(const ch of DATA.letter){P.textContent+=ch;await wait(ch==='\n'?260:RM?0:38)}
+  $('#letS').textContent='— '+DATA.from;$('#letS').classList.add('on');await wait(500);$('#letX').classList.add('on');busy=false}
+$('#letX').addEventListener('click',async()=>{$('#letter').classList.remove('on');mode='end';await ending()});
+
+/* ===== ฉากจบ: ปลาว่ายเป็นหัวใจ ===== */
+async function ending(){busy=true;ctl.on=false;const s={th:ctl.th,ph:ctl.ph,r:ctl.r,y:ctl.tgt.y};
+  await tw(2600,k=>{ctl.th=s.th+(nearAngle(s.th,0)-s.th)*k;ctl.ph=s.ph+(1.45-s.ph)*k;ctl.r=ctl.tr=s.r+(baseR()-s.r)*k;ctl.tgt.y=s.y+(1.2-s.y)*k});
+  const right=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,0),up=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,1),
+    fwd=new THREE.Vector3();cam.getWorldDirection(fwd);const c=cam.position.clone().addScaledVector(fwd,ctl.r*.62).addScaledVector(up,cam.aspect<1?2.2:2.4),sc=cam.aspect<1?.19:.17;
+  F.forEach((f,i)=>{const t=i/FN*Math.PI*2,x=16*Math.pow(Math.sin(t),3),y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+    f.t=c.clone().addScaledVector(right,x*sc).addScaledVector(up,y*sc).addScaledVector(fwd,(Math.random()-.5)*.6)});
+  const os=orbs.map(o=>o.scale.x);tw(1800,k=>orbs.forEach((o,i)=>o.scale.setScalar(Math.max(.001,os[i]*(1-k)))));
+  heartMode=1;SFX.ok();await wait(2600);$('#endN').textContent=`${DATA.from} & ${DATA.to}`;$('#endP').textContent=DATA.end;$('#end').classList.add('on');busy=false}
+$('#again').addEventListener('click',()=>location.reload());
+
+/* ===== ขนาดจอ ===== */
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(mode!=='end'&&!busy)ctl.tr=ctl.r=baseR()}
+addEventListener('resize',fit);
+
+/* ===== ลูปหลัก ===== */
+const clock=new THREE.Clock();let T=0;
+function loop(){const dt=Math.min(clock.getDelta(),.05);T+=dt;const now=performance.now();
+  tween=tween.filter(w=>{const k=Math.min(1,(now-w.t0)/w.dur);w.fn(w.ease(k));if(k>=1){w.res();return false}return true});
+  if(camOverride)camOverride(dt);else{
+    if(ctl.on){ctl.idle+=dt;if(ctl.auto&&ctl.idle>2.5&&!RM)ctl.vth+=(.0016-ctl.vth)*.02}
+    ctl.th+=ctl.vth;ctl.ph=THREE.MathUtils.clamp(ctl.ph+ctl.vph,.55,1.62);ctl.vth*=.93;ctl.vph*=.88;ctl.r+=(ctl.tr-ctl.r)*.08;camFromCtl()}
+  /* หิมะทะเล ลอยขึ้นช้าๆ */
+  {const p=snow.geometry.attributes.position,s=snow.geometry.userData.sp;for(let i=0;i<p.count;i++){let y=p.getY(i)+s[i]*dt*.18;if(y>20)y=-20;p.setY(i,y);p.setX(i,p.getX(i)+Math.sin(T*.3+i)*dt*.04)}p.needsUpdate=true}
+  {const p=bubbles.geometry.attributes.position,s=bubbles.geometry.userData.sp;for(let i=0;i<p.count;i++){let y=p.getY(i)+s[i]*dt*1.6;if(y>18)y=-6;p.setY(i,y);p.setX(i,p.getX(i)+Math.sin(T*2+i)*dt*.12)}p.needsUpdate=true}
+  rays.forEach(m=>{m.material.opacity=.045+Math.sin(T*.6+m.userData.ph)*.03;m.lookAt(cam.position.x,m.position.y,cam.position.z)});
+  glowDots.material.opacity=.55+Math.sin(T*1.3)*.25;
+  kelp.forEach(l=>{const u=l.userData,p=l.geometry.attributes.position;for(let k=0;k<u.seg;k++){const t=k/(u.seg-1);p.setXYZ(k,u.x+Math.sin(T*.8+u.ph+t*2)*t*.9,-6+t*u.h,u.z+Math.cos(T*.7+u.ph+t*2)*t*.6)}p.needsUpdate=true});
+  jellies.forEach(j=>{const u=j.userData,pulse=Math.sin(T*1.6+u.ph);u.bell.scale.set(1-pulse*.08,1+pulse*.12,1-pulse*.08);u.core.scale.copy(u.bell.scale);
+    j.position.y+=(.15+Math.max(0,pulse)*.5)*u.sp*dt;j.position.x+=u.dr*dt;if(j.position.y>14){j.position.y=-5}
+    u.tents.forEach(t=>{const d=t.userData,p=t.geometry.attributes.position;for(let k=0;k<d.seg;k++){const q=k/(d.seg-1),rr=.7*(1-q*.4);
+      p.setXYZ(k,Math.cos(d.a)*rr+Math.sin(T*2+q*4+d.a)*q*.35,-.1-q*d.len,Math.sin(d.a)*rr+Math.cos(T*1.7+q*4+d.a)*q*.35)}p.needsUpdate=true})});
+  orbs.forEach(o=>{const u=o.userData;o.position.y=u.base.y+(RM?0:Math.sin(T*.7+u.ph)*.35);u.disc.lookAt(cam.position);u.glow.material.opacity=.32+Math.sin(T*1.4+u.ph)*.12});
+  clamGlow.material.opacity=seen>=N&&!clamOpen?.3+Math.sin(T*3)*.15:.1;
+  if(clamOpen){pearl.rotation.y+=dt*.4;pearlGlow.material.opacity=.7+Math.sin(T*2)*.15}
+  /* ปลา */
+  for(let i=0;i<FN;i++){const f=F[i];let tgt;
+    if(heartMode&&f.t){tgt=f.t.clone().add(new THREE.Vector3(Math.sin(T*2+f.ph)*.06,Math.cos(T*2.3+f.ph)*.06,0))}
+    else{const a=T*.12+i*.04,r=13+Math.sin(i)*2;tgt=new THREE.Vector3(Math.cos(a)*r,2+Math.sin(T*.3+i*.1)*1.5,Math.sin(a)*r).add(f.off)}
+    const acc=tgt.sub(f.p).multiplyScalar(heartMode?2.2:.6);f.v.addScaledVector(acc,dt).multiplyScalar(heartMode?.9:.97);f.p.addScaledVector(f.v,dt);
+    dummy.position.copy(f.p);const look=f.p.clone().add(f.v.lengthSq()>1e-4?f.v:new THREE.Vector3(1,0,0));dummy.lookAt(look);dummy.scale.setScalar(heartMode?.9:.75);dummy.updateMatrix();fish.setMatrixAt(i,dummy.matrix)}
+  fish.instanceMatrix.needsUpdate=true;
+  R.render(scene,cam);requestAnimationFrame(loop)}
+
+/* ===== ล็อกรหัส ===== */
+$('#lockTo').textContent='ถึง '+DATA.to;$('#ct').textContent=N;
+if(SAMPLE)$('#lockHint').textContent='ตัวอย่าง: รหัสคือ 1402';
+const KEYS=['1','2','3','4','5','6','7','8','9','','0','del'];
+$('#pad').innerHTML=KEYS.map(k=>k===''?'<span></span>':k==='del'?'<button class="key fn" data-k="del" aria-label="ลบ"><svg viewBox="0 0 24 24"><path d="M9 5h11v14H9l-6-7z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></svg></button>':`<button class="key" data-k="${k}">${k}</button>`).join('');
+let code='';const dots=$$('#dots i');
+const showDots=()=>dots.forEach((d,i)=>d.classList.toggle('on',i<code.length));
+$('#pad').addEventListener('click',async e=>{const b=e.target.closest('.key');if(!b||mode!=='lock')return;unlockAudio();
+  const k=b.dataset.k;if(k==='del'){code=code.slice(0,-1);showDots();return}if(code.length>=4)return;
+  code+=k;SFX.key();showDots();try{navigator.vibrate&&navigator.vibrate(8)}catch(err){}
+  if(code.length===4){const ok=(await hashPin(code))===DATA.pinHash;
+    if(ok){mode='diving';$('#dots').classList.add('ok');SFX.ok();music();await wait(500);startDive()}
+    else{$('#dots').classList.add('bad');SFX.bad();try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(err){}await wait(600);$('#dots').classList.remove('bad');code='';showDots()}}});
+addEventListener('keydown',e=>{if(mode!=='lock')return;const b=/^\d$/.test(e.key)?$(`.key[data-k="${e.key}"]`):e.key==='Backspace'?$('.key[data-k="del"]'):null;if(b){b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),150);b.click()}});
+$('#skip').addEventListener('click',()=>{if(mode!=='lock')return;unlockAudio();mode='diving';music();startDive()});
+
+/* ===== ดำลงไป ===== */
+async function startDive(){$('#lock').classList.add('off');SFX.whoosh();$('#dive').classList.add('on');
+  const r0=baseR();ctl.r=ctl.tr=r0;let k=0;const D=RM?1200:6200,t0=performance.now(),dep=$('#dep'),dl=$('#dline');
+  camOverride=()=>{k=Math.min(1,(performance.now()-t0)/D);const e=1-Math.pow(1-k,3);ctl.th=.6+e*.9;ctl.ph=1.25;
+    const s=Math.sin(ctl.ph);cam.position.set(r0*s*Math.sin(ctl.th),ctl.tgt.y+r0*Math.cos(ctl.ph)+(1-e)*42,r0*s*Math.cos(ctl.th));cam.lookAt(0,ctl.tgt.y+(1-e)*30,0);
+    scene.fog.density=.012+e*.018;dep.textContent=Math.round(e*200)};
+  dl.textContent='กำลังดำลงไปในทะเลลึก…';dl.classList.add('on');await wait(D*.45);dl.classList.remove('on');await wait(500);
+  dl.textContent='ที่ที่มีแค่เราสองคน';dl.classList.add('on');await wait(D*.55-500);
+  camOverride=null;scene.fog.density=.03;$('#dive').classList.remove('on');ctl.on=true;mode='explore';
+  $('#count').classList.add('on');$('#hint3d').classList.add('on');setTimeout(()=>{if(mode==='explore')$('#hint3d').classList.remove('on')},6500)}
+
+/* เริ่ม: ตอนล็อก กล้องลอยอยู่ใกล้ผิวน้ำ เห็นแสงจันทร์กับฟอง */
+camOverride=()=>{const r0=baseR(),s=Math.sin(1.25);cam.position.set(r0*s*Math.sin(.6+T*.02),.4+r0*Math.cos(1.25)+42,r0*s*Math.cos(.6+T*.02));cam.lookAt(0,30,0);scene.fog.density=.012};
+let saved=null;try{saved=localStorage.getItem('view')}catch(e){}
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+setView(PREVIEW||OCODE||EMBED?'mobile':(saved||(fine?'desktop':'mobile')));
+if(/[?&]qa/.test(Q)){const pr=o=>{const v=o.getWorldPosition(new THREE.Vector3()).project(cam),r=cv.getBoundingClientRect();return [r.left+(v.x+1)/2*r.width,r.top+(1-v.y)/2*r.height,v.z<1]};
+  window.__qa={orbs:()=>orbs.map(o=>[...pr(o),o.userData.seen]),pearl:()=>pr(pearl),mode:()=>mode}}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
