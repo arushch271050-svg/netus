@@ -402,11 +402,11 @@ async function go(){if(padSt)return;padSt=1;vib([15,30,15]);$('#padBot').style.o
   await wait(RM?50:800);const cd=$('#cd');
   for(const n of ['3','2','1']){cd.textContent=n;SFX.beep(false);vib(20);if(!RM)cd.animate([{opacity:0,transform:'scale(1.6)'},{opacity:1,transform:'scale(1)',offset:.3},{opacity:0,transform:'scale(.8)'}],{duration:900,easing:'ease-out'});else cd.style.opacity=1;await wait(RM?120:950)}
   cd.style.opacity=0;SFX.beep(true);SFX.launch();vib([60,40,60,40,120]);
-  const r=$('#rocket');r.classList.add('fire');stage.classList.add('shake');const rr=rel(r);
+  const r=$('#rocket');r.classList.add('fire');$('#s-pad').classList.add('shake');const rr=rel(r);
   let k=0;const sm=setInterval(()=>{smoke(rr.x,rr.b,6);if(++k>40)clearInterval(sm)},50);
   await wait(RM?50:700);
   r.animate([{transform:'translateX(-50%)'},{transform:'translate(-50%,-140cqh)'}],{duration:RM?60:2200,easing:'cubic-bezier(.55,0,.8,.4)',fill:'forwards'});
-  $('#padTop').style.opacity=0;await wait(RM?50:900);warpT=1;SFX.warp();await wait(RM?50:900);stage.classList.remove('shake');flash(.6,900);await wait(RM?50:300);startWarp()}
+  $('#padTop').style.opacity=0;await wait(RM?50:900);warpT=1;SFX.warp();await wait(RM?50:900);$('#s-pad').classList.remove('shake');flash(.6,900);await wait(RM?50:300);startWarp()}
 
 /* ===== ② วาร์ป + ตัวนับ ===== */
 async function startWarp(){show('warp');$('#wNames').textContent=`${DATA.from} & ${DATA.to}`;$('#since').textContent='ตั้งแต่ '+thDate(sinceD).toUpperCase();
