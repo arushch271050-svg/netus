@@ -66,6 +66,18 @@ label.f span{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
 .send{display:flex;gap:8px;align-items:flex-end}.send textarea{resize:none;min-height:48px;max-height:140px}
 .send .btn{min-height:48px;padding:0 18px}
 .list a{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+/* แจ้งลูกค้าหลังส่งสลิป (ซินสั่ง 16 ธ.ค.): กรอกภายใน 1 ชม. / อย่าออกจากหน้า / คัดลอกลิงก์เก็บไว้ */
+.warn{margin-top:14px;border-radius:18px;padding:14px 16px;background:#fff3e0;border:1.5px solid #f2b45c;color:#5a3a10}
+.warn b{display:block;font:700 17px/1.4 var(--f);color:#b5471b}.warn .dl{font:700 22px/1.2 var(--f);color:#c22b3d;margin:4px 0 2px}
+.warn ul{margin:8px 0 0;padding-left:20px;font-size:14px}.warn li{margin:3px 0}
+.sheet{position:fixed;inset:0;z-index:58;background:rgba(37,33,30,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+.sheet .in{width:100%;max-width:520px;background:#fbfaf8;border-radius:26px;padding:22px 20px calc(20px + env(safe-area-inset-bottom));box-shadow:0 30px 60px -20px rgba(0,0,0,.5);animation:up .5s var(--ease)}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet h3{font:700 23px/1.3 var(--f);margin:0 0 4px}.sheet .no{font:700 30px/1.1 var(--f);letter-spacing:.04em;margin:2px 0 12px}
+.sheet .it{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.sheet .it i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 14px var(--f);font-style:normal;color:#fff;background:var(--red)}
+.sheet .it b{display:block;font:700 16px/1.4 var(--f)}.sheet .it span{font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){.sheet .in{animation:none}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:#25211e;color:#fff;border-radius:999px;padding:10px 18px;font-size:14px;transition:all .3s var(--ease);pointer-events:none;z-index:60;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .busy{position:fixed;inset:0;z-index:50;background:rgba(232,230,226,.85);display:none;place-items:center;text-align:center;font-weight:600}
@@ -99,6 +111,9 @@ label.f span{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
       <ol class="steps" id="mSteps"></ol>
       <div class="note bad" id="mBad" hidden>ร้านตรวจแล้ว สลิปไม่ถูกต้อง ส่งสลิปใหม่ได้ด้านล่าง หรือทักร้านในแชต
         <label class="file" style="margin-top:10px;min-height:90px"><input type="file" accept="image/*" id="reslip"><span>แตะเพื่อส่งสลิปใหม่</span></label></div>
+      <div class="warn" id="mWarn" hidden><b>สำคัญ: กรอกข้อมูลให้เสร็จภายใน 1 ชั่วโมง</b><div class="dl" id="mDl"></div><div>ถ้าไม่กรอกภายในเวลา ร้านอาจลบออเดอร์นี้</div>
+        <ul><li>อย่าปิดหรือออกจากหน้านี้ จนกว่าจะกรอกข้อมูลเสร็จ</li><li>คัดลอกลิงก์หน้านี้เก็บไว้ ใช้ติดตามงาน และรับลิงก์ของขวัญตอนเสร็จ</li></ul>
+        <button class="btn gh full" type="button" id="mWarnCopy" style="margin-top:10px">คัดลอกลิงก์หน้านี้เก็บไว้</button></div>
       <a class="btn gold full" id="mForm" hidden>กรอกข้อมูลของขวัญ</a>
       <div id="mDone" hidden>
         <div class="note" style="background:#eaf6ef;border-color:#bfe3cd;color:#1f5e3d">เสร็จแล้ว ส่งลิงก์หรือการ์ด QR ให้คนพิเศษของคุณได้เลย</div>
@@ -161,7 +176,7 @@ if(q.get('tpl')&&T[q.get('tpl')]){
     try{const b=await shrink(slip),ext=b.type==='image/jpeg'?'jpg':((slip.name.split('.').pop()||'jpg').toLowerCase()),path=`orders/${id}/slip.${ext}`;
       const up=await sb.storage.from('media').upload(path,b,{contentType:b.type||slip.type,upsert:false});if(up.error)throw up.error;
       const {data,error}=await sb.rpc('buy_order',{p_id:id,p_tpl:tpl,p_slip:path,p_nick:$('#nick').value});if(error)throw error;
-      remember({o:id,t:data.token,tpl,no:data.no,at:Date.now()});location.replace(`order.html?o=${id}&t=${data.token}`)}
+      remember({o:id,t:data.token,tpl,no:data.no,at:Date.now()});location.replace(`order.html?o=${id}&t=${data.token}&new=1`)}
     catch(e){busy(false);toast('ส่งไม่สำเร็จ ลองอีกครั้ง');console.warn(e)}});
 }
 /* ===== 2) หน้าออเดอร์ ===== */
@@ -171,7 +186,10 @@ else if(R.test(q.get('o')||'')&&R.test(q.get('t')||'')){
   async function load(){const {data,error}=await sb.rpc('my_order',{p_id:id,p_token:tok});
     if(error||!data){if(!O){$('#mine').innerHTML='<div class="card"><b>ไม่พบออเดอร์นี้</b><p class="mute">ลิงก์อาจไม่ครบ ลองเปิดจากลิงก์ที่เก็บไว้อีกครั้ง</p></div>'}return}
     O=data;remember({o:id,t:tok,tpl:O.tpl,no:O.no,at:Date.now()});draw()}
-  function draw(){const t=T[O.tpl]||{n:O.tpl};$('#mNo').textContent='#'+O.no;$('#mTpl').textContent=`${t.n} · สั่งเมื่อ ${fmt(O.created_at)}`;
+  function draw(){const t=T[O.tpl]||{n:O.tpl};
+    const due=O.status==='paid'&&O.pay!=='bad';$('#mWarn').hidden=!due;
+    if(due){const d=new Date(new Date(O.created_at).getTime()+36e5);$('#mDl').textContent='ภายใน '+d.toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})+' น. · '+d.toLocaleDateString('th-TH',{day:'numeric',month:'short'})}
+    if(q.get('new')==='1'&&!draw.sheet){draw.sheet=1;history.replaceState(null,'',`order.html?o=${id}&t=${tok}`);sheet(O)}$('#mNo').textContent='#'+O.no;$('#mTpl').textContent=`${t.n} · สั่งเมื่อ ${fmt(O.created_at)}`;
     const payOk=O.pay==='ok',bad=O.pay==='bad',filled=O.filled,appr=O.status==='approved',rej=O.status==='rejected';
     const S=[['ส่งสลิปแล้ว','done'],[bad?'สลิปไม่ถูกต้อง':(payOk?'ร้านยืนยันเงินเข้าแล้ว':'ร้านกำลังตรวจสลิป'),bad?'bad':(payOk?'done':'now')],
       [filled?'กรอกข้อมูลแล้ว (แก้ได้จนกว่าร้านอนุมัติ)':'กรอกข้อมูลของขวัญ',filled?'done':'now'],
@@ -186,6 +204,16 @@ else if(R.test(q.get('o')||'')&&R.test(q.get('t')||'')){
       ch.innerHTML=M.length?M.map(m=>`<div class="msg ${m.who}">${esc(m.body)}<small>${m.who==='s'?'ร้าน · ':''}${fmt(m.at)}</small></div>`).join(''):'<div class="empty">มีคำถามอะไร พิมพ์ถึงร้านได้เลย</div>';
       if(atEnd)ch.scrollTop=ch.scrollHeight}}
   $('#mCopy').onclick=()=>copy($('#mLink'));
+  $('#mWarnCopy').onclick=()=>copy($('#mSelf'));
+  function sheet(O){const d=new Date(new Date(O.created_at).getTime()+36e5).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
+    const S=document.createElement('div');S.className='sheet';
+    S.innerHTML=`<div class="in" role="dialog" aria-modal="true"><h3>ได้รับสลิปแล้ว</h3><div class="mute">เลขออเดอร์ของคุณ</div><div class="no">#${esc(O.no)}</div>
+      <div class="it"><i>1</i><div><b>กรอกข้อมูลให้เสร็จภายใน 1 ชั่วโมง (ก่อน ${d} น.)</b><span>ถ้าไม่กรอกภายในเวลา ร้านอาจลบออเดอร์นี้</span></div></div>
+      <div class="it"><i>2</i><div><b>อย่าออกจากหน้านี้ จนกว่าจะกรอกเสร็จ</b><span>กรอกเสร็จแล้วจะกลับมาหน้านี้ให้เอง</span></div></div>
+      <div class="it"><i>3</i><div><b>คัดลอกลิงก์หน้านี้เก็บไว้</b><span>ใช้ติดตามงาน คุยกับร้าน และรับลิงก์ของขวัญตอนเสร็จ</span></div></div>
+      <button class="btn gh full" type="button" data-s="c">คัดลอกลิงก์เก็บไว้</button><button class="btn pri full" type="button" data-s="x" style="margin-top:10px">เข้าใจแล้ว ไปกรอกข้อมูล</button></div>`;
+    document.body.appendChild(S);
+    S.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;if(b.dataset.s==='c'){copy($('#mSelf'));b.textContent='คัดลอกแล้ว';return}S.remove();const f=$('#mForm');if(!f.hidden)f.scrollIntoView({behavior:'smooth',block:'center'})})}
   $('#mQR').onclick=async()=>{const c=await drawQR($('#mLink').value,O.tpl);const blob=await new Promise(r=>c.toBlob(r,'image/png')),u=URL.createObjectURL(blob),file=new File([blob],`net1ove-qr-${O.no}.png`,{type:'image/png'});
     const V=document.createElement('div');V.className='qrv';V.innerHTML=`<img alt="การ์ด QR" src="${u}"><p>กดค้างที่รูปเพื่อบันทึกก็ได้</p><div style="display:flex;gap:8px"><button class="btn pri" data-q="s">บันทึก / ส่งต่อ</button><button class="btn gh" data-q="x">ปิด</button></div>`;
     document.body.appendChild(V);V.addEventListener('click',async e=>{const b=e.target.closest('[data-q]');if(!b){if(e.target===V)V.remove();return}if(b.dataset.q==='x'){V.remove();return}
