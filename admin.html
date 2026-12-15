@@ -40,6 +40,9 @@ input:focus{border-color:rgba(212,42,53,.8)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:#1b1b1d;border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-size:14px;transition:all .3s var(--ease);pointer-events:none;z-index:60}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .empty{text-align:center;color:var(--mute);margin-top:40px}
+.qrv{position:fixed;inset:0;z-index:55;background:rgba(5,5,6,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px 18px calc(18px + env(safe-area-inset-bottom));opacity:0;transition:opacity .35s var(--ease)}
+.qrv.on{opacity:1}.qrv img{max-width:100%;max-height:calc(100vh - 170px);max-height:calc(100dvh - 170px);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.6);transform:scale(.94);transition:transform .5s var(--ease)}.qrv.on img{transform:none}
+.qrv .acts{margin:0;justify-content:center}.qrv .mute{text-align:center;font-size:13px;margin:0}
 </style>
 </head>
 <body>
@@ -54,7 +57,7 @@ input:focus{border-color:rgba(212,42,53,.8)}
   </div>
 
   <div id="app" hidden>
-    <h1>ออเดอร์</h1><p class="mute">ตรวจงาน เลือกแพ็กเกจ แล้วกดอนุมัติ เพื่อได้ลิงก์ส่งให้ลูกค้า</p>
+    <h1>ออเดอร์</h1><p class="mute">ตรวจงาน เลือกแพ็กเกจ แล้วกดอนุมัติ เพื่อได้การ์ด QR (และลิงก์) ส่งให้ลูกค้า</p>
     <div class="tabs" id="tabs"><button data-f="pending" class="on">รอตรวจ</button><button data-f="approved">อนุมัติแล้ว</button><button data-f="rejected">ไม่ผ่าน</button><button data-f="all">ทั้งหมด</button><button data-f="hidden">ซ่อนไว้</button></div>
     <div id="list"></div>
   </div>
@@ -63,6 +66,7 @@ input:focus{border-color:rgba(212,42,53,.8)}
 
 <script src="config.js"></script>
 <script src="lib/supabase.js"></script>
+<script src="lib/qrcode.js"></script>
 <script>
 (function(){
 const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
@@ -102,13 +106,63 @@ function render(){
     const st={pending:'รอตรวจ',approved:'อนุมัติแล้ว',rejected:'ไม่ผ่าน'}[o.status];
     const exp=o.status==='approved'?(o.plan==='premium'?'พรีเมียม · เก็บถาวร':(o.purged_at?'ลบไฟล์แล้ว':`ปกติ · หมดอายุ ${fmt(o.expires_at)}`)):'';
     return `<div class="card" data-id="${o.id}"><div class="h"><div><b>${esc(d.from)}${d.to?' ถึง '+esc(d.to):''}</b><div class="mute">#${no} · ${fmt(o.created_at)}</div><div class="mute">ติดต่อ: ${esc(o.contact)} · ${count(d)}</div>${exp?`<div class="mute">${exp}</div>`:''}</div><span class="tag ${o.status}">${st}</span></div>
-    ${o.status==='approved'?`<div class="link"><input readonly value="${esc(linkOf(o))}"><button class="btn pri" data-a="copy">คัดลอก</button></div>`:''}
+    ${o.status==='approved'?`<div class="link"><input readonly value="${esc(linkOf(o))}"><button class="btn gh" data-a="copy">คัดลอก</button><button class="btn pri" data-a="qr">การ์ด QR</button></div>`:''}
     ${o.status==='pending'?`<div class="plan"><label><input type="radio" name="p${o.id}" value="normal" checked>ปกติ · 30 วัน</label><label><input type="radio" name="p${o.id}" value="premium">พรีเมียม · ถาวร</label></div>`:''}
     <div class="acts"><button class="btn gh" data-a="view">ดูงาน</button>${o.status==='pending'?'<button class="btn pri" data-a="ok">อนุมัติ + ออกลิงก์</button><button class="btn gh" data-a="no">ไม่ผ่าน</button>':''}${o.status!=='pending'&&!o.hidden?'<button class="btn gh" data-a="back">กลับไปรอตรวจ</button>':''}${o.hidden?'<button class="btn gh" data-a="show">เอากลับมา</button>':(o.status==='approved'?'<button class="btn gh" data-a="hide">ซ่อน</button>':'')}</div></div>`}).join('');
 }
 
+// ---- การ์ด QR (บังสั่ง 15 ธ.ค.): ร้านบันทึกรูปส่งลูกค้า ลูกค้าส่งให้แฟนสแกน ----
+const QRT={'':{n:'Net1ove',bg:'#0b0b0c',bg2:'#1a0c0e',ink:'#f3efe8',ac:'#d42a35'},
+ gacha:{n:'Love Gachapon',bg:'#fff1ee',bg2:'#ffd9df',ink:'#3a2326',ac:'#e23a4c'},
+ cinema:{n:'Our Little Theater',bg:'#0e1a33',bg2:'#070b16',ink:'#f3efe8',ac:'#e0b54f'},
+ ocean:{n:'Deep Blue Love',bg:'#04142a',bg2:'#01060f',ink:'#eaf8ff',ac:'#7fe9ff'},
+ wish:{n:'Make a Wish',bg:'#fff4e8',bg2:'#ffe1e7',ink:'#5b3a2e',ac:'#e8637d'},
+ vip:{n:'The VIP Night',bg:'#141210',bg2:'#050505',ink:'#f5ecd7',ac:'#d4af37'},
+ bloom:{n:'Words in Bloom',bg:'#0a1210',bg2:'#050706',ink:'#e9fff4',ac:'#8ff0c2'}};
+function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function fitText(g,t,max,size,w){let s=size;do{g.font=`${w} ${s}px "IBM Plex Sans Thai",system-ui,sans-serif`;s-=2}while(g.measureText(t).width>max&&s>20);return g.font}
+async function drawQR(o){
+  const d=o.data||{},T=QRT[(d.tpl&&TPLDIR[d.tpl])?d.tpl:'']||QRT[''],url=linkOf(o);
+  try{await Promise.all([document.fonts.load('700 60px "IBM Plex Sans Thai"'),document.fonts.load('500 40px "IBM Plex Sans Thai"')])}catch(e){}
+  const W=1080,H=1440,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,T.bg);bg.addColorStop(1,T.bg2);g.fillStyle=bg;g.fillRect(0,0,W,H);
+  const gl=g.createRadialGradient(W/2,640,40,W/2,640,620);gl.addColorStop(0,T.ac+'38');gl.addColorStop(1,T.ac+'00');g.fillStyle=gl;g.fillRect(0,0,W,H);
+  // กรอบเส้นบาง + มุม
+  g.strokeStyle=T.ac+'80';g.lineWidth=2;rr(g,44,44,W-88,H-88,34);g.stroke();
+  g.strokeStyle=T.ac;g.lineWidth=5;g.lineCap='round';
+  [[70,70,1,1],[W-70,70,-1,1],[70,H-70,1,-1],[W-70,H-70,-1,-1]].forEach(([x,y,sx,sy])=>{g.beginPath();g.moveTo(x,y+sy*46);g.lineTo(x,y);g.lineTo(x+sx*46,y);g.stroke()});
+  g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle=T.ink;
+  g.globalAlpha=.6;g.font='600 30px "IBM Plex Sans Thai",system-ui,sans-serif';
+  if(g.letterSpacing!==undefined)g.letterSpacing='8px';g.fillText('A GIFT FOR YOU',W/2,168);if(g.letterSpacing!==undefined)g.letterSpacing='0px';g.globalAlpha=1;
+  g.fillStyle=T.ac;fitText(g,T.n,W-200,84,700);g.fillText(T.n,W/2,268);
+  if(d.to){g.fillStyle=T.ink;g.globalAlpha=.85;fitText(g,'ถึง '+d.to,W-240,46,500);g.fillText('ถึง '+d.to,W/2,334);g.globalAlpha=1}
+  // QR
+  const q=qrcode(0,'M');q.addData(url);q.make();const n=q.getModuleCount(),box=600,pad=48,cell=Math.floor((box-pad*2)/n),qs=cell*n,bx=(W-box)/2,by=390;
+  g.save();g.shadowColor='rgba(0,0,0,.35)';g.shadowBlur=40;g.shadowOffsetY=14;g.fillStyle='#ffffff';rr(g,bx,by,box,box,40);g.fill();g.restore();
+  const ox=Math.round(bx+(box-qs)/2),oy=Math.round(by+(box-qs)/2);g.fillStyle='#111111';
+  for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))g.fillRect(ox+k*cell,oy+r*cell,cell,cell);
+  g.fillStyle=T.ink;g.font='700 52px "IBM Plex Sans Thai",system-ui,sans-serif';g.fillText('สแกนเพื่อเปิดของขวัญ',W/2,by+box+110);
+  g.globalAlpha=.6;g.font='500 32px "IBM Plex Sans Thai",system-ui,sans-serif';g.fillText('เปิดกล้องมือถือ แล้วส่องที่ QR',W/2,by+box+165);g.globalAlpha=1;
+  if(d.from){g.fillStyle=T.ac;fitText(g,'จาก '+d.from,W-240,40,600);g.fillText('จาก '+d.from,W/2,H-170)}
+  g.fillStyle=T.ink;g.globalAlpha=.45;g.font='600 28px "IBM Plex Sans Thai",system-ui,sans-serif';g.fillText('Net1ove',W/2,H-104);g.globalAlpha=1;
+  return c;
+}
+async function qrCard(o){
+  const c=await drawQR(o),blob=await new Promise(r=>c.toBlob(r,'image/png')),u=URL.createObjectURL(blob),no=o.id.slice(0,8);
+  const fname=`net1ove-qr-${no}.png`,file=new File([blob],fname,{type:'image/png'});
+  const V=document.createElement('div');V.className='qrv';
+  V.innerHTML=`<img alt="การ์ด QR" src="${u}"><p class="mute">กดค้างที่รูปเพื่อบันทึกก็ได้</p><div class="acts"><button class="btn pri" data-q="save">บันทึก / ส่งต่อ</button><button class="btn gh" data-q="x">ปิด</button></div>`;
+  document.body.appendChild(V);requestAnimationFrame(()=>V.classList.add('on'));
+  const close=()=>{V.classList.remove('on');setTimeout(()=>{V.remove();URL.revokeObjectURL(u)},350)};
+  V.addEventListener('click',async e=>{const b=e.target.closest('[data-q]');if(!b){if(e.target===V)close();return}
+    if(b.dataset.q==='x'){close();return}
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(err){}return}
+    const a=document.createElement('a');a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();toast('บันทึกรูปแล้ว')});
+}
+
 $('#list').addEventListener('click',async e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const card=b.closest('.card'),o=orders.find(x=>x.id===card.dataset.id),a=b.dataset.a;
+  if(a==='qr'){qrCard(o);return}
   if(a==='copy'){const inp=card.querySelector('.link input');try{await navigator.clipboard.writeText(inp.value)}catch(err){inp.select();document.execCommand('copy')}toast('คัดลอกลิงก์แล้ว');return}
   if(a==='view'){window.__netusDraft=o.data;window.__gachaDraft=o.data;window.__cinemaDraft=o.data;window.__oceanDraft=o.data;window.__wishDraft=o.data;window.__vipDraft=o.data;window.__bloomDraft=o.data;const L=document.createElement('div');L.className='live';L.innerHTML='<iframe src="'+dirOf(o.data)+'index.html?preview=1" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><button class="btn gh x" style="background:rgba(11,11,12,.7)">ปิด</button>';document.body.appendChild(L);L.querySelector('.x').onclick=()=>L.remove();return}
   let patch;
@@ -121,7 +175,7 @@ $('#list').addEventListener('click',async e=>{
   const {error}=await sb.from('orders').update(patch).eq('id',o.id);
   if(error){toast(error.message);b.disabled=false;return}
   Object.assign(o,patch);
-  if(a==='ok'){filter='approved';$$('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.f==='approved'));toast('อนุมัติแล้ว คัดลอกลิงก์ส่งลูกค้าได้เลย')}
+  if(a==='ok'){filter='approved';$$('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.f==='approved'));toast('อนุมัติแล้ว กด "การ์ด QR" ส่งลูกค้าได้เลย')}
   if(a==='hide')toast('ซ่อนแล้ว ดูได้ที่แท็บ "ซ่อนไว้"');if(a==='show')toast('เอากลับมาแล้ว');
   render();
 });
