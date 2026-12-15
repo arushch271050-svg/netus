@@ -75,6 +75,7 @@ html[data-fx="pointer"] .full:hover svg{transform:translate(2px,-2px)}
 footer{padding:18px 0 110px;color:var(--mute);font-size:13px;display:flex;justify-content:space-between;border-top:1px solid var(--line);margin:0 22px}
 
 /* คอม */
+@container (max-width:560px){.tabs{display:flex;align-self:stretch}.tabs button{flex:1 1 auto;padding:0 10px;font-size:13.5px;white-space:nowrap}}
 @container (min-width:900px){
   header{padding:34px 80px 0}
   .wrap{grid-template-columns:1fr 420px;grid-template-rows:auto 1fr;column-gap:90px;padding:70px 80px 140px;align-items:start}
@@ -109,6 +110,7 @@ html[data-view="mobile"] .device-toggle .pill{transform:translateX(54px)}
       <div class="tabs" role="tablist" id="tabs"><span class="ind" id="ind"></span>
         <button role="tab" data-t="gacha" aria-selected="true">Love Gachapon</button>
         <button role="tab" data-t="cinema" aria-selected="false">Our Little Theater</button>
+        <button role="tab" data-t="ocean" aria-selected="false">Deep Blue Love</button>
       </div>
     </div>
 
@@ -146,6 +148,20 @@ html[data-view="mobile"] .device-toggle .pill{transform:translateX(54px)}
         <div class="chips"><span>คลิปหนังสั้น 1 คลิป</span><span>ของขวัญในบัตรขูด</span><span>ข้อความ 5 อัน</span><span>เครดิต</span><span>เพลงของคุณ</span></div>
         <a class="full" href="../cinema/" target="_blank" rel="noopener">เปิดดูเต็มจอ<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
       </section>
+      <section class="pane" data-p="ocean">
+        <h2>Deep Blue Love <span class="sw"><i style="background:#01060f"></i><i style="background:#7fe9ff"></i><i style="background:#ffd6e7"></i></span></h2>
+        <p>ทะเลลึกตอนกลางคืน ฉาก 3D ลากหมุนดูได้รอบตัว มีรหัสลับก่อนเข้า</p>
+        <ol class="steps">
+          <li style="--i:0"><b>01</b>ขวดจดหมายลอยบนทะเลใต้แสงจันทร์ แตะเพื่อเปิด</li>
+          <li style="--i:1"><b>02</b>ใส่รหัส 4 หลักบนแป้นฟองอากาศ ผิดแล้วมีคำใบ้</li>
+          <li style="--i:2"><b>03</b>ดำทะลุผิวน้ำลงทะเลลึก เพลงของคุณเริ่มเล่น</li>
+          <li style="--i:3"><b>04</b>รูป 12 รูปลอยในฟองเรืองแสง แตะเปิดดูทีละใบ</li>
+          <li style="--i:4"><b>05</b>หอยยักษ์เปิด เจอไข่มุกที่มีจดหมาย</li>
+          <li style="--i:5"><b>06</b>ฝูงปลาเรืองแสงว่ายเป็นรูปหัวใจ</li>
+        </ol>
+        <div class="chips"><span>รหัส 4 หลัก + คำใบ้</span><span>รูป 12 รูป + ข้อความ</span><span>จดหมาย</span><span>ข้อความตอนจบ</span><span>เพลงของคุณ</span></div>
+        <a class="full" href="../ocean/" target="_blank" rel="noopener">เปิดดูเต็มจอ<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      </section>
     </div>
   </main>
   <footer><span>NetUs</span><span>ตัวอย่างใช้รูปและข้อความจำลอง</span></footer>
@@ -159,7 +175,7 @@ html[data-view="mobile"] .device-toggle .pill{transform:translateX(54px)}
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const root=document.documentElement,stage=$('#stage'),vp=$('#viewport');
-const SRC={gacha:'../gacha/index.html',cinema:'../cinema/index.html?embed=1'};
+const SRC={gacha:'../gacha/index.html',cinema:'../cinema/index.html?embed=1',ocean:'../ocean/index.html?embed=1'};
 
 /* สลับคอม/มือถือ */
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;let saved=null;try{saved=localStorage.getItem('shop-view')}catch(e){}

@@ -205,6 +205,9 @@ function applyDraft(d){if(!d)return;if(d.pinHash||d.pin){DATA.hint1=d.hint1||'';
 const getOrder=async code=>{const K=window.NETUS;const r=await fetch(`${K.url}/rest/v1/rpc/get_order`,{method:'POST',headers:{apikey:K.key,Authorization:'Bearer '+K.key,'Content-Type':'application/json'},body:JSON.stringify({p_code:code})});const j=await r.json();return Array.isArray(j)&&j[0]?j[0].data:null};
 if(PREVIEW){let d=null;try{d=window.parent&&window.parent.__oceanDraft}catch(e){}applyDraft(d)}
 let SAMPLE=!PREVIEW&&!OCODE;
+/* ตัวอย่างหน้าร้าน = ออเดอร์จริงของร้าน (ซินสั่ง 15 ธ.ค.) ห้ามลบในหลังบ้าน */
+const SAMPLE_CODE='06a05abd625267cb';
+if(SAMPLE){try{const d=await getOrder(SAMPLE_CODE);if(d)applyDraft(d)}catch(e){}}
 if(OCODE){let d=null;try{d=await getOrder(OCODE)}catch(e){}
   if(!d){document.body.innerHTML='<div style="position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;font:500 17px \'Noto Serif Thai\',serif;color:#e9f6ff;background:#01060f"><p>ลิงก์นี้หมดอายุแล้ว หรือยังไม่เปิดใช้งาน</p></div>';throw 0}
   applyDraft(d)}
@@ -476,7 +479,7 @@ function loop(){const dt=Math.min(clock.getDelta(),.05);T+=dt;const now=performa
 
 /* ===== ล็อกรหัส ===== */
 $('#ct').textContent=N;
-if(SAMPLE)$('#lockHint').textContent='หน้าตัวอย่าง · รหัสคือ 1402';
+if(SAMPLE)(async()=>{const p=DATA.pin||await findPin();if(p)$('#lockHint').textContent='หน้าตัวอย่าง · รหัสคือ '+p})();
 let wrong=0;
 async function findPin(){for(let a=0;a<10000;a+=500){const L=[];for(let n=a;n<a+500;n++)L.push(String(n).padStart(4,'0'));const H=await Promise.all(L.map(hashPin));const i=H.indexOf(DATA.pinHash);if(i>=0)return L[i]}return null}
 async function showClue(){const c=$('#clue');c.classList.remove('on');await wait(250);
