@@ -68,6 +68,14 @@ input:focus,textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(21
 .live-x{position:fixed;left:14px;top:calc(14px + env(safe-area-inset-top));z-index:101;height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:rgba(19,17,14,.92);color:var(--ink);font:600 14px var(--th)}
 .toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);opacity:0;z-index:200;background:var(--ink);color:#0a0908;padding:10px 18px;border-radius:999px;font:500 14px var(--th);transition:.3s var(--ease);pointer-events:none;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+.see{margin:10px 0 14px}.seeT{display:block;font-size:12.5px;color:var(--mute,rgba(127,127,127,.9));margin-bottom:8px}
+.seeR{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}.seeR::-webkit-scrollbar{display:none}
+.seeI{flex:0 0 auto;width:104px;border:0;background:none;padding:0;cursor:zoom-in;font:inherit;color:inherit;text-align:center;transition:transform .15s cubic-bezier(.22,1,.36,1)}.seeI:active{transform:scale(.96)}
+.seeI img{display:block;width:104px;height:225px;object-fit:cover;border-radius:16px;border:2px solid var(--line,rgba(127,127,127,.25));box-shadow:0 8px 20px -12px rgba(0,0,0,.45)}
+.seeI span{display:block;font-size:12px;line-height:1.35;margin-top:6px;color:var(--mute,rgba(127,127,127,.9))}
+.seeV{position:fixed;inset:0;z-index:2000;background:rgba(10,8,8,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px 16px calc(16px + env(safe-area-inset-bottom));opacity:0;transition:opacity .3s cubic-bezier(.22,1,.36,1)}
+.seeV.on{opacity:1}.seeV img{max-width:100%;max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);border-radius:22px;transform:scale(.94);transition:transform .45s cubic-bezier(.22,1,.36,1)}.seeV.on img{transform:none}
+.seeV button{min-height:44px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font:600 15px/1 system-ui,sans-serif}
 </style>
 </head>
 <body>
@@ -79,7 +87,7 @@ input:focus,textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(21
 </header>
 <form id="f" onsubmit="return false">
   <section class="sec"><h2><span class="n">1</span>ส่งให้ใคร</h2>
-    <p class="hint">คำในเว็บจะเปลี่ยนตามคนที่เลือก</p>
+    <p class="hint">คำในเว็บจะเปลี่ยนตามคนที่เลือก</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/invite.jpg"><img src="guide/invite.jpg" alt="ชื่อ + อายุบนบัตรเชิญ" loading="lazy"><span>ชื่อ + อายุบนบัตรเชิญ</span></button><button type="button" class="seeI" data-src="guide/cake.jpg"><img src="guide/cake.jpg" alt="ชื่อบนเค้ก + ลูกโป่งอายุ" loading="lazy"><span>ชื่อบนเค้ก + ลูกโป่งอายุ</span></button><button type="button" class="seeI" data-src="guide/letter.jpg"><img src="guide/letter.jpg" alt="ชื่อคุณท้ายการ์ด" loading="lazy"><span>ชื่อคุณท้ายการ์ด</span></button></div></div>
     <div class="rels"><label><input type="radio" name="rel" value="lover" checked><span>แฟน</span></label><label><input type="radio" name="rel" value="family"><span>ครอบครัว</span></label><label><input type="radio" name="rel" value="friend"><span>เพื่อน</span></label></div>
     <div class="row"><label><span>ชื่อคนเกิด <small>(บนบัตรเชิญและเค้ก)</small></span><input type="text" name="to" maxlength="20" placeholder="ที่รัก"></label>
       <label><span>อายุ <small>(ลูกโป่งตัวเลข ไม่ใส่ก็ได้)</small></span><input type="tel" name="age" maxlength="3" inputmode="numeric" pattern="[0-9]*" placeholder="25"></label></div>
@@ -87,7 +95,7 @@ input:focus,textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(21
     <label><span>ไลน์ หรือเบอร์ของคุณ <small>(ร้านจะส่งลิงก์กลับให้ทางนี้)</small></span><input type="text" name="contact" placeholder="เช่น Line ID หรือ 08x-xxx-xxxx"></label>
   </section>
   <section class="sec"><h2><span class="n">2</span>รูปในพลุ 5 ลูก</h2>
-    <p class="hint">แตะท้องฟ้าจุดพลุทีละลูก แต่ละลูกจะเผยรูป 1 ใบพร้อมข้อความ</p>
+    <p class="hint">แตะท้องฟ้าจุดพลุทีละลูก แต่ละลูกจะเผยรูป 1 ใบพร้อมข้อความ</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/photo.jpg"><img src="guide/photo.jpg" alt="รูป + ข้อความในพลุ" loading="lazy"><span>รูป + ข้อความในพลุ</span></button></div></div>
     <div class="ph"><label class="file" id="pf0"><input type="file" accept="image/*" name="p0"><div class="lb"><div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>รูปที่ 1</div></div></label>
       <label><span>ข้อความใต้รูปที่ 1</span><textarea name="c0" placeholder="คืนที่หัวเราะกันจนลืมเวลา"></textarea></label></div>
     <div class="ph"><label class="file" id="pf1"><input type="file" accept="image/*" name="p1"><div class="lb"><div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>รูปที่ 2</div></div></label>
@@ -100,14 +108,14 @@ input:focus,textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px rgba(21
       <label><span>ข้อความใต้รูปที่ 5</span><textarea name="c4" placeholder="ปีนี้ขอให้มีรูปสวยๆ แบบนี้อีกเยอะๆ"></textarea></label></div>
   </section>
   <section class="sec"><h2><span class="n">3</span>การ์ดอวยพร</h2>
-    <p class="hint">การ์ดดำทองที่พลิกเปิดอ่านหลังดูพลุ</p>
+    <p class="hint">การ์ดดำทองที่พลิกเปิดอ่านหลังดูพลุ</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/letter.jpg"><img src="guide/letter.jpg" alt="ข้อความการ์ด" loading="lazy"><span>ข้อความการ์ด</span></button></div></div>
     <label><span>ข้อความ</span><textarea name="letter" id="letter" style="min-height:150px"></textarea></label>
   </section>
-  <section class="sec"><h2><span class="n">4</span>ฉากจบ</h2>
+  <section class="sec"><h2><span class="n">4</span>ฉากจบ</h2><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/end.jpg"><img src="guide/end.jpg" alt="ข้อความหน้าจบ" loading="lazy"><span>ข้อความหน้าจบ</span></button></div></div>
     <label><span>ข้อความหน้าจบ</span><input type="text" name="end" id="end"></label>
   </section>
   <section class="sec"><h2><span class="n">5</span>เพลง</h2>
-    <p class="hint">อัปคลิปวิดีโอเพลง หรือไฟล์เพลง เว็บจะดึงแค่เสียงมาใช้ เพลงเริ่มตอนปลดเชือกเข้างาน</p>
+    <p class="hint">อัปคลิปวิดีโอเพลง หรือไฟล์เพลง เว็บจะดึงแค่เสียงมาใช้ เพลงเริ่มตอนปลดเชือกเข้างาน</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/music.jpg"><img src="guide/music.jpg" alt="เพลงเริ่มตอนปลดเชือก" loading="lazy"><span>เพลงเริ่มตอนปลดเชือก</span></button></div></div>
     <label class="mfile" id="mfile"><input type="file" accept="video/*,audio/*" name="music"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><span><b>เลือกคลิป หรือไฟล์เพลง</b><small>MP4, MOV, MP3, M4A</small></span></label>
     <audio id="mprev" controls playsinline hidden></audio>
     <label><span>เริ่มเล่นที่ <small>(นาที:วินาที เช่น 1:05 ให้เริ่มตรงท่อนฮุก)</small></span><input type="text" name="trackAt" placeholder="0:00" inputmode="numeric"></label>
@@ -204,6 +212,9 @@ async function send(){
   finally{sending=false}}
 $('#send').addEventListener('click',send);$('#shRetry').addEventListener('click',send);
 $('#shClose').addEventListener('click',()=>$('#sheet').classList.remove('on'));$('#shOk').addEventListener('click',()=>$('#sheet').classList.remove('on'));
+</script>
+<script>
+document.addEventListener('click',e=>{const b=e.target.closest('.seeI');if(!b)return;const V=document.createElement('div');V.className='seeV';V.innerHTML='<img alt="" src="'+b.dataset.src+'"><button type="button">ปิด</button>';document.body.appendChild(V);requestAnimationFrame(()=>V.classList.add('on'));V.addEventListener('click',()=>{V.classList.remove('on');setTimeout(()=>V.remove(),300)})});
 </script>
 </body>
 </html>

@@ -68,6 +68,14 @@ input:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 4px rgba(224
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .pops label{margin-top:10px}
 .btn{transition:transform .15s var(--ease)}
+.see{margin:10px 0 14px}.seeT{display:block;font-size:12.5px;color:var(--mute,rgba(127,127,127,.9));margin-bottom:8px}
+.seeR{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}.seeR::-webkit-scrollbar{display:none}
+.seeI{flex:0 0 auto;width:104px;border:0;background:none;padding:0;cursor:zoom-in;font:inherit;color:inherit;text-align:center;transition:transform .15s cubic-bezier(.22,1,.36,1)}.seeI:active{transform:scale(.96)}
+.seeI img{display:block;width:104px;height:225px;object-fit:cover;border-radius:16px;border:2px solid var(--line,rgba(127,127,127,.25));box-shadow:0 8px 20px -12px rgba(0,0,0,.45)}
+.seeI span{display:block;font-size:12px;line-height:1.35;margin-top:6px;color:var(--mute,rgba(127,127,127,.9))}
+.seeV{position:fixed;inset:0;z-index:2000;background:rgba(10,8,8,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px 16px calc(16px + env(safe-area-inset-bottom));opacity:0;transition:opacity .3s cubic-bezier(.22,1,.36,1)}
+.seeV.on{opacity:1}.seeV img{max-width:100%;max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);border-radius:22px;transform:scale(.94);transition:transform .45s cubic-bezier(.22,1,.36,1)}.seeV.on img{transform:none}
+.seeV button{min-height:44px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font:600 15px/1 system-ui,sans-serif}
 </style>
 </head>
 <body>
@@ -78,32 +86,32 @@ input:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 4px rgba(224
   <p class="lead">ช่องที่เว้นว่างจะใช้ข้อความตัวอย่าง (ยกเว้นคลิปหนังสั้น ต้องอัป) กด "ดูก่อน" เพื่อลองดูทันที</p>
 </header>
 <form id="f" onsubmit="return false">
-  <section class="sec"><h2><span class="n">1</span>ชื่อและตั๋ว</h2>
+  <section class="sec"><h2><span class="n">1</span>ชื่อและตั๋ว</h2><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/ticket.jpg"><img src="guide/ticket.jpg" alt="ชื่อหนัง ชื่อ วันที่บนตั๋ว" loading="lazy"><span>ชื่อหนัง ชื่อ วันที่บนตั๋ว</span></button></div></div>
     <div class="row"><label><span>ชื่อแฟน</span><input type="text" name="to" placeholder="ที่รัก"></label><label><span>ชื่อคุณ</span><input type="text" name="from" placeholder="เรา"></label></div>
     <label><span>ไลน์ หรือเบอร์ของคุณ <small>(ร้านจะส่งลิงก์กลับให้ทางนี้)</small></span><input type="text" name="contact" placeholder="เช่น Line ID หรือ 08x-xxx-xxxx"></label>
     <div class="row"><label><span>ชื่อหนัง</span><input type="text" name="title" placeholder="Our Little Forever"></label><label><span>วันที่บนตั๋ว</span><input type="text" name="date" placeholder="14.02"></label></div>
   </section>
   <section class="sec"><h2><span class="n">2</span>หนังสั้นของคุณ</h2>
-    <p class="hint">อัปคลิปที่ตัดเสร็จแล้ว 1 คลิป (แนวตั้งหรือแนวนอนก็ได้) ม่านเปิดแล้วจะฉายคลิปนี้พร้อมเสียงในคลิป ระหว่างนั้นเพลงพื้นหลังจะหยุดก่อน</p>
+    <p class="hint">อัปคลิปที่ตัดเสร็จแล้ว 1 คลิป (แนวตั้งหรือแนวนอนก็ได้) ม่านเปิดแล้วจะฉายคลิปนี้พร้อมเสียงในคลิป ระหว่างนั้นเพลงพื้นหลังจะหยุดก่อน</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/film.jpg"><img src="guide/film.jpg" alt="คลิปเล่นบนจอโรงหนัง" loading="lazy"><span>คลิปเล่นบนจอโรงหนัง</span></button></div></div>
     <label class="mfile" id="cfile"><input type="file" accept="video/*" name="clip"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4-2.5z"/></svg></span><span><b>เลือกคลิปหนังสั้น</b><small>MP4, MOV · คลิปยาวจะถูกย่อขนาดตอนส่ง</small></span></label>
     <video id="cprev" controls playsinline hidden style="width:100%;max-height:60vh;margin-top:10px;border-radius:12px;background:#000"></video>
   </section>
   <section class="sec"><h2><span class="n">3</span>บัตรขูดลุ้นโชค</h2>
-    <p class="hint">แฟนขูดแถบสีเงินแล้วเจอของขวัญ</p>
+    <p class="hint">แฟนขูดแถบสีเงินแล้วเจอของขวัญ</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/prize.jpg"><img src="guide/prize.jpg" alt="ของขวัญในบัตรขูด" loading="lazy"><span>ของขวัญในบัตรขูด</span></button></div></div>
     <label><span>ของขวัญ</span><input type="text" name="prize" placeholder="ดินเนอร์ 1 มื้อ ร้านไหนก็ได้"></label>
     <label><span>ข้อความเล็กใต้ของขวัญ</span><input type="text" name="prizeNote" placeholder="ใช้ได้ตลอดไป ไม่มีวันหมดอายุ"></label>
   </section>
   <section class="sec pops"><h2><span class="n">4</span>ป๊อปคอร์น 5 ข้อความ</h2>
-    <p class="hint">แตะถังแล้วป๊อปคอร์นเด้งออกมา แตะเม็ดที่มีวงแหวนเพื่ออ่านทีละข้อความ</p>
+    <p class="hint">แตะถังแล้วป๊อปคอร์นเด้งออกมา แตะเม็ดที่มีวงแหวนเพื่ออ่านทีละข้อความ</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/pop.jpg"><img src="guide/pop.jpg" alt="ข้อความในป๊อปคอร์น" loading="lazy"><span>ข้อความในป๊อปคอร์น</span></button></div></div>
     <div id="pops"></div>
   </section>
   <section class="sec"><h2><span class="n">5</span>เครดิตท้ายเรื่อง</h2>
-    <p class="hint">บรรทัดละ 1 รายการ เขียนแบบ หัวข้อ|ข้อความ เช่น กำกับโดย|ความรัก</p>
+    <p class="hint">บรรทัดละ 1 รายการ เขียนแบบ หัวข้อ|ข้อความ เช่น กำกับโดย|ความรัก</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/credits.jpg"><img src="guide/credits.jpg" alt="เครดิตท้ายเรื่อง" loading="lazy"><span>เครดิตท้ายเรื่อง</span></button><button type="button" class="seeI" data-src="guide/end.jpg"><img src="guide/end.jpg" alt="ข้อความหน้าจบ" loading="lazy"><span>ข้อความหน้าจบ</span></button></div></div>
     <label><span>เครดิต</span><textarea name="credits" placeholder="กำกับโดย|ความรัก&#10;เขียนบทโดย|ทุกวันที่มีกัน" style="min-height:130px"></textarea></label>
     <label><span>ข้อความหน้าจบ</span><input type="text" name="end" placeholder="ขอบคุณที่ดูหนังเรื่องนี้กับเรา"></label>
   </section>
   <section class="sec"><h2><span class="n">6</span>เพลง</h2>
-    <p class="hint">อัปคลิปวิดีโอเพลง หรือไฟล์เพลง เว็บจะดึงแค่เสียงมาใช้ ไม่มีโฆษณา เพลงเริ่มทันทีที่แฟนฉีกตั๋ว</p>
+    <p class="hint">อัปคลิปวิดีโอเพลง หรือไฟล์เพลง เว็บจะดึงแค่เสียงมาใช้ ไม่มีโฆษณา เพลงเริ่มทันทีที่แฟนฉีกตั๋ว</p><div class="see"><span class="seeT">ในเว็บจะขึ้นตรงนี้ · แตะดูรูปใหญ่</span><div class="seeR"><button type="button" class="seeI" data-src="guide/music.jpg"><img src="guide/music.jpg" alt="เพลงเริ่มตอนฉีกตั๋ว" loading="lazy"><span>เพลงเริ่มตอนฉีกตั๋ว</span></button></div></div>
     <label class="mfile" id="mfile"><input type="file" accept="video/*,audio/*" name="music"><span class="ic"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><span><b>เลือกคลิป หรือไฟล์เพลง</b><small>MP4, MOV, MP3, M4A</small></span></label>
     <audio id="mprev" controls playsinline hidden></audio>
     <label><span>เริ่มเล่นที่ <small>(นาที:วินาที เช่น 1:05 ให้เริ่มตรงท่อนฮุก)</small></span><input type="text" name="trackAt" placeholder="0:00" inputmode="numeric"></label>
@@ -215,6 +223,9 @@ async function send(){
   finally{sending=false}}
 $('#send').addEventListener('click',send);$('#shRetry').addEventListener('click',send);
 $('#shClose').addEventListener('click',()=>$('#sheet').classList.remove('on'));$('#shOk').addEventListener('click',()=>$('#sheet').classList.remove('on'));
+</script>
+<script>
+document.addEventListener('click',e=>{const b=e.target.closest('.seeI');if(!b)return;const V=document.createElement('div');V.className='seeV';V.innerHTML='<img alt="" src="'+b.dataset.src+'"><button type="button">ปิด</button>';document.body.appendChild(V);requestAnimationFrame(()=>V.classList.add('on'));V.addEventListener('click',()=>{V.classList.remove('on');setTimeout(()=>V.remove(),300)})});
 </script>
 </body>
 </html>
