@@ -113,6 +113,44 @@ html[data-fx="pointer"] .cat.main:hover .meta svg{transform:translateX(3px)}
 @keyframes tabBlink{0%,100%{opacity:0}50%{opacity:.75}}
 @keyframes tabSweep{0%{transform:translateX(-120%)}55%,100%{transform:translateX(260%)}}
 
+
+/* หน้าแรก: 2 กลุ่ม (ซินสั่ง 16 ธ.ค.) — กลุ่มมีหมวดย่อย / กลุ่มดูตัวอย่างเลย */
+.glabel{display:flex;align-items:center;gap:10px;margin:30px 0 0;font:600 13.5px var(--sa);color:var(--ink);letter-spacing:.02em}
+.glabel::after{content:"";flex:1;height:1px;background:var(--line)}
+.glabel+.grid{margin-top:16px}
+/* กล่องที่มีหมวดย่อย = กล่องซ้อน 2 ใบ */
+.cat.grp{min-height:200px;margin-bottom:8px}
+.cat.grp .stk{position:absolute;left:8px;right:8px;bottom:-8px;height:24px;border-radius:0 0 18px 18px;background:inherit;filter:brightness(.82);z-index:-1;box-shadow:0 10px 18px -12px rgba(0,0,0,.5)}
+.cat.grp .meta{font-weight:600}
+.box-green{color:#f4fff6;background:radial-gradient(120% 80% at 20% 0%,#2f8a5a,transparent 60%),linear-gradient(160deg,#1e6b45,#0d3a25);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 1px rgba(255,220,170,.22),0 22px 34px -18px rgba(13,58,37,.6)}
+.box-green>svg.ic{color:#ffe3a6}
+.box-rose{color:#fff6f4;background:radial-gradient(120% 80% at 20% 0%,#e98a8f,transparent 60%),linear-gradient(160deg,#cf6a72,#9a3c4a);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,220,170,.25),0 22px 34px -18px rgba(120,40,55,.55)}
+.box-rose>svg.ic{color:#fff0c8}
+#sub .back,#gal .back{justify-self:start;margin-bottom:22px}
+#sub .grid{margin-top:26px}
+/* แกลเลอรีโทรศัพท์ในแต่ละหมวด (ซินสั่ง 16 ธ.ค.) */
+.gphones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px;margin-top:22px}
+.gphones.one{grid-template-columns:minmax(0,240px);justify-content:center}
+.gp{display:flex;flex-direction:column;align-items:center;gap:10px;padding:0;border:0;background:none;cursor:pointer;color:var(--ink);text-align:center;font:inherit;
+  opacity:0;transform:translateY(16px);animation:gpIn .7s var(--ease) forwards;animation-delay:calc(var(--i)*90ms + 80ms);-webkit-tap-highlight-color:transparent}
+@keyframes gpIn{to{opacity:1;transform:none}}
+.gp .ph{position:relative;width:100%;max-width:220px;border-radius:13%/6%;padding:3.5%;background:linear-gradient(150deg,#3a3125,#0f0d0b 55%,#2e271d);
+  box-shadow:inset 0 1px 0 rgba(255,230,180,.25),0 0 0 1px rgba(231,196,128,.35),0 26px 40px -22px rgba(40,30,20,.6);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.gp .ph img{display:block;width:100%;aspect-ratio:390/844;object-fit:cover;border-radius:10.5%/4.9%;background:#111}
+.gp .ph::after{content:"";position:absolute;left:50%;top:5.2%;width:28%;height:3%;transform:translateX(-50%);border-radius:999px;background:#000}
+.gp .tap{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);white-space:nowrap;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.92);color:#2a1a0e;font:600 12.5px var(--sa);box-shadow:0 6px 16px -6px rgba(0,0,0,.45)}
+.gp b{font:600 16px/1.3 var(--sa)}
+.gp small{font:500 13px/1.2 var(--it);color:var(--mute);margin-top:-6px}
+.gp .pr{font:600 13px var(--sa);color:var(--red)}
+.gp:active .ph{transform:scale(.96)}
+html[data-fx="pointer"] .gp:hover .ph{transform:translateY(-6px) rotate(-1.5deg);box-shadow:inset 0 1px 0 rgba(255,230,180,.25),0 0 0 1px rgba(231,196,128,.5),0 34px 48px -22px rgba(40,30,20,.6)}
+@container (min-width:900px){.gphones{grid-template-columns:repeat(3,minmax(0,240px));justify-content:start;gap:40px 46px}}
+/* ซูมเข้ากล่อง */
+.zoomer{position:fixed;inset:0;z-index:90;pointer-events:none}
+#general .tabs{display:none}
+/* ชื่อไทยของแต่ละแบบ */
+.thn{margin:2px 0 10px;font:400 14.5px/1.55 var(--sa);color:var(--mute)}.thn b{color:var(--ink);font-weight:600}
+
 /* โทรศัพท์ */
 .show{position:relative;display:flex;flex-direction:column;align-items:center;margin-top:30px}
 .label{font:500 13px var(--sa);color:var(--mute);display:flex;align-items:center;gap:8px;margin-bottom:28px}
@@ -164,7 +202,7 @@ footer{flex-wrap:wrap;gap:6px 12px}footer .help{flex-basis:100%;margin:6px 0 0;f
 
 /* คอม */
 @container (max-width:560px){.tabs{display:flex;align-self:stretch}.tabs button{flex:1 1 auto;min-width:0;padding:0 6px;font-size:12.5px;white-space:nowrap}}
-@container (max-width:560px){.tabs.t4 button{white-space:normal;line-height:1.15;padding:0 4px}}
+
 @container (max-width:380px){.tabs button{white-space:normal;line-height:1.15;font-size:12px}.cat b{font-size:16.5px}}
 @container (min-width:900px){
   header{padding:84px 80px 0}
@@ -337,40 +375,94 @@ html.intro .device-toggle,html.intro .snd{opacity:0;pointer-events:none}
     <div class="eyebrow">เลือกโอกาส</div>
     <h1>เว็บเล็กๆ ที่เล่าเรื่องของ<em>คุณสองคน</em></h1>
     <p class="lead">แฟนเปิดลิงก์แล้วได้เล่น ได้ดู ได้ฟังเพลงของเรา เลือกโอกาสที่จะให้ แล้วลองแตะเล่นตัวอย่างจริงในจอ</p>
+    <p class="glabel">มีหมวดย่อยให้เลือกต่อ</p>
+    <div class="grid g2">
+      <a class="cat main grp box-green" href="#fest" style="--i:0;--r:-1.2deg"><span class="stk" aria-hidden="true"></span><span class="rb"></span><svg class="bow" viewBox="0 0 54 40" aria-hidden="true"><g fill="url(#gGold)" stroke="#9a6d28" stroke-width=".8" stroke-linejoin="round"><path d="M25 19l-7 18 5-3 3 4 1-19zM29 19l7 18-5-3-3 4-1-19z"/><path d="M27 18C20 6 8 2 6 9s8 12 21 9z"/><path d="M27 18C34 6 46 2 48 9s-8 12-21 9z"/><ellipse cx="27" cy="18" rx="4.6" ry="4.1"/></g><path d="M12 9c3-2 8 0 11 6M42 9c-3-2-8 0-11 6" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1" stroke-linecap="round"/></svg>
+        <svg class="ic" viewBox="0 0 48 48"><path d="M24 6l3.2 6.6 7.3 1-5.3 5.1 1.3 7.2L24 22.5l-6.5 3.4 1.3-7.2-5.3-5.1 7.3-1z"/><path d="M12 33v9M8 37.5h8M36 31v11M32 36.5h8"/><circle cx="24" cy="38" r="2"/></svg>
+        <b>เทศกาล</b><small>Festivals</small><span class="meta">6 เทศกาล<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></a>
+      <a class="cat main grp box-rose" href="#family" style="--i:1;--r:1deg"><span class="stk" aria-hidden="true"></span><span class="rb"></span><svg class="bow" viewBox="0 0 54 40" aria-hidden="true"><g fill="url(#gGold)" stroke="#9a6d28" stroke-width=".8" stroke-linejoin="round"><path d="M25 19l-7 18 5-3 3 4 1-19zM29 19l7 18-5-3-3 4-1-19z"/><path d="M27 18C20 6 8 2 6 9s8 12 21 9z"/><path d="M27 18C34 6 46 2 48 9s-8 12-21 9z"/><ellipse cx="27" cy="18" rx="4.6" ry="4.1"/></g><path d="M12 9c3-2 8 0 11 6M42 9c-3-2-8 0-11 6" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1" stroke-linecap="round"/></svg>
+        <svg class="ic" viewBox="0 0 48 48"><path d="M7 23L24 9l17 14"/><path d="M11 20v20h26V20"/><path d="M24 35s-7-4-7-8.6a3.8 3.8 0 0 1 7-2 3.8 3.8 0 0 1 7 2C31 31 24 35 24 35z"/></svg>
+        <b>ครอบครัว</b><small>Family</small><span class="meta">2 หมวด<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></span></a>
+    </div>
+    <p class="glabel">แตะแล้วดูตัวอย่างได้เลย</p>
     <div class="grid">
-      <a class="cat main box-red" href="#general" style="--i:0;--r:-1.2deg"><span class="rb"></span><svg class="bow" viewBox="0 0 54 40" aria-hidden="true"><g fill="url(#gGold)" stroke="#9a6d28" stroke-width=".8" stroke-linejoin="round"><path d="M25 19l-7 18 5-3 3 4 1-19zM29 19l7 18-5-3-3 4-1-19z"/><path d="M27 18C20 6 8 2 6 9s8 12 21 9z"/><path d="M27 18C34 6 46 2 48 9s-8 12-21 9z"/><ellipse cx="27" cy="18" rx="4.6" ry="4.1"/></g><path d="M12 9c3-2 8 0 11 6M42 9c-3-2-8 0-11 6" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1" stroke-linecap="round"/></svg>
-        <svg class="ic" viewBox="0 0 48 48"><path d="M24 38s-13-7.6-13-17a7 7 0 0 1 13-3.6A7 7 0 0 1 37 21c0 9.4-13 17-13 17z"/><path d="M38 7v6M35 10h6M9 33v4M7 35h4"/></svg>
-        <b>ทั่วไป</b><small>Everyday</small><span class="meta">3 แบบ<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-      <a class="cat main box-cream" href="#birthday" style="--i:1;--r:1deg"><span class="rb"></span><svg class="bow" viewBox="0 0 54 40" aria-hidden="true"><g fill="url(#gRed)" stroke="#6e1220" stroke-width=".8" stroke-linejoin="round"><path d="M25 19l-7 18 5-3 3 4 1-19zM29 19l7 18-5-3-3 4-1-19z"/><path d="M27 18C20 6 8 2 6 9s8 12 21 9z"/><path d="M27 18C34 6 46 2 48 9s-8 12-21 9z"/><ellipse cx="27" cy="18" rx="4.6" ry="4.1"/></g><path d="M12 9c3-2 8 0 11 6M42 9c-3-2-8 0-11 6" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1" stroke-linecap="round"/></svg>
-        <svg class="ic" viewBox="0 0 48 48"><path d="M10 40h28M12 40V27h24v13M12 32c3 2 5 2 8 0s5-2 8 0 5 2 8 0"/><path d="M24 27v-6"/><path d="M24 15c-1.8 2-1.8 3.6 0 4.4 1.8-.8 1.8-2.4 0-4.4z"/></svg>
-        <b>วันเกิด</b><small>Birthday</small><span class="meta">1 แบบ<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       <a class="cat main box-navy" href="#anniv" style="--i:2;--r:.8deg"><span class="rb"></span><svg class="bow" viewBox="0 0 54 40" aria-hidden="true"><g fill="url(#gGold)" stroke="#9a6d28" stroke-width=".8" stroke-linejoin="round"><path d="M25 19l-7 18 5-3 3 4 1-19zM29 19l7 18-5-3-3 4-1-19z"/><path d="M27 18C20 6 8 2 6 9s8 12 21 9z"/><path d="M27 18C34 6 46 2 48 9s-8 12-21 9z"/><ellipse cx="27" cy="18" rx="4.6" ry="4.1"/></g><path d="M12 9c3-2 8 0 11 6M42 9c-3-2-8 0-11 6" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1" stroke-linecap="round"/></svg>
         <svg class="ic" viewBox="0 0 48 48"><rect x="9" y="12" width="30" height="27" rx="3"/><path d="M9 19h30M17 8v7M31 8v7"/><path d="M24 34s-5-2.9-5-6.4a2.6 2.6 0 0 1 5-1.2 2.6 2.6 0 0 1 5 1.2c0 3.5-5 6.4-5 6.4z"/></svg>
         <b>ครบรอบ</b><small>Anniversary</small><span class="meta">1 แบบ<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-      <div class="cat soon" style="--i:3;--r:-.9deg" aria-disabled="true"><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
-        <svg class="ic" viewBox="0 0 48 48"><circle cx="24" cy="30" r="10"/><path d="M19 15l2.5-5h5L29 15l-5 5z"/><path d="M19 15h10"/></svg>
-        <b>ขอแต่งงาน</b><small>Proposal</small><span class="meta">เร็วๆ นี้</span></div>
-      <div class="cat soon" style="--i:4;--r:-.7deg" aria-disabled="true"><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+      <a class="cat main box-cream" href="#birthday" style="--i:3;--r:-.9deg"><span class="rb"></span><svg class="bow" viewBox="0 0 54 40" aria-hidden="true"><g fill="url(#gRed)" stroke="#6e1220" stroke-width=".8" stroke-linejoin="round"><path d="M25 19l-7 18 5-3 3 4 1-19zM29 19l7 18-5-3-3 4-1-19z"/><path d="M27 18C20 6 8 2 6 9s8 12 21 9z"/><path d="M27 18C34 6 46 2 48 9s-8 12-21 9z"/><ellipse cx="27" cy="18" rx="4.6" ry="4.1"/></g><path d="M12 9c3-2 8 0 11 6M42 9c-3-2-8 0-11 6" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1" stroke-linecap="round"/></svg>
+        <svg class="ic" viewBox="0 0 48 48"><path d="M10 40h28M12 40V27h24v13M12 32c3 2 5 2 8 0s5-2 8 0 5 2 8 0"/><path d="M24 27v-6"/><path d="M24 15c-1.8 2-1.8 3.6 0 4.4 1.8-.8 1.8-2.4 0-4.4z"/></svg>
+        <b>วันเกิด</b><small>Birthday</small><span class="meta">1 แบบ<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <div class="cat soon" style="--i:4;--r:1.1deg" aria-disabled="true"><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
         <svg class="ic" viewBox="0 0 48 48"><path d="M24 39s-14-8-14-18a7.5 7.5 0 0 1 14-3.8A7.5 7.5 0 0 1 38 21c0 10-14 18-14 18z"/><path d="M17 27l12-8M19.5 30l12-8"/><path d="M20 24l1.5 2.3M24 21.5l1.5 2.3M27 19.5l1.5 2.3" stroke-width="1"/></svg>
         <b>ง้อแฟน</b><small>Say sorry</small><span class="meta">เร็วๆ นี้</span></div>
-      <div class="cat soon" style="--i:5;--r:1.1deg" aria-disabled="true"><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+      <div class="cat soon" style="--i:5;--r:-.7deg" aria-disabled="true"><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+        <svg class="ic" viewBox="0 0 48 48"><circle cx="24" cy="30" r="10"/><path d="M19 15l2.5-5h5L29 15l-5 5z"/><path d="M19 15h10"/></svg>
+        <b>ขอแต่งงาน</b><small>Proposal</small><span class="meta">เร็วๆ นี้</span></div>
+      <div class="cat soon" style="--i:6;--r:.9deg" aria-disabled="true"><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
         <svg class="ic" viewBox="0 0 48 48"><path d="M4 18l20-8 20 8-20 8z"/><path d="M12 21.5V31c0 2.8 5.4 5 12 5s12-2.2 12-5v-9.5"/><path d="M40 19.6V30"/><circle cx="40" cy="31.5" r="1.5"/></svg>
         <b>รับปริญญา</b><small>Graduation</small><span class="meta">เร็วๆ นี้</span></div>
+      <a class="cat main box-red" href="#general" style="--i:7;--r:-1deg"><span class="rb"></span><svg class="bow" viewBox="0 0 54 40" aria-hidden="true"><g fill="url(#gGold)" stroke="#9a6d28" stroke-width=".8" stroke-linejoin="round"><path d="M25 19l-7 18 5-3 3 4 1-19zM29 19l7 18-5-3-3 4-1-19z"/><path d="M27 18C20 6 8 2 6 9s8 12 21 9z"/><path d="M27 18C34 6 46 2 48 9s-8 12-21 9z"/><ellipse cx="27" cy="18" rx="4.6" ry="4.1"/></g><path d="M12 9c3-2 8 0 11 6M42 9c-3-2-8 0-11 6" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1" stroke-linecap="round"/></svg>
+        <svg class="ic" viewBox="0 0 48 48"><path d="M24 38s-13-7.6-13-17a7 7 0 0 1 13-3.6A7 7 0 0 1 37 21c0 9.4-13 17-13 17z"/><path d="M38 7v6M35 10h6M9 33v4M7 35h4"/></svg>
+        <b>ทั่วไป</b><small>Everyday</small><span class="meta">3 แบบ<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </div>
+  </main>
+
+  <main class="cats view" id="sub">
+    <button type="button" class="back" id="backS"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>ทุกโอกาส</button>
+    <div class="eyebrow" id="subE"></div>
+    <h1 class="h1s" id="subH"></h1>
+    <p class="lead" id="subL"></p>
+    <div class="grid" id="sub-fest" hidden>
+      <div class="cat soon" style="--i:0;--r:-.9deg" aria-disabled="true"><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+        <svg class="ic" viewBox="0 0 48 48"><path d="M24 24V8M24 24l11-9M24 24l-11-9M24 24l14 3M24 24l-14 3"/><circle cx="24" cy="24" r="2"/><path d="M14 40h20M17 36l-3 4M31 36l3 4"/></svg>
+        <b>ปีใหม่</b><small>New Year</small><span class="meta">เร็วๆ นี้</span></div>
+      <div class="cat soon" style="--i:1;--r:.8deg" aria-disabled="true"><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+        <svg class="ic" viewBox="0 0 48 48"><path d="M24 5v5"/><path d="M17 12h14"/><path d="M17 36h14"/><ellipse cx="24" cy="24" rx="12" ry="12"/><path d="M24 12v24M18 13.6c-3 6-3 14.8 0 20.8M30 13.6c3 6 3 14.8 0 20.8"/><path d="M24 36v6M21 42h6"/></svg>
+        <b>ตรุษจีน</b><small>Chinese New Year</small><span class="meta">เร็วๆ นี้</span></div>
+      <div class="cat soon" style="--i:2;--r:1deg" aria-disabled="true"><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+        <svg class="ic" viewBox="0 0 48 48"><path d="M24 39s-13-7.6-13-17a7 7 0 0 1 13-3.6A7 7 0 0 1 37 22c0 9.4-13 17-13 17z"/><path d="M6 40L42 8M36 8h6v6M6 40l1-5M6 40l5-1"/></svg>
+        <b>วาเลนไทน์</b><small>Valentine</small><span class="meta">เร็วๆ นี้</span></div>
+      <div class="cat soon" style="--i:3;--r:-.7deg" aria-disabled="true"><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+        <svg class="ic" viewBox="0 0 48 48"><path d="M24 6c-6 9-10 14-10 20a10 10 0 0 0 20 0c0-6-4-11-10-20z"/><path d="M19 27a5 5 0 0 0 5 5"/><path d="M38 12c-2 3-3 4.6-3 6.4a3 3 0 0 0 6 0c0-1.8-1-3.4-3-6.4zM10 30c-2 3-3 4.6-3 6.4a3 3 0 0 0 6 0c0-1.8-1-3.4-3-6.4z"/></svg>
+        <b>สงกรานต์</b><small>Songkran</small><span class="meta">เร็วๆ นี้</span></div>
+      <div class="cat soon" style="--i:4;--r:.9deg" aria-disabled="true"><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+        <svg class="ic" viewBox="0 0 48 48"><circle cx="35" cy="11" r="5"/><path d="M8 34h32l-4 6H12z"/><path d="M12 34c2-6 5-9 12-9s10 3 12 9"/><path d="M18 34c1-4 3-6 6-6s5 2 6 6"/><path d="M24 25v-7M22 18h4"/></svg>
+        <b>ลอยกระทง</b><small>Loy Krathong</small><span class="meta">เร็วๆ นี้</span></div>
+      <div class="cat soon" style="--i:5;--r:-1.1deg" aria-disabled="true"><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+        <svg class="ic" viewBox="0 0 48 48"><path d="M24 5l3 5h-6z"/><path d="M24 10l-9 11h5l-8 9h6l-8 9h28l-8-9h6l-8-9h5z"/><path d="M24 39v4"/><circle cx="20" cy="27" r="1"/><circle cx="28" cy="33" r="1"/></svg>
+        <b>คริสต์มาส</b><small>Christmas</small><span class="meta">เร็วๆ นี้</span></div>
+    </div>
+    <div class="grid" id="sub-family" hidden>
+      <div class="cat soon" style="--i:0;--r:-.9deg" aria-disabled="true"><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+        <svg class="ic" viewBox="0 0 48 48"><path d="M24 40s-13-7.6-13-17a7 7 0 0 1 13-3.6A7 7 0 0 1 37 23c0 9.4-13 17-13 17z"/><path d="M20 21l3 4-3 3 3 4"/><path d="M16 10l2 3M32 10l-2 3M24 7v4"/></svg>
+        <b>ขอโทษ</b><small>Sorry</small><span class="meta">เร็วๆ นี้</span></div>
+      <div class="cat soon" style="--i:1;--r:.8deg" aria-disabled="true"><svg class="lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+        <svg class="ic" viewBox="0 0 48 48"><path d="M24 22c-3-7-11-8-11-2 0 4 6 6 11 2z"/><path d="M24 22c3-7 11-8 11-2 0 4-6 6-11 2z"/><path d="M24 22c-6 2-8 9-3 10 3 0 3-6 3-10zM24 22c6 2 8 9 3 10-3 0-3-6-3-10z"/><circle cx="24" cy="22" r="2.4"/><path d="M24 33v9"/></svg>
+        <b>ขอบคุณ</b><small>Thank you</small><span class="meta">เร็วๆ นี้</span></div>
+    </div>
+  </main>
+
+  <main class="cats view" id="gal">
+    <button type="button" class="back" id="backG"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>ทุกโอกาส</button>
+    <div class="eyebrow" id="galE"></div>
+    <h1 class="h1s" id="galH"></h1>
+    <p class="lead" id="galL"></p>
+    <p class="glabel">แตะโทรศัพท์เครื่องที่สนใจ เพื่อลองเล่นตัวอย่างจริง</p>
+    <div class="gphones" id="gphones"></div>
   </main>
 
   <main class="wrap view" id="general">
     <div class="copy">
-      <button type="button" class="back" id="back"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>ทุกโอกาส</button>
+      <button type="button" class="back" id="back"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span id="backT">ดูแบบอื่น</span></button>
       <div class="eyebrow" id="catE">หมวดทั่วไป · 3 แบบ</div>
       <h1 class="h1s" id="catH">ใช้ได้ทุกโอกาส</h1>
       <p class="lead" id="catL">ทุกแบบใส่รูป ข้อความ และเพลงของคุณเองได้ ลองแตะเล่นในจอได้เลย</p>
       <div class="tabs" role="tablist" id="tabs"><span class="ind" id="ind"></span>
-        <button role="tab" data-t="gacha" aria-selected="true">Love Gachapon</button>
-        <button role="tab" data-t="cinema" aria-selected="false">Our Little Theater</button>
-        <button role="tab" data-t="ocean" aria-selected="false">Deep Blue Love</button>
-        <button role="tab" data-t="wish" aria-selected="false">Make a Wish</button>
-        <button role="tab" data-t="orbit" aria-selected="false">Our Orbit</button>
+        <button role="tab" data-t="gacha" aria-selected="true"><span>Love Gachapon</span><small>ตู้กาชาปองความรัก</small></button>
+        <button role="tab" data-t="cinema" aria-selected="false"><span>Our Little Theater</span><small>โรงหนังของเรา</small></button>
+        <button role="tab" data-t="ocean" aria-selected="false"><span>Deep Blue Love</span><small>รักใต้ทะเลลึก</small></button>
+        <button role="tab" data-t="wish" aria-selected="false"><span>Make a Wish</span><small>เค้กวันเกิดอธิษฐาน</small></button>
+        <button role="tab" data-t="orbit" aria-selected="false"><span>Our Orbit</span><small>ดาวโคจรครบรอบ</small></button>
       </div>
     </div>
 
@@ -383,6 +475,7 @@ html.intro .device-toggle,html.intro .snd{opacity:0;pointer-events:none}
     <div class="detail">
       <section class="pane on" data-p="gacha">
         <h2>Love Gachapon <span class="sw"><i style="background:#e23a4c"></i><i style="background:#ff9fb6"></i><i style="background:#ffd77a"></i></span></h2>
+        <p class="thn"><b>ตู้กาชาปองความรัก</b> · ใช้ได้ทุกโอกาส · หมุนตู้ลุ้นแคปซูลข้อความ</p>
         <p>สดใส น่ารักแบบของเล่น มีอะไรให้กดเล่นตลอดทาง</p>
         <ol class="steps">
           <li style="--i:0"><b>01</b>หยอดเหรียญ เพลงของคุณเริ่มเล่น</li>
@@ -398,6 +491,7 @@ html.intro .device-toggle,html.intro .snd{opacity:0;pointer-events:none}
       </section>
       <section class="pane" data-p="cinema">
         <h2>Our Little Theater <span class="sw"><i style="background:#0e1a33"></i><i style="background:#e0b54f"></i><i style="background:#f1ece2"></i></span></h2>
+        <p class="thn"><b>โรงหนังของเรา</b> · ใช้ได้ทุกโอกาส · ดูคลิปความทรงจำของเรา</p>
         <p>น้ำเงินกรมกับทอง น่ารักแบบสมุดสแครปบุ๊ก เหมือนพาแฟนไปดูหนังเรื่องของคุณ</p>
         <ol class="steps">
           <li style="--i:0"><b>01</b>ฉีกตั๋วหนัง เพลงของคุณเริ่มเล่น</li>
@@ -412,6 +506,7 @@ html.intro .device-toggle,html.intro .snd{opacity:0;pointer-events:none}
       </section>
       <section class="pane" data-p="ocean">
         <h2>Deep Blue Love <span class="sw"><i style="background:#01060f"></i><i style="background:#7fe9ff"></i><i style="background:#ffd6e7"></i></span></h2>
+        <p class="thn"><b>รักใต้ทะเลลึก</b> · ใช้ได้ทุกโอกาส · ดำน้ำเจอข้อความและรูป</p>
         <p>ทะเลลึกตอนกลางคืน ฉาก 3D ลากหมุนดูได้รอบตัว มีรหัสลับก่อนเข้า</p>
         <ol class="steps">
           <li style="--i:0"><b>01</b>ขวดจดหมายลอยบนทะเลใต้แสงจันทร์ แตะเพื่อเปิด</li>
@@ -427,6 +522,7 @@ html.intro .device-toggle,html.intro .snd{opacity:0;pointer-events:none}
       </section>
       <section class="pane" data-p="wish">
         <h2>Make a Wish <span class="sw"><i style="background:#5b3a2e"></i><i style="background:#f6b3c3"></i><i style="background:#e8637d"></i></span></h2>
+        <p class="thn"><b>เค้กวันเกิดอธิษฐาน</b> · วันเกิด · แต่งเค้ก เป่าเทียน อธิษฐาน</p>
         <p>ร้านเบเกอรี่น่ารักสีพาสเทล ส่งให้แฟน ครอบครัว หรือเพื่อนก็ได้ คำในเว็บเปลี่ยนตามคนที่เลือก</p>
         <ol class="steps">
           <li style="--i:0"><b>01</b>แตะประตูร้านเบเกอรี่ กระดิ่งดัง เพลงของคุณเริ่มเล่น</li>
@@ -441,6 +537,7 @@ html.intro .device-toggle,html.intro .snd{opacity:0;pointer-events:none}
       </section>
       <section class="pane" data-p="orbit">
         <h2>Our Orbit <span class="sw"><i style="background:#060818"></i><i style="background:#ff9cc8"></i><i style="background:#7ef0ff"></i></span></h2>
+        <p class="thn"><b>ดาวโคจรครบรอบ</b> · วันครบรอบ · นับวันที่เราคบกัน</p>
         <p>ภารกิจอวกาศของสองคน นับวันที่อยู่ด้วยกัน แล้วบินไปลงจอดบนดาวแห่งความทรงจำ 6 ดวง</p>
         <ol class="steps">
           <li style="--i:0"><b>01</b>กดค้างปุ่มปล่อยจรวด นับ 3-2-1 เพลงของคุณเริ่มเล่น</li>
@@ -486,14 +583,17 @@ function fitPhone(){const k=scr.clientWidth/390;fr.style.transform=`scale(${k})`
 /* แท็บ */
 const ind=$('#ind');let curT='gacha';
 function moveInd(){const b=$(`.tabs button[data-t="${curT}"]`);ind.style.width=b.offsetWidth+'px';ind.style.transform=`translateX(${b.offsetLeft}px)`}
+/* เปลี่ยนหน้าในโทรศัพท์โดยไม่เพิ่มประวัติเบราว์เซอร์ (กดย้อนกลับครั้งเดียวก็ออก) */
+function setFr(u){const a=u==='about:blank'?u:new URL(u,location.href).href;try{if(fr.contentWindow&&fr.getAttribute('src')){fr.contentWindow.location.replace(a);return}}catch(e){}fr.src=a}
 function pick(t,first){if(t===curT&&!first)return;curT=t;
   $$('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===t)));moveInd();
   $$('.pane').forEach(p=>p.classList.toggle('on',p.dataset.p===t));
   frameChanged();
-  if(first){fr.src=SRC[t];return}
+  if(first){setFr(SRC[t]);return}
   phone.classList.remove('turn');void phone.offsetWidth;phone.classList.add('turn');
-  fr.classList.add('out');setTimeout(()=>{fr.src=SRC[t];fr.addEventListener('load',()=>fr.classList.remove('out'),{once:true})},280)}
+  fr.classList.add('out');setTimeout(()=>{setFr(SRC[t]);fr.addEventListener('load',()=>fr.classList.remove('out'),{once:true})},280)}
 const tapped=new Set();
+
 $$('.tabs button').forEach(b=>b.addEventListener('click',()=>{tapped.add(b.dataset.t);b.classList.toggle('new',false);pick(b.dataset.t)}));
 
 /* โทรศัพท์เอียงตามเมาส์ (โหมดคอม) */
@@ -505,19 +605,35 @@ show.addEventListener('pointerleave',()=>{phone.style.setProperty('--ry','0deg')
 const CATS={general:{e:'หมวดทั่วไป · 3 แบบ',h:'ใช้ได้ทุกโอกาส',l:'ทุกแบบใส่รูป ข้อความ และเพลงของคุณเองได้ ลองแตะเล่นในจอได้เลย',t:['gacha','cinema','ocean']},
   birthday:{e:'หมวดวันเกิด · 1 แบบ',h:'เค้กวันเกิดให้คนพิเศษ',l:'ส่งให้แฟน ครอบครัว หรือเพื่อนก็ได้ ใส่ชื่อ อายุ รูป และเพลงเอง ลองแตะเล่นในจอได้เลย',t:['wish']},
   anniv:{e:'หมวดครบรอบ · 1 แบบ',h:'ฉลองวันครบรอบของเรา',l:'ใส่ชื่อ วันที่เริ่มคบ รูป และเพลงของคุณเอง ลองแตะเล่นในจอได้เลย',t:['orbit']}};
-const cats=$('#cats'),gen=$('#general');let cur=null,curC=null;
-function route(){const h=location.hash.slice(1),c=CATS[h]?h:null;const nx=c?gen:cats;if(nx===cur&&c===curC)return;
-  const fwd=!!c;if(cur&&cur!==nx)cur.classList.toggle('on',false);nx.classList.add('on');
+const SUBS={fest:{e:'หมวดเทศกาล · 6 เทศกาล',h:'ส่งความรู้สึกในวันเทศกาล',l:'เลือกเทศกาลที่จะให้ ตอนนี้กำลังทำเทมเพลต เร็วๆ นี้'},
+  family:{e:'หมวดครอบครัว · 2 หมวดย่อย',h:'บอกพ่อแม่ในสิ่งที่ไม่กล้าพูด',l:'ขอโทษ หรือขอบคุณ ส่งเป็นเว็บแทนคำพูด ตอนนี้กำลังทำเทมเพลต เร็วๆ นี้'}};
+const cats=$('#cats'),gen=$('#general'),sub=$('#sub');let cur=null,curS=null;
+const TCAT={gacha:'general',cinema:'general',ocean:'general',wish:'birthday',orbit:'anniv'};
+const TNAME={gacha:['Love Gachapon','ตู้กาชาปองความรัก'],cinema:['Our Little Theater','โรงหนังของเรา'],ocean:['Deep Blue Love','รักใต้ทะเลลึก'],wish:['Make a Wish','เค้กวันเกิดอธิษฐาน'],orbit:['Our Orbit','ดาวโคจรครบรอบ']};
+const gal=$('#gal');let curG=null,curD=null;
+function galDraw(c){const C=CATS[c],g=$('#gphones');$('#galE').textContent=C.e;$('#galH').textContent=C.h;$('#galL').textContent=C.l;
+  g.classList.toggle('one',C.t.length<2);
+  g.innerHTML=C.t.map((t,i)=>{const n=NETUS.priceOf?NETUS.priceOf(t,'normal'):0;return `<button type="button" class="gp" data-t="${t}" style="--i:${i}"><span class="ph"><img src="cover/${t}.jpg?v=1288" alt="${TNAME[t][0]}" decoding="async"><span class="tap">แตะดูตัวอย่าง</span></span><b>${TNAME[t][1]}</b><small>${TNAME[t][0]}</small>${n>0?`<span class="pr">เริ่ม ฿${n.toLocaleString('th-TH')}</span>`:''}</button>`}).join('');
+  g.querySelectorAll('.gp').forEach(b=>b.addEventListener('click',()=>{play('soft');buzz(10);history.pushState({in:1},'','#t-'+b.dataset.t);route()}))}
+function route(){const h=location.hash.slice(1),td=h.startsWith('t-')&&TCAT[h.slice(2)]?h.slice(2):null,c=CATS[h]?h:null,sc=SUBS[h]?h:null;
+  const nx=td?gen:c?gal:sc?sub:cats;if(nx===cur&&c===curG&&sc===curS&&td===curD)return;
+  const depth=v=>v===gen?2:v===cats?0:1,fwd=!cur||depth(nx)>=depth(cur);
+  if(cur&&cur!==nx)cur.classList.toggle('on',false);nx.classList.add('on');
   if(cur&&cur!==nx&&nx.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches)nx.animate([{opacity:0,transform:`translateX(${fwd?28:-28}px)`},{opacity:1,transform:'none'}],{duration:520,easing:'cubic-bezier(.22,1,.36,1)'});
+  if(cur===gen&&nx!==gen){setFr('about:blank');curD=null}
   if(cur)scrollTo(0,0);cur=nx;
-  if(!c){$$('.cat.main.open').forEach(x=>x.classList.remove('open'));frameChanged()}
-  if(c&&c!==curC){curC=c;const C=CATS[c];$('#catE').textContent=C.e;$('#catH').textContent=C.h;$('#catL').textContent=C.l;
-    $('#tabs').classList.toggle('t4',C.t.length>3);$$('.tabs button').forEach(b=>{const on=C.t.includes(b.dataset.t);b.hidden=!on;b.classList.toggle('new',on&&b.dataset.t!==C.t[0]&&!tapped.has(b.dataset.t));b.style.setProperty('--d',(C.t.indexOf(b.dataset.t)*.35)+'s')});
-    pick(C.t[0],true)}
-  if(c){fitPhone();moveInd()}
+  if(!c&&!sc&&!td){$$('.cat.main.open').forEach(x=>x.classList.remove('open'));frameChanged()}
+  curS=sc;if(sc){const S=SUBS[sc];$('#subE').textContent=S.e;$('#subH').textContent=S.h;$('#subL').textContent=S.l;$$('#sub .grid').forEach(g=>g.hidden=g.id!=='sub-'+sc)}
+  if(c&&c!==curG)galDraw(c);curG=c;
+  if(td&&td!==curD){const C=CATS[TCAT[td]];$('#catE').textContent=C.e.split(' · ')[0];$('#catH').textContent=TNAME[td][1];$('#catL').textContent='ลองแตะเล่นในจอได้เลย ใส่รูป ข้อความ และเพลงของคุณเองได้';
+    $('#backT').textContent=C.t.length>1?'ดูแบบอื่นในหมวดนี้':'กลับ';$$('.tabs button').forEach(b=>b.hidden=b.dataset.t!==td);pick(td,true)}
+  curD=td;
+  if(td){fitPhone();moveInd()}
   fit()}
 const home=()=>{history.replaceState(null,'',location.pathname+location.search);route()};
-$('#back').addEventListener('click',()=>{if(history.state&&history.state.in){history.back();setTimeout(()=>{if(CATS[location.hash.slice(1)])home()},350)}else home()});
+$('#back').addEventListener('click',()=>{if(history.state&&history.state.in)history.back();else{history.replaceState(null,'','#'+TCAT[curT]);route()}});
+$('#backG').addEventListener('click',()=>{play('back');if(history.state&&history.state.in){history.back();setTimeout(()=>{if(CATS[location.hash.slice(1)])home()},350)}else home()});
+$('#backS').addEventListener('click',()=>{if(history.state&&history.state.in){history.back();setTimeout(()=>{if(SUBS[location.hash.slice(1)])home()},350)}else home()});
 $$('.cat.main').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openCat(a)}));
 addEventListener('popstate',route);addEventListener('hashchange',route);
 
@@ -608,9 +724,21 @@ new ResizeObserver(buildGarland).observe(stage);buildGarland();
 
 /* --- หมวด: กล่องของขวัญเปิด (กระดิ่ง+ประกาย) แล้วค่อยเข้าหน้า / หมวดที่ยังไม่เปิด สั่น+เสียงล็อก --- */
 let opening=false;
-function openCat(a){if(opening)return;opening=true;a.classList.add('open');play('chime');buzz(12);
-  const r=a.getBoundingClientRect();burst(r.left+r.width*.75,r.top+r.height*.15,26,1.3);
-  setTimeout(()=>{history.pushState({in:1},'',a.getAttribute('href'));route();opening=false},RM?0:460)}
+/* เปิดกล่อง: ดึงโบว์ออก → ริบบิ้นหลุด → จอซูมเข้าไปในกล่อง (ซินสั่ง 16 ธ.ค.) */
+function openCat(a){if(opening)return;opening=true;play('chime');buzz(12);
+  const go=()=>{history.pushState({in:1},'',a.getAttribute('href'));route();opening=false};
+  if(RM||!a.animate){a.classList.add('open');setTimeout(go,RM?0:300);return}
+  const bow=a.querySelector('.bow'),rb=a.querySelector('.rb'),r0=a.getBoundingClientRect();
+  bow.animate([{transform:'none'},{transform:'translateY(5px) scale(1.12,.86)',offset:.28},{transform:'translateY(-8px) scale(.96,1.08)',offset:.5},{transform:'translate(30px,-70px) rotate(28deg) scale(1.2)',opacity:0}],{duration:520,easing:'cubic-bezier(.3,.7,.3,1)',fill:'forwards'});
+  setTimeout(()=>{burst(r0.left+r0.width*.8,r0.top+r0.height*.1,26,1.3);rb.animate([{transform:'none',opacity:1},{transform:'translateY(-16px) scaleY(.2)',opacity:0}],{duration:320,easing:'ease-in',fill:'forwards'})},240);
+  setTimeout(()=>{const r=a.getBoundingClientRect(),W=innerWidth,H=innerHeight,cs=getComputedStyle(a);
+    const z=document.createElement('div');z.className='zoomer';z.style.background=cs.backgroundImage+','+cs.backgroundColor;
+    const from=`inset(${r.top}px ${W-r.right}px ${H-r.bottom}px ${r.left}px round 20px)`;
+    z.style.clipPath=from;document.body.appendChild(z);
+    a.animate([{transform:`rotate(${cs.getPropertyValue('--r')||'0deg'})`},{transform:'scale(1.06)'}],{duration:420,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'});
+    z.animate([{clipPath:from},{clipPath:'inset(0px 0px 0px 0px round 0px)'}],{duration:460,easing:'cubic-bezier(.6,0,.2,1)',fill:'forwards'}).onfinish=()=>{
+      go();a.getAnimations().forEach(x=>x.cancel());bow.getAnimations().forEach(x=>x.cancel());rb.getAnimations().forEach(x=>x.cancel());
+      z.animate([{opacity:1},{opacity:0}],{duration:420,easing:'ease-out',fill:'forwards'}).onfinish=()=>z.remove()}},440)}
 $$('.cat.soon').forEach(d=>d.addEventListener('click',()=>{play('tick');buzz([8,40,8]);if(d.animate&&!RM)d.animate([{transform:'rotate(0)'},{transform:'rotate(-3.5deg)'},{transform:'rotate(3deg)'},{transform:'rotate(-2deg)'},{transform:'rotate(1deg)'},{transform:'rotate(0)'}],{duration:460,easing:'ease-out'})}));
 $$('.tabs button').forEach((b,i)=>b.addEventListener('click',()=>play('pluck',i)));
 $('#back').addEventListener('click',()=>play('back'));
