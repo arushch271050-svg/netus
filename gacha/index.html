@@ -313,7 +313,8 @@ if(OCODE){let d=false;try{const N=window.NETUS;const r=await fetch(`${N.url}/res
 /* หน้าตัวอย่าง (ไม่มี ?o และไม่ใช่พรีวิวฟอร์ม): ใช้ออเดอร์ตัวอย่างที่ร้านเลือก (ซินเลือก 14 ธ.ค.) ถ้าโหลดไม่ได้ใช้ตัวอย่างวาดเอง */
 const SAMPLE_CODE='c2fea95145524c81';
 if(!PREVIEW&&!OCODE){try{const N=window.NETUS;const r=await fetch(`${N.url}/rest/v1/rpc/get_order`,{method:'POST',headers:{apikey:N.key,Authorization:'Bearer '+N.key,'Content-Type':'application/json'},body:JSON.stringify({p_code:SAMPLE_CODE})});const j=await r.json();if(Array.isArray(j)&&j[0])applyDraft(j[0].data)}catch(e){}}
-const pub=p=>/^(https?:|data:|blob:)/.test(p)?p:`${window.NETUS.url}/storage/v1/object/public/media/${p}`;
+/* กันโค้ดแฝงในที่อยู่รูป (ตรวจระบบ 16 ธ.ค.): เข้ารหัสตัวอักษรที่หลุดออกจาก src="..." ได้ */
+const pub=p=>(/^(https?:|data:|blob:)/.test(p)?p:`${window.NETUS.url}/storage/v1/object/public/media/${p}`).replace(/["'<>\s`\\]/g,c=>'%'+c.charCodeAt(0).toString(16).padStart(2,'0').toUpperCase());
 /* รูปจำลอง (วาดเอง) */
 const PAL=['#ff9fb6','#8fdcc5','#ffd77a','#c3b1ff','#9fd3ff'];
 const ICON=['M12 21s-7.5-4.6-9.6-9.3C.9 8.3 3 4.5 6.6 4.5c2.2 0 3.6 1.3 5.4 3.3 1.8-2 3.2-3.3 5.4-3.3 3.6 0 5.7 3.8 4.2 7.2C19.5 16.4 12 21 12 21z','M5 9h12v5a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M11 3v3M14 3v3','M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z','M4 8h3l2-3h6l2 3h3v11H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z','M12 3c2 3 2 5 0 8-2-3-2-5 0-8zM12 21v-8M12 13c-3-1-5 0-6 2 3 1 5 0 6-2zM12 15c3-1 5 0 6 2-3 1-5 0-6-2z'];
