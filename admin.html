@@ -101,7 +101,7 @@ input:focus{border-color:rgba(212,42,53,.8)}
 </div>
 <div class="toast" id="toast"></div>
 
-<script src="config.js"></script>
+<script src="config.js?v=1287"></script>
 <script src="lib/supabase.js"></script>
 <script src="lib/qrcode.js"></script>
 <script>
@@ -150,8 +150,8 @@ function render(){
     <div class="acts">${o.status!=='paid'?'<button class="btn gh" data-a="view">ดูงาน</button>':''}${o.status==='pending'?'<button class="btn pri" data-a="ok">อนุมัติ + ออกลิงก์</button><button class="btn gh" data-a="no">ไม่ผ่าน</button>':''}${o.status!=='pending'&&o.status!=='paid'&&!o.hidden?'<button class="btn gh" data-a="back">กลับไปรอตรวจ</button>':''}${o.hidden?'<button class="btn gh" data-a="show">เอากลับมา</button>':(o.status==='approved'?'<button class="btn gh" data-a="hide">ซ่อน</button>':'')}${o.status!=='approved'?'<button class="btn gh del" data-a="del">ลบออเดอร์</button>':''}</div></div>`}).join('');
 }
 
-// แพ็กเกจที่ลูกค้าเลือก + ยอดที่กรอก (ซินสั่ง 16 ธ.ค.) · ยอดไม่ตรงราคาใน config.js ขึ้นสีแดง
-function webPlan(o){if(!o.web)return'';const P=(NETUS.price||{})[o.plan]||0,a=o.amount==null?null:Number(o.amount);
+// แพ็กเกจที่ลูกค้าเลือก + ยอดที่กรอก (ซินสั่ง 16 ธ.ค.) · ยอดไม่ตรงราคาใน config.js (ราคาตามเทมเพลต) ขึ้นสีแดง
+function webPlan(o){if(!o.web)return'';const P=NETUS.priceOf(o.tpl,o.plan),a=o.amount==null?null:Number(o.amount);
   const bad=a!=null&&a!==P;return ` · <b style="color:${bad?'#d42a35':'inherit'}">ลูกค้าเลือก ${o.plan==='premium'?'ถาวร':'30 วัน'}${a!=null?' · โอน '+(a>0?'฿'+a.toLocaleString('th-TH'):'฿000'):''}${bad?' (ไม่ตรงราคา '+(P>0?'฿'+P:'฿000')+')':''}</b>`}
 // ---- การ์ด QR (บังสั่ง 15 ธ.ค.): ร้านบันทึกรูปส่งลูกค้า ลูกค้าส่งให้แฟนสแกน ----
 const QRT={'':{n:'Net1ove',bg:'#0b0b0c',bg2:'#1a0c0e',ink:'#f3efe8',ac:'#d42a35'},

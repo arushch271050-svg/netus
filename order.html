@@ -168,7 +168,7 @@ label.f .amt{display:flex;align-items:center;gap:8px;margin:0}label.f .amt span.
 </div>
 <div class="busy" id="busy"><div id="busyT">กำลังส่ง…</div></div>
 <div class="toast" id="toast"></div>
-<script src="config.js"></script>
+<script src="config.js?v=1287"></script>
 <script src="lib/supabase.js"></script>
 <script src="lib/qrcode.js"></script>
 <script>
@@ -198,7 +198,7 @@ const q=new URLSearchParams(location.search),R=/^[0-9a-f-]{36}$/i;
 /* ===== 1) สั่งซื้อใหม่ ===== */
 if(q.get('tpl')&&T[q.get('tpl')]){
   const tpl=q.get('tpl'),t=T[tpl];$('#buy').hidden=false;$('#bName').textContent=t.n;$('#bSw').innerHTML=t.c.map(c=>`<i style="background:${c}"></i>`).join('');
-  const PR=(NETUS.price||{normal:0,premium:0}),money=v=>v>0?'฿'+Number(v).toLocaleString('th-TH'):'฿000';const amtHint=v=>v>0?'':' (พิมพ์ 000)';
+  const PR={normal:NETUS.priceOf(tpl,'normal'),premium:NETUS.priceOf(tpl,'premium')},money=v=>v>0?'฿'+Number(v).toLocaleString('th-TH'):'฿000';const amtHint=v=>v>0?'':' (พิมพ์ 000)';
   const amtOk=(pl)=>{const P=PR[pl]||0;return P>0?amtOf()===P:$('#amt').value.trim()==='000'};
   document.querySelectorAll('.pp').forEach(e=>e.textContent=money(PR[e.dataset.p]));
   const planOf=()=>{const r=document.querySelector('input[name=plan]:checked');return r?r.value:''};
