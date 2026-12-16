@@ -60,7 +60,7 @@ html.sample .badge{display:block}
 /* เค้ก */
 #cakeBox{position:absolute;left:50%;width:min(80cqw,40cqh,420px);transform:translateX(-50%);top:60cqh;opacity:0;z-index:6;pointer-events:none;transition:top .9s var(--ease),opacity .7s var(--ease),width .9s var(--ease)}
 #cakeBox svg{width:100%;display:block;overflow:visible}
-[data-s="deco"] #cakeBox{top:21cqh;opacity:1}
+[data-s="deco"] #cakeBox{top:19cqh;width:min(90cqw,46cqh,480px);opacity:1}
 [data-s="wish"] #cakeBox{top:21cqh;width:min(80cqw,35cqh,420px);opacity:1}
 #glow{position:absolute;left:50%;top:34cqh;width:120cqmin;height:120cqmin;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,196,110,.55),rgba(255,160,90,.18) 45%,transparent 70%);opacity:0;z-index:5;pointer-events:none;transition:opacity 1s}
 .lit #glow{opacity:1}
@@ -83,6 +83,23 @@ html.sample .badge{display:block}
 .steps{display:flex;gap:6px;justify-content:center;margin-top:10px}
 .steps i{width:22px;height:5px;border-radius:9px;background:rgba(91,58,46,.15);transition:background .3s,width .3s}
 .steps i.on{background:var(--rose);width:34px}
+[data-s="deco"] #cakeBox{pointer-events:auto}
+#cake{touch-action:none;-webkit-user-select:none;user-select:none}
+#cake .it{cursor:grab}
+#candG,#flG,#sprG{pointer-events:none}
+#decoS{font-size:13.5px;min-height:2.6em;margin-top:6px;max-width:24em}
+.opts.many{gap:8px 6px}
+.opts.many .opt{width:48px;height:48px}
+.opts.many .opt svg{width:32px;height:32px}
+.opts.many .opt span{font-size:11px}
+.opt.auto{border-style:dashed;border-color:var(--rose)}
+.drow{display:flex;gap:10px}
+.drow .btn.soft{padding:0 20px}
+.ghost{position:absolute;left:0;top:0;width:44px;height:44px;z-index:9;pointer-events:none;filter:drop-shadow(0 6px 6px rgba(91,58,46,.3))}
+.ghost svg{width:100%;height:100%}
+.ghost.bottle{width:40px;height:44px;transform-origin:50% 50%}
+.sp{animation:spf .32s ease-in backwards}
+@keyframes spf{from{transform:translateY(-14px);opacity:0}}
 
 /* ③ อธิษฐาน */
 #s-wish .top{color:#fff4e8}
@@ -185,8 +202,8 @@ html:not(.preview) .bottom{bottom:calc(max(5cqh,24px) + 60px)}
 
   <!-- ② แต่งเค้ก -->
   <section class="sc" id="s-deco">
-    <div class="top"><div class="eyebrow" id="decoE"></div><h2 class="ttl" id="decoT"></h2><div class="steps"><i></i><i></i><i></i></div></div>
-    <div class="bottom"><div class="optWrap"><div class="opts" id="opts"></div></div><button class="btn" id="decoNext" type="button" disabled>ต่อไป</button></div>
+    <div class="top"><div class="eyebrow" id="decoE"></div><h2 class="ttl" id="decoT"></h2><div class="steps"><i></i><i></i><i></i><i></i><i></i></div><p class="sub" id="decoS"></p></div>
+    <div class="bottom"><div class="optWrap"><div class="opts" id="opts"></div></div><div class="drow"><button class="btn soft" id="decoUndo" type="button" hidden>ย้อน</button><button class="btn" id="decoNext" type="button" disabled>ต่อไป</button></div></div>
   </section>
 
   <!-- ③ อธิษฐาน + เป่าเทียน -->
@@ -306,7 +323,9 @@ const SFX={
   party(){[523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.07,.9,'triangle',.06));noise(0,.35,.18,4000,800,'bandpass')},
   pop(){noise(0,.09,.45,2500,null,'highpass');const o=tone(380,0,.1,'sine',.12);o.frequency.exponentialRampToValueAtTime(120,ac().currentTime+.09)},
   magic(){[784,988,1175,1568].forEach((f,i)=>tone(f,i*.09,1.2,'sine',.06))},
-  paper(){noise(0,.4,.1,2500,900,'bandpass')}};
+  paper(){noise(0,.4,.1,2500,900,'bandpass')},
+  shake(){noise(0,.07,.07,5200,null,'highpass')},
+  drizzle(){noise(0,.3,.05,500,300,'bandpass')}};
 const aud=$('#aud'),ST=DATA.music?DATA.musicStart:0;let muted=false,audUnlocked=false;
 aud.src=DATA.music?srcOf(DATA.music):'../media/song.mp3';
 aud.addEventListener('ended',()=>{aud.currentTime=ST;aud.play().catch(()=>{})});
@@ -374,64 +393,162 @@ $('#shopWrap').addEventListener('click',async()=>{if(shopGo)return;shopGo=true;u
 
 /* ===== เค้ก (SVG) ===== */
 const CREAMS=[{n:'สตรอว์เบอร์รี',c:'#f6b3c3',c2:'#fbd0da',ic:'#fff'},{n:'วานิลลา',c:'#fff1d6',c2:'#fff9ec',ic:'#e8637d'},{n:'มัทฉะ',c:'#c4dfa8',c2:'#daecc6',ic:'#fff'},{n:'ช็อกโกแลต',c:'#8a5a45',c2:'#a06d56',ic:'#ffe9c9'},{n:'บลูเบอร์รี',c:'#c3cdf3',c2:'#d9dff9',ic:'#fff'}];
-const TOPS=[{k:'straw',n:'สตรอว์เบอร์รี'},{k:'cherry',n:'เชอร์รี'},{k:'sprk',n:'เม็ดสี'},{k:'choc',n:'ช็อกโกแลต'}];
-const edge=(x,cy)=>cy+26*Math.sqrt(Math.max(0,1-((x-120)/90)**2));
+const NS='http://www.w3.org/2000/svg';
 const item={straw:(x,y)=>`<g transform="translate(${x} ${y})"><path d="M0 10 C-10 4 -9 -7 0 -5 C9 -7 10 4 0 10Z" fill="#e8445e"/><path d="M-6 -5 L-2 -6 L0 -10 L2 -6 L6 -5 L2 -3 L0 -5 L-2 -3Z" fill="#5fae6b"/><circle cx="-3" cy="0" r=".9" fill="#ffe08a"/><circle cx="3" cy="1" r=".9" fill="#ffe08a"/><circle cx="0" cy="5" r=".9" fill="#ffe08a"/></g>`,
   cherry:(x,y)=>`<g transform="translate(${x} ${y})"><path d="M0 -4 C1 -12 5 -16 9 -18" stroke="#5fae6b" stroke-width="1.6" fill="none"/><circle r="7" fill="#d7263d"/><circle cx="-2.5" cy="-2.5" r="2" fill="#fff" opacity=".55"/></g>`,
-  choc:(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-7" y="-5" width="14" height="10" rx="1.5" fill="#5b3a2e"/><rect x="-5" y="-3" width="10" height="2" fill="#7a4b3a"/></g>`,
+  choc:(x,y,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-7" y="-5" width="14" height="10" rx="1.5" fill="#5b3a2e"/><rect x="-5" y="-3" width="10" height="2" fill="#7a4b3a"/></g>`,
+  mac:(x,y)=>`<g transform="translate(${x} ${y})"><ellipse cy="3.5" rx="9" ry="4" fill="#b9c6f2"/><rect x="-8.5" y="-1.2" width="17" height="3.4" rx="1.6" fill="#fff6e8"/><ellipse cy="-3" rx="9" ry="4.6" fill="#c3cdf3"/><ellipse cx="-3" cy="-4.4" rx="3" ry="1.2" fill="#fff" opacity=".5"/></g>`,
+  hrt:(x,y)=>`<g transform="translate(${x} ${y})"><path d="M0 7 C-11 -1 -8 -10 0 -5 C8 -10 11 -1 0 7Z" fill="#e8637d"/><path d="M-4.5 -5 C-6.5 -4 -6.5 -1.5 -5 0" stroke="#fff" stroke-width="1.3" fill="none" opacity=".6" stroke-linecap="round"/></g>`,
   sprk:(x,y,r,c)=>`<rect x="${x-3}" y="${y-1.2}" width="6" height="2.4" rx="1.2" fill="${c}" transform="rotate(${r} ${x} ${y})"/>`};
 const AGE=DATA.age&&/^\d{1,3}$/.test(DATA.age)?DATA.age:'';
-const candX=AGE?[...AGE].map((_,i,a)=>120-(a.length*36)/2+18+i*36):[98,120,142];
-(function drawCake(){
-  let drip=`M30 110 A90 26 0 0 1 210 110`;let k=0;for(let x=210;x>30;x-=15){const xb=Math.max(30,x-15),len=[16,8,24,10,30,12,20,8,26,14,18,10][k++%12];drip+=` C${x-1} ${edge(x,110)+len} ${xb+1} ${edge(xb,110)+len} ${xb} ${edge(xb,110)}`}drip+='Z';
-  let pipeB='',pipeT='';for(let x=36;x<=204;x+=12){pipeB+=`<circle cx="${x}" cy="${edge(x,204)-2}" r="7"/>`;pipeT+=`<circle cx="${x}" cy="${edge(x,110)-1}" r="4.6"/>`}
-  const cand=AGE?[...AGE].map((d,i)=>{const x=candX[i];return`<g class="cdl" data-i="${i}"><text x="${x}" y="120" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="60" fill="${['#f6b3c3','#bfe5d2','#ffe3a3'][i%3]}" stroke="#fff" stroke-width="5" paint-order="stroke" style="filter:drop-shadow(0 2px 1px rgba(91,58,46,.25))">${d}</text><path d="M${x} 77 v-7" stroke="#5b3a2e" stroke-width="1.6"/></g>`}).join('')
-    :candX.map((x,i)=>`<g class="cdl" data-i="${i}"><rect x="${x-4}" y="70" width="8" height="44" rx="2" fill="url(#stripe)"/><path d="M${x} 70 v-6" stroke="#5b3a2e" stroke-width="1.6"/></g>`).join('');
-  const fy=AGE?70:64;
-  const flames=candX.map((x,i)=>`<g transform="translate(${x} ${fy})"><g class="fl" data-i="${i}"><circle cy="-12" r="18" fill="url(#fglow)"/><g class="core" style="animation-duration:${(.12+i*.03).toFixed(2)}s"><path d="M0 -26 C8 -15 8 -3 0 0 C-8 -3 -8 -15 0 -26Z" fill="#ffad42"/><path d="M0 -17 C4 -11 4 -3 0 -1 C-4 -3 -4 -11 0 -17Z" fill="#fff6c8"/></g></g></g>`).join('');
-  $('#cakeBox').innerHTML=`<svg viewBox="0 0 240 270" id="cake">
+/* ทรงเค้ก: แต่ละชั้น = หน้าบน (จุดรอบขอบ) + ความสูงด้านข้าง */
+const ell=(cx,cy,rx,ry)=>Array.from({length:240},(_,i)=>{const a=i/240*Math.PI*2;return[cx+Math.cos(a)*rx,cy+Math.sin(a)*ry]});
+const heartPts=(cx,cy,sx,sy)=>Array.from({length:480},(_,i)=>{const t=i/480*Math.PI*2;return[cx+16*Math.sin(t)**3*sx,cy-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*sy]});
+const SHAPES=[
+  {k:'round',n:'กลม',T:[{f:ell(120,110,90,26),h:94}]},
+  {k:'heart',n:'หัวใจ',T:[{f:heartPts(120,104,5.7,2),h:88}],name:'top'},
+  {k:'two',n:'2 ชั้น',T:[{f:ell(120,150,92,24),h:58},{f:ell(120,96,60,17),h:54}]},
+  {k:'three',n:'3 ชั้น',T:[{f:ell(120,170,94,24),h:42},{f:ell(120,126,68,18),h:44},{f:ell(120,86,44,12),h:40}]}];
+function prep(sh){sh.T.forEach(t=>{const xs=t.f.map(p=>p[0]),x0=Math.floor(Math.min(...xs)),x1=Math.ceil(Math.max(...xs)),lo={},hi={};
+  const n=t.f.length;for(let i=0;i<n;i++){const a=t.f[i],b=t.f[(i+1)%n];for(let s=0;s<=6;s++){const x=a[0]+(b[0]-a[0])*s/6,y=a[1]+(b[1]-a[1])*s/6,c=Math.round(x);if(!(c in lo)||y<lo[c])lo[c]=y;if(!(c in hi)||y>hi[c])hi[c]=y}}
+  t.x0=x0;t.x1=x1;t.lo=lo;t.hi=hi;const cs=Object.keys(lo).map(Number).sort((a,b)=>a-b);
+  t.face='M'+t.f.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z';
+  t.sil='M'+cs.map(c=>c+' '+lo[c].toFixed(1)).join('L')+'L'+cs.slice().reverse().map(c=>c+' '+(hi[c]+t.h).toFixed(1)).join('L')+'Z';
+  t.cy=(Math.min(...t.f.map(p=>p[1]))+Math.max(...t.f.map(p=>p[1])))/2;t.rx=(x1-x0)/2})}
+SHAPES.forEach(prep);
+let SH=SHAPES[0],candX=[],FY=64;
+const rng=(t,x)=>{const c=Math.round(x);return c in t.lo?[t.lo[c],t.hi[c]]:null};
+/* ชั้นที่มองเห็นที่จุดนี้ (ชั้นบนบังชั้นล่าง) */
+function hit(x,y){for(let i=SH.T.length-1;i>=0;i--){const t=SH.T[i],r=rng(t,x);if(r&&y>=r[0]&&y<=r[1]+t.h)return{i,t,face:y<=r[1],r}}return null}
+function cakeBody(){let s='';SH.T.forEach((t,i)=>{s+=`<path d="${t.sil}" fill="#f2cf98"/><path d="${t.face}" fill="#f6dcaa"/>
+  <g clip-path="url(#fc)"><path d="${t.sil}" style="fill:var(--cr,#fff)"/><path d="${t.sil}" fill="url(#shade)"/><path d="${t.face}" style="fill:var(--cr2,#fff)"/><path d="${t.face}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.2"/></g>`});
+  $('#body').innerHTML=s;$('#cclip').innerHTML=SH.T.map(t=>`<path d="${t.sil}"/>`).join('');
+  const nm=$('#nameGuide'),b=SH.T[0];if(SH.name==='top'){nm.setAttribute('y',(b.cy+16).toFixed(0))}else{nm.setAttribute('y',(b.cy+(b.hi[120]-b.cy)+b.h*.58).toFixed(0))}
+  $('#nameT').setAttribute('y',nm.getAttribute('y'));buildCandles()}
+function buildCandles(){const t=SH.T[SH.T.length-1],y0=SH.name==='top'?t.cy-20:t.cy,n=AGE?AGE.length:3;
+  if(AGE){const sp=Math.min(36,t.rx*1.7/n),k=sp/36;candX=[...AGE].map((_,i)=>120-(n*sp)/2+sp/2+i*sp);const top=y0+10-43*k;FY=top-7;
+    $('#candG').innerHTML=[...AGE].map((d,i)=>{const x=candX[i];return`<g class="cdl" data-i="${i}"><text x="${x}" y="${y0+10}" text-anchor="middle" font-family="Fredoka" font-weight="600" font-size="${(60*k).toFixed(1)}" fill="${['#f6b3c3','#bfe5d2','#ffe3a3'][i%3]}" stroke="#fff" stroke-width="5" paint-order="stroke" style="filter:drop-shadow(0 2px 1px rgba(91,58,46,.25))">${d}</text><path d="M${x} ${top} v-7" stroke="#5b3a2e" stroke-width="1.6"/></g>`}).join('')}
+  else{const sp=Math.min(22,t.rx*.5);candX=[120-sp,120,120+sp];FY=y0-46;$('#candG').innerHTML=candX.map((x,i)=>`<g class="cdl" data-i="${i}"><rect x="${x-4}" y="${y0-40}" width="8" height="44" rx="2" fill="url(#stripe)"/><path d="M${x} ${y0-40} v-6" stroke="#5b3a2e" stroke-width="1.6"/></g>`).join('')}
+  $('#flG').innerHTML=candX.map((x,i)=>`<g transform="translate(${x} ${FY})"><g class="fl" data-i="${i}"><circle cy="-12" r="18" fill="url(#fglow)"/><g class="core" style="animation-duration:${(.12+i*.03).toFixed(2)}s"><path d="M0 -26 C8 -15 8 -3 0 0 C-8 -3 -8 -15 0 -26Z" fill="#ffad42"/><path d="M0 -17 C4 -11 4 -3 0 -1 C-4 -3 -4 -11 0 -17Z" fill="#fff6c8"/></g></g></g>`).join('');
+  $$('.cdl').forEach(c=>c.style.opacity=0)}
+$('#cakeBox').innerHTML=`<svg viewBox="0 0 240 270" id="cake">
   <defs><linearGradient id="shade" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".14"/><stop offset=".35" stop-color="#fff" stop-opacity=".18"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
   <pattern id="stripe" width="8" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><rect width="8" height="10" fill="#fff"/><rect width="8" height="5" fill="#f6b3c3"/></pattern>
   <radialGradient id="fglow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
-  <clipPath id="fc"><rect id="fcr" x="0" y="60" width="240" height="0"/></clipPath><clipPath id="nc"><rect id="ncr" x="20" y="150" width="0" height="70"/></clipPath></defs>
+  <clipPath id="fc"><rect id="fcr" x="0" y="30" width="240" height="0"/></clipPath><clipPath id="nc"><rect id="ncr" x="0" y="0" width="0" height="270"/></clipPath><clipPath id="cclip"></clipPath></defs>
   <ellipse cx="120" cy="240" rx="114" ry="20" fill="rgba(91,58,46,.14)"/><ellipse cx="120" cy="234" rx="112" ry="22" fill="#fff" stroke="rgba(91,58,46,.12)"/><ellipse cx="120" cy="231" rx="96" ry="16" fill="#fbf4ee"/>
-  <path d="M30 110 V204 A90 26 0 0 0 210 204 V110 Z" fill="#f2cf98"/>
-  <path d="M30 140 A90 26 0 0 0 210 140 v8 A90 26 0 0 1 30 148Z M30 175 A90 26 0 0 0 210 175 v8 A90 26 0 0 1 30 183Z" fill="#fff4dc"/>
-  <ellipse cx="120" cy="110" rx="90" ry="26" fill="#f6dcaa"/>
-  <g clip-path="url(#fc)"><path d="M30 110 V204 A90 26 0 0 0 210 204 V110 Z" style="fill:var(--cr,#fff)"/><path d="M30 110 V204 A90 26 0 0 0 210 204 V110 Z" fill="url(#shade)"/>
-    <path d="${drip}" style="fill:var(--cr2,#fff)"/><g style="fill:var(--cr2,#fff)">${pipeB}${pipeT}</g><g fill="url(#shade)" opacity=".6">${pipeB}</g></g>
-  <g clip-path="url(#nc)"><text id="nameT" x="120" y="196" text-anchor="middle" font-family="Mali" font-weight="600" font-size="26" style="fill:var(--ic,#e8637d)" stroke="rgba(91,58,46,.28)" stroke-width="2.4" paint-order="stroke">${esc(DATA.to)}</text></g>
-  <g id="topG"></g><g id="candG">${cand}</g><g id="flG">${flames}</g></svg>`})();
-const cakeSvg=$('#cake');
+  <g id="body"></g>
+  <g id="sauceG" clip-path="url(#cclip)"></g><g id="pipeG"></g><g id="sprG"></g><g id="topG"></g>
+  <text id="nameGuide" x="120" y="196" text-anchor="middle" font-family="Mali" font-weight="600" font-size="26" fill="none" stroke="rgba(91,58,46,.32)" stroke-width="1" stroke-dasharray="2 2.5" opacity="0" pointer-events="none">${esc(DATA.to)}</text>
+  <g id="writeG" clip-path="url(#cclip)"><g clip-path="url(#nc)"><text id="nameT" x="120" y="196" text-anchor="middle" font-family="Mali" font-weight="600" font-size="26" stroke="rgba(91,58,46,.28)" stroke-width="2.4" paint-order="stroke" opacity="0"></text></g></g>
+  <g id="candG"></g><g id="flG"></g></svg>`;
+const cakeSvg=$('#cake');cakeBody();
 function setCream(i){const c=CREAMS[i];cakeSvg.style.setProperty('--cr',c.c);cakeSvg.style.setProperty('--cr2',c.c2);cakeSvg.style.setProperty('--ic',c.ic)}
 function animAttr(el,attr,from,to,dur){return new Promise(res=>{const t0=performance.now();(function f(){const k=Math.min(1,(performance.now()-t0)/(RM?1:dur)),e=1-Math.pow(1-k,3);el.setAttribute(attr,from+(to-from)*e);k<1?requestAnimationFrame(f):res()})()})}
-function setTop(k){const g=$('#topG');let s='';
-  if(k==='sprk'){const cs=['#e8637d','#ffe3a3','#bfe5d2','#c3cdf3','#fff','#f6b3c3'];for(let i=0;i<70;i++){const a=Math.random()*Math.PI*2,r=Math.sqrt(Math.random());const x=120+Math.cos(a)*80*r,y=110+Math.sin(a)*21*r;s+=item.sprk(x,y,Math.random()*180,cs[i%cs.length])}}
-  else{const pts=[];for(let i=0;i<9;i++){const a=i/9*Math.PI*2+.3;pts.push([120+Math.cos(a)*66,108+Math.sin(a)*16])}if(k!=='cherry')pts.push([120,106]);pts.sort((a,b)=>a[1]-b[1]);s=pts.map(([x,y],i)=>`<g class="it" style="--i:${i}">${item[k](x,y,(i*37)%60-30)}</g>`).join('')}
-  g.innerHTML=s;if(!RM)$$('#topG .it, #topG rect').forEach((e,i)=>e.animate([{transform:'translateY(-60px)',opacity:0},{transform:'translateY(3px)',opacity:1,offset:.75},{transform:'none',opacity:1}],{duration:520,delay:k==='sprk'?Math.random()*400:i*55,easing:'cubic-bezier(.3,.7,.4,1)',fill:'backwards'}))}
+const mk=(tag,at,par)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(par)par.appendChild(e);return e};
 
 /* ===== ② แต่งเค้ก ===== */
-const ICT={straw:'<svg viewBox="-12 -14 24 26">'+item.straw(0,0)+'</svg>',cherry:'<svg viewBox="-12 -20 26 30">'+item.cherry(0,0)+'</svg>',choc:'<svg viewBox="-12 -10 24 20">'+item.choc(0,0,-12)+'</svg>',
-  sprk:'<svg viewBox="-12 -12 24 24">'+[[-5,-4,20,'#e8637d'],[4,-5,-30,'#ffe3a3'],[-4,5,70,'#bfe5d2'],[5,4,10,'#c3cdf3'],[0,0,-60,'#fff']].map(a=>item.sprk(...a)).join('')+'</svg>'};
-let step=0,pick=-1;
-function decoStep(n){step=n;pick=-1;$$('.steps i').forEach((e,i)=>e.classList.toggle('on',i===n));const nx=$('#decoNext');nx.disabled=true;nx.textContent='ต่อไป';
-  $('#decoE').textContent=`${W.deco} · ขั้นที่ ${n+1}/3`;
-  if(n===0){$('#decoT').textContent='เลือกครีมเค้ก';$('#opts').innerHTML=CREAMS.map((c,i)=>`<button class="opt" type="button" data-i="${i}" style="--c:${c.c}" aria-pressed="false"><span>${c.n}</span></button>`).join('')}
-  if(n===1){$('#decoT').textContent='เลือกท็อปปิ้ง';$('#opts').innerHTML=TOPS.map((t,i)=>`<button class="opt" type="button" data-i="${i}" style="--c:#fff" aria-pressed="false">${ICT[t.k]}<span>${t.n}</span></button>`).join('')}
-  if(n===2){$('#decoT').textContent=AGE?'เขียนชื่อ ปักเทียนอายุ '+AGE:'เขียนชื่อ ปักเทียน';$('#opts').innerHTML='';writeName()}
+const BAGS=[{k:'p0',n:'ครีมขาว',c:'#fffaf3',t:'pipe'},{k:'p1',n:'ครีมชมพู',c:'#f49ab0',t:'pipe'},{k:'p2',n:'ครีมช็อก',c:'#7a4b3a',t:'pipe'},{k:'s0',n:'ซอสช็อก',c:'#4a2618',t:'sauce'},{k:'s1',n:'ซอสแดง',c:'#d42e55',t:'sauce'}];
+const TOPS=[{k:'straw',n:'สตรอว์'},{k:'cherry',n:'เชอร์รี'},{k:'mac',n:'มาการง'},{k:'hrt',n:'หัวใจ'},{k:'sprk',n:'เม็ดสี',t:'shake'},{k:'pearl',n:'มุก',t:'shake'}];
+const INKS=[{n:'ขาว',c:'#fffaf3'},{n:'ชมพู',c:'#e8637d'},{n:'ช็อก',c:'#5b3a2e'}];
+const SPC=['#e8637d','#ffe3a3','#bfe5d2','#c3cdf3','#fff','#f6b3c3'];
+const ic=(vb,s)=>`<svg viewBox="${vb}">${s}</svg>`;
+const ICB={pipe:c=>ic('-12 -13 24 26',`<path d="M-8 -9 L8 -9 L1.6 7 L-1.6 7Z" fill="${c}" stroke="rgba(91,58,46,.35)" stroke-width=".8"/><path d="M-1.6 7 L1.6 7 L.9 11 L-.9 11Z" fill="#c9ced6"/><path d="M-9 -9 h18" stroke="rgba(91,58,46,.45)" stroke-width="2" stroke-linecap="round"/>`),
+  sauce:c=>ic('-12 -13 24 26',`<rect x="-5.5" y="-4" width="11" height="15" rx="3" fill="${c}"/><path d="M-3 -4 v-3 h6 v3Z" fill="${c}"/><path d="M-1.2 -7 v-4 h2.4 v4Z" fill="#efe2d2"/><rect x="-3.5" y="0" width="2" height="8" rx="1" fill="#fff" opacity=".35"/>`),
+  shake:k=>ic('-12 -13 24 26',`<path d="M-6 -5 h12 v13 a3 3 0 0 1 -3 3 h-6 a3 3 0 0 1 -3 -3Z" fill="rgba(255,255,255,.7)" stroke="rgba(91,58,46,.35)" stroke-width=".8"/><rect x="-6.5" y="-9" width="13" height="4" rx="1.5" fill="#e8637d"/>`+(k==='pearl'?[[-3,1],[2,3],[-1,6],[3,8],[-3.5,8.5],[0,-1]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="1.5" fill="${i%2?'#fff':'#f1d28a'}" stroke="rgba(91,58,46,.2)" stroke-width=".3"/>`).join(''):[[-3,1,30],[2,3,-40],[-1,6,70],[3,8,10],[-3,8.5,-20],[1,-1,50]].map(([x,y,r],i)=>item.sprk(x,y,r,SPC[i%5])).join('')))};
+const ICT={straw:ic('-12 -14 24 26',item.straw(0,0)),cherry:ic('-12 -20 26 30',item.cherry(0,0)),choc:ic('-12 -10 24 20',item.choc(0,0,-12)),mac:ic('-12 -10 24 20',item.mac(0,0)),hrt:ic('-12 -11 24 22',item.hrt(0,0))};
+const shapeIc=sh=>`<svg viewBox="20 40 200 210">${sh.T.map(t=>`<path d="${t.sil}" fill="#f2cf98"/><path d="${t.face}" fill="#f6dcaa"/>`).join('')}</svg>`;
+let step=0,pick=-1,creamI=1,tool=null,ink=INKS[0].c,candDone=false,creamShown=false;const UNDO=[];
+const STEPS=[['เลือกทรงเค้ก','แตะเลือกทรงที่ชอบ'],['เลือกสีครีม','แตะสี ราดครีมทั้งก้อน'],['บีบครีม ราดซอส','เลือกถุงครีมหรือซอส แล้วลากนิ้วบนเค้ก · ราดซอสผ่านขอบให้ไหลเยิ้ม'],['วางท็อปปิ้ง โรยเม็ดสี','ลากของไปวางบนเค้ก ย้ายได้ · เลือกขวดแล้วเขย่าไปมาบนเค้ก'],['เขียนชื่อด้วยไอซิ่ง','ลากนิ้วเขียนบนเค้ก เขียนตามรอยจางๆ ก็ได้']];
+const opt=(i,inner,lab,c='#fff',extra='')=>`<button class="opt" type="button" data-i="${i}" style="--c:${c}" aria-pressed="false"${extra}>${inner}<span>${lab}</span></button>`;
+function decoStep(n){step=n;pick=-1;tool=null;$$('.steps i').forEach((e,i)=>e.classList.toggle('on',i===n));const nx=$('#decoNext');nx.textContent='ต่อไป';nx.disabled=n<2;
+  $('#decoE').textContent=`${W.deco} · ขั้นที่ ${n+1}/5`;$('#decoT').textContent=STEPS[n][0];$('#decoS').textContent=STEPS[n][1];
+  const o=$('#opts');o.classList.toggle('many',n>=2);$('#decoUndo').hidden=n<2;updUndo();
+  if(n===0)o.innerHTML=SHAPES.map((s,i)=>opt(i,shapeIc(s),s.n,'#fff8ef')).join('');
+  if(n===1)o.innerHTML=CREAMS.map((c,i)=>opt(i,'',c.n,c.c)).join('');
+  if(n===2)o.innerHTML=BAGS.map((b,i)=>opt(i,ICB[b.t](b.c),b.n)).join('');
+  if(n===3)o.innerHTML=TOPS.map((t,i)=>opt(i,t.t?ICB.shake(t.k):ICT[t.k],t.n)).join('');
+  if(n===4){o.innerHTML=INKS.map((t,i)=>opt(i,ICB.pipe(t.c),t.n)).join('')+`<button class="opt auto" type="button" data-auto="1" style="--c:#fff"><svg viewBox="0 0 24 24"><path d="M4 18 C8 10 10 16 13 9 C15 5 18 8 20 6" fill="none" stroke="#e8637d" stroke-width="1.8" stroke-linecap="round"/><path d="M17 14 l1 2.2 2.2 1 -2.2 1 -1 2.2 -1 -2.2 -2.2 -1 2.2 -1Z" fill="#f1c45e"/></svg><span>เขียนให้</span></button>`;
+    $('#nameGuide').style.transition='opacity .6s';$('#nameGuide').setAttribute('opacity','1');selTool(CREAMS[creamI].ic==='#e8637d'?1:0)}
+  if(n>=2&&n<4)selTool(0);
   if(!RM)$$('#opts .opt').forEach((o,i)=>o.animate([{transform:'scale(.4)',opacity:0},{transform:'none',opacity:1}],{duration:420,delay:i*50,easing:'cubic-bezier(.3,1.5,.5,1)',fill:'backwards'}))}
-let creamShown=false;
-$('#opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const i=+b.dataset.i;$$('#opts .opt').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));SFX.tap();vib(8);pick=i;$('#decoNext').disabled=false;
-  if(step===0){setCream(i);if(!creamShown){creamShown=true;SFX.pour();animAttr($('#fcr'),'height',0,190,800)}}
-  if(step===1){setTop(TOPS[i].k);SFX.drop(i)}});
-async function writeName(){const t=$('#nameT');try{await document.fonts.ready}catch(e){}
-  const L=t.getComputedTextLength();if(L>156)t.setAttribute('font-size',Math.max(13,26*156/L).toFixed(1));
-  await wait(350);SFX.pipe();const iv=setInterval(()=>SFX.pipe(),300);await animAttr($('#ncr'),'width',0,200,1300);clearInterval(iv);
+function selTool(i){pick=i;const b=$$('#opts .opt')[i];$$('#opts .opt').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));
+  if(step===2)tool=BAGS[i];if(step===3)tool=TOPS[i];if(step===4){tool={t:'write'};ink=INKS[i].c}}
+$('#opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;if(b.dataset.auto){autoName();return}const i=+b.dataset.i;if(b.dataset.drag){delete b.dataset.drag;return}
+  SFX.tap();vib(8);
+  if(step===0){selTool(i);SH=SHAPES[i];cakeBody();SFX.drop(i);if(!RM)$('#body').animate([{transform:'translateY(-14px) scale(1.03,.94)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.3,1.6,.5,1)'});$('#decoNext').disabled=false;return}
+  if(step===1){selTool(i);setCream(i);creamI=i;$('#decoNext').disabled=false;if(!creamShown){creamShown=true;SFX.pour();animAttr($('#fcr'),'height',0,215,800)}else SFX.drop(i);return}
+  selTool(i)});
+function updUndo(){$('#decoUndo').disabled=!UNDO.some(e=>e.isConnected)}
+$('#decoUndo').addEventListener('click',()=>{let e;while((e=UNDO.pop())&&!e.isConnected);if(!e)return updUndo();SFX.tap();
+  if(RM)e.remove();else{e.style.transition='opacity .25s';e.style.opacity=0;setTimeout(()=>e.remove(),260)}setTimeout(updUndo,280)});
+/* พิกัดนิ้ว → พิกัดในรูปเค้ก */
+function svgPt(e){const m=cakeSvg.getScreenCTM();if(!m)return{x:0,y:0};const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());return{x:p.x,y:p.y}}
+function stPt(e){const r=stage.getBoundingClientRect(),k=r.width/stage.offsetWidth||1;return{x:(e.clientX-r.left)/k,y:(e.clientY-r.top)/k}}
+let thr=0;const tick=(fn,ms)=>{const n=performance.now();if(n-thr>ms){thr=n;fn()}};
+/* บีบครีม */
+function rosette(g,x,y,c){const r=(Math.random()*360)|0;mk('g',{transform:`translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r})`},g).innerHTML=`<circle r="5" fill="${c}"/><path d="M-3.4 -.6 Q0 -4.4 3.4 -.6 M-2.6 2.4 Q0 -.6 2.6 2.4" fill="none" stroke="rgba(91,58,46,.16)" stroke-width=".9"/><circle cx="-1.6" cy="-2" r="1.3" fill="#fff" opacity=".45"/>`}
+/* ซอส + หยดไหล */
+let drips=[];
+function drip(x,y0,t,c,g){if(drips.some(d=>d.t===t&&Math.abs(d.x-x)<7))return;const r=rng(t,x);if(!r)return;const room=r[1]+t.h-y0,len=room*(.25+Math.random()*.4);drips.push({x,t});
+  const w=4.2+Math.random()*1.6,ln=mk('line',{x1:x,y1:y0,x2:x,y2:y0,stroke:c,'stroke-width':w,'stroke-linecap':'round'},g),bl=mk('circle',{cx:x,cy:y0,r:w*.62,fill:c},g),hl=mk('line',{x1:x-w*.18,y1:y0+1,x2:x-w*.18,y2:y0+1,stroke:'#fff','stroke-opacity':.28,'stroke-width':1,'stroke-linecap':'round'},g);
+  const t0=performance.now(),D=RM?1:900+Math.random()*900;(function f(){const k=Math.min(1,(performance.now()-t0)/D),e=1-Math.pow(1-k,2.2),y=y0+len*e;ln.setAttribute('y2',y);bl.setAttribute('cy',y);hl.setAttribute('y2',Math.max(y0+1,y-3));if(k<1)requestAnimationFrame(f)})()}
+/* โรยเม็ดสี */
+let nSpr=0,nRos=0;
+function sprinkle(x,y,k){if(nSpr>1400)return;const a=Math.random()*Math.PI*2,d=Math.random()*13,px=x+Math.cos(a)*d,py=y+Math.sin(a)*d*.6;if(!hit(px,py))return;nSpr++;
+  const g=mk('g',{class:'sp'},cur);g.innerHTML=k==='pearl'?`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${(1.3+Math.random()*.8).toFixed(1)}" fill="${Math.random()<.5?'#fff':'#f1d28a'}" stroke="rgba(91,58,46,.22)" stroke-width=".35"/>`:item.sprk(px,py,(Math.random()*180)|0,SPC[Math.random()*SPC.length|0])}
+/* ท็อปปิ้ง */
+function placeTop(k,x,y,drop){const o=mk('g',{class:'it',transform:`translate(${x.toFixed(1)} ${y.toFixed(1)})`,'data-k':k},$('#topG')),inn=mk('g',{},o);inn.innerHTML=item[k](0,0,(Math.random()*50-25)|0);
+  if(drop&&!RM)inn.animate([{transform:'translateY(-40px)',opacity:0},{transform:'translateY(2px)',opacity:1,offset:.75},{transform:'none'}],{duration:380,easing:'cubic-bezier(.3,.7,.4,1)'});UNDO.push(o);updUndo();return o}
+const moveTop=(o,x,y)=>o.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+function dropTop(o,p){if(hit(p.x,p.y)){SFX.drop(2);vib(6);const i=o.firstChild;if(!RM)i.animate([{transform:'translateY(-5px)'},{transform:'none'}],{duration:200});return}
+  SFX.tap();if(RM){o.remove();updUndo();return}const i=o.firstChild;i.animate([{transform:'none',opacity:1},{transform:'translateY(60px)',opacity:0}],{duration:380,easing:'ease-in',fill:'forwards'}).onfinish=()=>{o.remove();updUndo()}}
+/* ลากจากปุ่มท็อปปิ้งไปวางบนเค้ก */
+let ghost=null;
+$('#opts').addEventListener('pointerdown',e=>{const b=e.target.closest('.opt');if(!b||step!==3)return;const t=TOPS[+b.dataset.i];if(!t||t.t)return;
+  const s0=stPt(e);let moved=false;try{b.setPointerCapture(e.pointerId)}catch(x){}
+  const mv=ev=>{const s=stPt(ev);if(!moved&&Math.hypot(s.x-s0.x,s.y-s0.y)<8)return;if(!moved){moved=true;selTool(+b.dataset.i);ghost=document.createElement('div');ghost.className='ghost';ghost.innerHTML=ICT[t.k];stage.appendChild(ghost)}
+    ghost.style.transform=`translate(${s.x-22}px,${s.y-44}px)`};
+  const up=ev=>{b.removeEventListener('pointermove',mv);b.removeEventListener('pointerup',up);b.removeEventListener('pointercancel',up);if(!moved)return;b.dataset.drag=1;setTimeout(()=>delete b.dataset.drag,50);
+    const g=ghost;ghost=null;g.remove();const r=stage.getBoundingClientRect(),k=r.width/stage.offsetWidth||1,p=svgPt({clientX:ev.clientX,clientY:ev.clientY-22*k});if(ev.type==='pointerup'&&hit(p.x,p.y)){placeTop(t.k,p.x,p.y,true);SFX.drop(3);vib(8)}};
+  b.addEventListener('pointermove',mv);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up)});
+/* นิ้วบนเค้ก */
+let act=null,cur=null;
+cakeSvg.addEventListener('pointerdown',e=>{if(stage.dataset.s!=='deco'||step<2||candDone)return;const p=svgPt(e);
+  if(step===3){const it=e.target.closest('.it');if(it){e.preventDefault();act={m:'move',o:it,dx:p.x-+it.getAttribute('transform').match(/[\d.-]+/g)[0],dy:p.y-+it.getAttribute('transform').match(/[\d.-]+/g)[1]};$('#topG').appendChild(it);cakeSvg.setPointerCapture(e.pointerId);SFX.tap();return}}
+  const h=hit(p.x,p.y);if(!h||!tool)return;e.preventDefault();cakeSvg.setPointerCapture(e.pointerId);
+  if(tool.t==='pipe'){cur=mk('g',{},$('#pipeG'));UNDO.push(cur);rosette(cur,p.x,p.y,tool.c);act={m:'pipe',l:p};SFX.pipe()}
+  else if(tool.t==='sauce'){cur=mk('g',{},$('#sauceG'));UNDO.push(cur);const pa=mk('path',{d:`M${p.x.toFixed(1)} ${p.y.toFixed(1)}`,fill:'none',stroke:tool.c,'stroke-width':5.4,'stroke-linecap':'round','stroke-linejoin':'round'},cur);
+    const hl=mk('path',{d:`M${p.x.toFixed(1)} ${(p.y-1.2).toFixed(1)}`,fill:'none',stroke:'#fff','stroke-opacity':.3,'stroke-width':1.1,'stroke-linecap':'round'},cur);act={m:'sauce',l:p,pa,hl,d:pa.getAttribute('d'),dh:hl.getAttribute('d')};SFX.pour();sauceAt(p)}
+  else if(tool.t==='shake'){cur=mk('g',{},$('#sprG'));UNDO.push(cur);act={m:'shake',l:p,acc:0};ghost=document.createElement('div');ghost.className='ghost bottle';ghost.innerHTML=ICB.shake(tool.k);stage.appendChild(ghost);shakeAt(e,p,8)}
+  else if(!tool.t){const o=placeTop(tool.k,p.x,p.y,true);act={m:'move',o,dx:0,dy:0};SFX.drop(3);vib(8)}
+  else if(tool.t==='write'){cur=mk('g',{},$('#writeG'));UNDO.push(cur);const a={fill:'none','stroke-linecap':'round','stroke-linejoin':'round'};
+    const sh=mk('path',Object.assign({d:`M${p.x.toFixed(1)} ${p.y.toFixed(1)}`,stroke:'rgba(91,58,46,.3)','stroke-width':5.2},a),cur),pa=mk('path',Object.assign({d:sh.getAttribute('d'),stroke:ink,'stroke-width':3.2},a),cur);
+    const dot=mk('circle',{cx:p.x,cy:p.y,r:1.6,fill:ink},cur);act={m:'write',l:p,sh,pa,d:sh.getAttribute('d'),dot};SFX.pipe()}
+  updUndo()});
+function sauceAt(p){const h=hit(p.x,p.y);if(h&&h.face&&h.r[1]-p.y<6)drip(p.x,h.r[1]-1.5,h.t,tool.c,cur)}
+function shakeAt(e,p,n){const s=stPt(e);if(ghost){ghost.style.transform=`translate(${s.x-20}px,${s.y-70}px) rotate(${(-160+Math.sin(performance.now()/60)*14).toFixed(0)}deg)`}for(let i=0;i<n;i++)sprinkle(p.x,p.y,tool.k);tick(()=>SFX.shake(),90)}
+cakeSvg.addEventListener('pointermove',e=>{if(!act)return;const p=svgPt(e);
+  if(act.m==='move'){moveTop(act.o,p.x-act.dx,p.y-act.dy);return}const d=Math.hypot(p.x-act.l.x,p.y-act.l.y);
+  if(act.m==='pipe'){if(d<5.5)return;const n=Math.floor(d/5.5);for(let i=1;i<=n;i++){const x=act.l.x+(p.x-act.l.x)*i/n*(n*5.5/d),y=act.l.y+(p.y-act.l.y)*i/n*(n*5.5/d);if(hit(x,y)&&nRos<1600){nRos++;rosette(cur,x,y,tool.c)}}
+    act.l={x:act.l.x+(p.x-act.l.x)*(n*5.5/d),y:act.l.y+(p.y-act.l.y)*(n*5.5/d)};tick(()=>SFX.pipe(),140);return}
+  if(act.m==='sauce'){if(d<2)return;act.d+=`L${p.x.toFixed(1)} ${p.y.toFixed(1)}`;act.dh+=`L${p.x.toFixed(1)} ${(p.y-1.2).toFixed(1)}`;act.pa.setAttribute('d',act.d);act.hl.setAttribute('d',act.dh);
+    const n=Math.ceil(d/3);for(let i=1;i<=n;i++)sauceAt({x:act.l.x+(p.x-act.l.x)*i/n,y:act.l.y+(p.y-act.l.y)*i/n});act.l=p;tick(()=>SFX.drizzle(),160);return}
+  if(act.m==='shake'){act.acc+=d;const n=Math.min(10,act.acc/3|0);act.acc-=n*3;shakeAt(e,p,n);act.l=p;return}
+  if(act.m==='write'){if(d<1.5)return;act.d+=`L${p.x.toFixed(1)} ${p.y.toFixed(1)}`;act.sh.setAttribute('d',act.d);act.pa.setAttribute('d',act.d);act.dot.remove();act.l=p;tick(()=>SFX.pipe(),200)}});
+function endAct(e){if(!act)return;if(act.m==='move')dropTop(act.o,{x:+act.o.getAttribute('transform').match(/[\d.-]+/g)[0],y:+act.o.getAttribute('transform').match(/[\d.-]+/g)[1]});
+  if(ghost){ghost.remove();ghost=null}if(act.m==='pipe'||act.m==='write')vib(6);act=null;cur=null;updUndo()}
+cakeSvg.addEventListener('pointerup',endAct);cakeSvg.addEventListener('pointercancel',endAct);
+async function autoName(){const t=$('#nameT');if(t.getAttribute('opacity')==='1')return;SFX.tap();t.textContent=DATA.to;t.style.fill=ink;t.setAttribute('opacity','1');t.removeAttribute('font-size');t.setAttribute('font-size','26');
+  try{await document.fonts.ready}catch(e){}const b=SH.T[0],mx=SH.name==='top'?b.rx*1.2:Math.min(156,b.rx*1.7),L=t.getComputedTextLength();if(L>mx)t.setAttribute('font-size',Math.max(12,26*mx/L).toFixed(1));
+  $('#nameGuide').setAttribute('opacity','0');
+  const iv=setInterval(()=>SFX.pipe(),300);await animAttr($('#ncr'),'width',0,240,1300);clearInterval(iv)}
+async function candles(){candDone=true;$('#decoNext').disabled=true;$('#decoUndo').hidden=true;$('#nameGuide').setAttribute('opacity','0');$('#opts').innerHTML='';
+  $('#decoT').textContent=AGE?'ปักเทียนอายุ '+AGE:'ปักเทียน';$('#decoS').textContent='';
   const cs=$$('.cdl');cs.forEach((c,i)=>{c.style.opacity=1;if(!RM)c.animate([{transform:'translateY(-90px)',opacity:0},{transform:'translateY(4px)',opacity:1,offset:.8},{transform:'none',opacity:1}],{duration:600,delay:i*160,easing:'cubic-bezier(.3,.7,.4,1)',fill:'backwards'});setTimeout(()=>SFX.drop(2+i),i*160+420)});
   await wait(cs.length*160+700);const nx=$('#decoNext');nx.textContent='ปิดไฟ จุดเทียน';nx.disabled=false}
-$$('.cdl').forEach(c=>c.style.opacity=0);
 function startDeco(){show('deco');decoStep(0)}
-$('#decoNext').addEventListener('click',()=>{SFX.tap();if(step===0){if(pick<0)return;decoStep(1)}else if(step===1){decoStep(2)}else startWish()});
+$('#decoNext').addEventListener('click',()=>{SFX.tap();if(step<4){if(step<2&&pick<0)return;decoStep(step+1)}else if(!candDone)candles();else startWish()});
 
 /* ===== ③ อธิษฐาน + เป่าเทียน ===== */
 let lit=false,blown=false;
@@ -465,7 +582,7 @@ function lean(k){$$('.fl').forEach((f,i)=>{f.style.setProperty('--lean',(-k*28*(
   b.addEventListener('contextmenu',e=>e.preventDefault())})();
 async function blowOut(){if(blown)return;blown=true;stopMic();SFX.blow();vib([20,40,20]);$('#blowUI').classList.remove('on');
   lean(1);await wait(160);$$('.fl').forEach(f=>f.classList.remove('on'));lit=false;
-  const fg=$('#flG');candX.forEach((x,i)=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',`M${x} ${AGE?66:60} c-5 -8 5 -14 0 -22 c-5 -8 5 -14 0 -22`);p.setAttribute('fill','none');p.setAttribute('stroke','rgba(225,215,210,.75)');p.setAttribute('stroke-width','3');p.setAttribute('stroke-linecap','round');fg.appendChild(p);
+  const fg=$('#flG');candX.forEach((x,i)=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',`M${x} ${FY-4} c-5 -8 5 -14 0 -22 c-5 -8 5 -14 0 -22`);p.setAttribute('fill','none');p.setAttribute('stroke','rgba(225,215,210,.75)');p.setAttribute('stroke-width','3');p.setAttribute('stroke-linecap','round');fg.appendChild(p);
     p.animate([{transform:'translateY(0)',opacity:.9},{transform:'translateY(-40px)',opacity:0}],{duration:2200,delay:i*120,easing:'ease-out',fill:'forwards'})});
   $('#wishTop').style.opacity=0;await wait(RM?50:1100);stage.classList.remove('dim','lit');aud.volume=.85;
   await wait(400);SFX.party();const r=rel($('#cakeBox'));burst(r.x,r.y-r.h*.2,90,11);rain(140);
