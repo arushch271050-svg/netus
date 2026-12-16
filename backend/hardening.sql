@@ -100,3 +100,16 @@ begin
     pin_lock=case when r.pin_fail+1>=5 then now()+interval '15 minutes' else null end where id=r.id;
   return jsonb_build_object('err','nf');
 end $$;
+
+-- send_msg: ข้อความเกินกำหนดเป็นภาษาไทย (บังสั่ง 16 ธ.ค.) — เดิม 'too many' · จำกัด 20 ข้อความ/10 นาที เหมือนเดิม
+create or replace function public.send_msg(p_id uuid, p_token uuid, p_body text)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  if not exists(select 1 from public.orders where id=p_id and token=p_token and web) then raise exception 'not found'; end if;
+  if length(trim(coalesce(p_body,'')))=0 then raise exception 'empty'; end if;
+  if (select count(*) from public.order_msgs where order_id=p_id and who='c' and created_at>now()-interval '10 minutes')>=20 then
+    raise exception 'ส่งข้อความเยอะเกินไป กรุณารอสักครู่';
+  end if;
+  insert into public.order_msgs(order_id,who,body) values (p_id,'c',left(trim(p_body),1000));
+  update public.orders set unread=unread+1,last_msg_at=now() where id=p_id;
+end $$;

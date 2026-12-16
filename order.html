@@ -275,7 +275,7 @@ else if(R.test(q.get('o')||'')&&R.test(q.get('t')||'')){
   const ta=$('#msg');ta.addEventListener('input',()=>{ta.style.height='auto';ta.style.height=Math.min(140,ta.scrollHeight)+'px'});
   async function send(){const v=ta.value.trim();if(!v)return;$('#sendBtn').disabled=true;
     const {error}=await sb.rpc('send_msg',{p_id:id,p_token:tok,p_body:v});$('#sendBtn').disabled=false;
-    if(error){toast(/too many/.test(error.message)?'ส่งถี่เกินไป รอสักครู่':'ส่งไม่สำเร็จ');return}ta.value='';ta.style.height='';await load();const ch=$('#chat');ch.scrollTop=ch.scrollHeight}
+    if(error){toast(/กรุณารอสักครู่/.test(error.message)?error.message:'ส่งไม่สำเร็จ');return}ta.value='';ta.style.height='';await load();const ch=$('#chat');ch.scrollTop=ch.scrollHeight}
   $('#sendBtn').onclick=send;ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();send()}});
   load();setInterval(()=>{if(!document.hidden)load()},5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
 }
