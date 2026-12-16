@@ -6,9 +6,9 @@ window.NETUS={
      แก้ราคาตรงนี้ที่เดียว (หน้าร้าน+หน้าสั่งซื้อ+หลังบ้านใช้ร่วมกัน) · 0 = ยังไม่ตั้งราคา (ลูกค้าพิมพ์ 000) */
   price:{
     wish:  {normal:99, premium:199},
-    gacha: {normal:129,premium:249},
+    gacha: {normal:69,premium:149},
     cinema:{normal:149,premium:299},
-    ocean: {normal:179,premium:299},
+    ocean: {normal:89,premium:179},
     orbit: {normal:179,premium:299}
   },
   priceOf(tpl,plan){return Number(((this.price||{})[tpl]||{})[plan])||0}
