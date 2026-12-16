@@ -851,6 +851,8 @@ const _dg=drawGlass;drawGlass=function(c,t){if(ROCK.fly)drawRock(c,ROCK.fx,ROCK.
 /* ---------- เพลง: เพลงเดียววนตลอด · ตอนกล้องพ้นหน้าต่าง ค่อยๆ เบาลงจนเงียบ (เหมือนกลั้นหายใจ) แล้วเล่นต่อเมื่อเจอแสงจันทร์ ---------- */
 // ตัวอย่าง (ซินสั่ง 16 ธ.ค.): เพลงจาก YouTube เริ่ม 0:21 จบ 5:00 แล้ววนกลับ · ลูกค้าอัปไฟล์เพลงเอง + เวลาเริ่ม
 const YTS={id:'Rq7pU0mk_ms',s:21,e:300};
+// บังสั่ง 16 ธ.ค. (เลือกเอง ยอมรับความเสี่ยงลิขสิทธิ์): ตัวอย่างใช้ไฟล์ media/cozy-song.mp3 (โลกอีกใบ - LHAM ช่วง 0:23–1:29 จากคลิปที่ซินส่ง) วนกลับท่อนฮุก (0:54 → วินาทีที่ 31 ของไฟล์) · YouTube เลิกใช้ (ytInit ไม่ถูกเรียกแล้ว)
+const HOOK=31;
 const aud=$('aud');let MG=null,MODE='',YP=null,YRDY=false,ytVol=100,ytFade=0;
 const VOL=.7,MST=()=>+DATA.musicStart||0;
 function ytInit(){if(DATA.music)return;window.onYouTubeIframeAPIReady=()=>{try{YP=new YT.Player('ytp',{width:200,height:200,videoId:YTS.id,
@@ -862,10 +864,10 @@ function ytSetVol(v){ytVol=v;try{YP.setVolume(Math.round(v))}catch(e){}}
 function ytRamp(to,ms,cb){clearInterval(ytFade);const from=ytVol,t0=performance.now();ytFade=setInterval(()=>{const u=Math.min(1,(performance.now()-t0)/ms);ytSetVol(from+(to-from)*u*u*(3-2*u));if(u>=1){clearInterval(ytFade);cb&&cb()}},50)}
 const M2={held:false,
   start(){if(!DATA.music&&YRDY){MODE='yt';try{YP.unMute();ytSetVol(100);YP.seekTo(YTS.s,true);YP.playVideo()}catch(e){}return}
-    MODE='file';const a=ac();aud.crossOrigin='anonymous';aud.loop=false;aud.src=DATA.music||'../media/song.mp3';
+    MODE='file';const a=ac();aud.crossOrigin='anonymous';aud.loop=false;aud.src=DATA.music||'../media/cozy-song.mp3';
     try{const s=a.createMediaElementSource(aud);MG=a.createGain();MG.gain.value=VOL;s.connect(MG);MG.connect(a.destination)}catch(e){MG=null;aud.volume=VOL}
     const st=MST();if(st)aud.addEventListener('loadedmetadata',()=>{try{aud.currentTime=st}catch(e){}},{once:true});
-    aud.addEventListener('ended',()=>{try{aud.currentTime=MST()}catch(e){}if(!M2.held)aud.play().catch(()=>{})});
+    aud.addEventListener('ended',()=>{try{aud.currentTime=DATA.music?MST():HOOK}catch(e){}if(!M2.held)aud.play().catch(()=>{})});
     aud.play().catch(()=>{})},
   // กลั้นหายใจ: ค่อยๆ เบาลงจนเงียบ (ไม่หยุดกะทันหัน) แล้วพักไว้
   hold(ms=1600){this.held=true;
@@ -939,7 +941,7 @@ $('go').onclick=()=>{ac().resume&&AC.resume();M2.start();
   $('intro').classList.add('hide');started=true;SFX.click();ui();next();setTimeout(()=>cap(CHP[0],2600),500)};
 if(!SAMPLE)$('smp').remove();
 function loadPhotos(){return Promise.all(DATA.photos.map((d,i)=>new Promise(res=>{if(!d.photo)return res(samplePhoto(i));const im=new Image();im.crossOrigin='anonymous';im.onload=()=>res(im);im.onerror=()=>res(samplePhoto(i));im.src=d.photo})))}
-READY.then(()=>{ytInit();return loadPhotos()}).then(a=>{PH=a;rs();ui()}).catch(()=>{});
+READY.then(()=>loadPhotos()).then(a=>{PH=a;rs();ui()}).catch(()=>{});
 PH=[0,1,2].map(samplePhoto);rs();ui();
 addEventListener('resize',rs);
 (function loop(n){frame(n);requestAnimationFrame(loop)})(performance.now());
