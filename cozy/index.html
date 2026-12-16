@@ -887,7 +887,7 @@ let VI=0,VL=[];const DR={cl:[],st:[],sp:[]};
 function enterDream(){STG=6;ui();capOff();SFX.wind(0);$('hud').style.opacity=0;$('ttl').style.opacity=0;$('tip').classList.add('hide');
   for(let k=0;k<26;k++)DR.cl.push({x:Math.random(),y:Math.random()*1.4-.2,s:.5+Math.random()*1.1,v:.0006+Math.random()*.0012,l:Math.floor(Math.random()*3)});
   for(let k=0;k<160;k++)DR.st.push({x:Math.random(),y:Math.random()*.6,r:.4+Math.random()*1.4,p:Math.random()*6});
-  VL=DATA.videos.map((v,i)=>({src:v.src||`../media/clip${i+1}.mp4`,cap:v.cap||'',smp:!v.src})).slice(0,6);
+  VL=DATA.videos.map((v,i)=>({src:v.src||`../media/cozy-clip${i+1}.mp4`,cap:v.cap||'',smp:!v.src})).slice(0,6);
   $('dots').innerHTML=VL.map(()=>'<i></i>').join('');$('dream').classList.add('on');setTimeout(()=>M2.resume(),700);setTimeout(()=>showVid(0),900)}
 const vid=$('vid');let vidT=0;
 function showVid(i){VI=i;const v=VL[i],vf=$('vf');vf.classList.remove('on');clearTimeout(vidT);
