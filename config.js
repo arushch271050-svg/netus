@@ -5,7 +5,7 @@ window.NETUS={
   /* ราคาแยกตามเทมเพลต (บาท) — ซินสั่ง 16 ธ.ค. · normal = 30 วัน, premium = ถาวร
      แก้ราคาตรงนี้ที่เดียว (หน้าร้าน+หน้าสั่งซื้อ+หลังบ้านใช้ร่วมกัน) · 0 = ยังไม่ตั้งราคา (ลูกค้าพิมพ์ 000) */
   price:{
-    wish:  {normal:99, premium:199},
+    wish:  {normal:79, premium:159},
     gacha: {normal:69,premium:149},
     cinema:{normal:149,premium:299},
     ocean: {normal:89,premium:179},
