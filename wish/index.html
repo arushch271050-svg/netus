@@ -202,7 +202,7 @@ html:not(.preview) .bottom{bottom:calc(max(5cqh,24px) + 60px)}
 
   <!-- ② แต่งเค้ก -->
   <section class="sc" id="s-deco">
-    <div class="top"><div class="eyebrow" id="decoE"></div><h2 class="ttl" id="decoT"></h2><div class="steps"><i></i><i></i><i></i><i></i><i></i></div><p class="sub" id="decoS"></p></div>
+    <div class="top"><div class="eyebrow" id="decoE"></div><h2 class="ttl" id="decoT"></h2><div class="steps"><i></i><i></i><i></i><i></i></div><p class="sub" id="decoS"></p></div>
     <div class="bottom"><div class="optWrap"><div class="opts" id="opts"></div></div><div class="drow"><button class="btn soft" id="decoUndo" type="button" hidden>ย้อน</button><button class="btn" id="decoNext" type="button" disabled>ต่อไป</button></div></div>
   </section>
 
@@ -459,22 +459,20 @@ const ICB={pipe:c=>ic('-12 -13 24 26',`<path d="M-8 -9 L8 -9 L1.6 7 L-1.6 7Z" fi
 const ICT={straw:ic('-12 -14 24 26',item.straw(0,0)),cherry:ic('-12 -20 26 30',item.cherry(0,0)),choc:ic('-12 -10 24 20',item.choc(0,0,-12)),mac:ic('-12 -10 24 20',item.mac(0,0)),hrt:ic('-12 -11 24 22',item.hrt(0,0))};
 const shapeIc=sh=>`<svg viewBox="20 40 200 210">${sh.T.map(t=>`<path d="${t.sil}" fill="#f2cf98"/><path d="${t.face}" fill="#f6dcaa"/>`).join('')}</svg>`;
 let step=0,pick=-1,creamI=1,tool=null,ink=INKS[0].c,candDone=false,creamShown=false;const UNDO=[];
-const STEPS=[['เลือกทรงเค้ก','แตะเลือกทรงที่ชอบ'],['เลือกสีครีม','แตะสี ราดครีมทั้งก้อน'],['บีบครีม ราดซอส','เลือกถุงครีมหรือซอส แล้วลากนิ้วบนเค้ก · ราดซอสผ่านขอบให้ไหลเยิ้ม'],['วางท็อปปิ้ง โรยเม็ดสี','ลากของไปวางบนเค้ก ย้ายได้ · เลือกขวดแล้วเขย่าไปมาบนเค้ก'],['เขียนชื่อด้วยไอซิ่ง','ลากนิ้วเขียนบนเค้ก เขียนตามรอยจางๆ ก็ได้']];
+const STEPS=[['เลือกทรงเค้ก','แตะเลือกทรงที่ชอบ'],['เลือกสีครีม','แตะสี ราดครีมทั้งก้อน'],['บีบครีม ราดซอส','เลือกถุงครีมหรือซอส แล้วลากนิ้วบนเค้ก · ราดซอสผ่านขอบให้ไหลเยิ้ม'],['วางท็อปปิ้ง โรยเม็ดสี','ลากของไปวางบนเค้ก ย้ายได้ · เลือกขวดแล้วเขย่าไปมาบนเค้ก']];
 const opt=(i,inner,lab,c='#fff',extra='')=>`<button class="opt" type="button" data-i="${i}" style="--c:${c}" aria-pressed="false"${extra}>${inner}<span>${lab}</span></button>`;
 function decoStep(n){step=n;pick=-1;tool=null;$$('.steps i').forEach((e,i)=>e.classList.toggle('on',i===n));const nx=$('#decoNext');nx.textContent='ต่อไป';nx.disabled=n<2;
-  $('#decoE').textContent=`${W.deco} · ขั้นที่ ${n+1}/5`;$('#decoT').textContent=STEPS[n][0];$('#decoS').textContent=STEPS[n][1];
+  $('#decoE').textContent=`${W.deco} · ขั้นที่ ${n+1}/4`;$('#decoT').textContent=STEPS[n][0];$('#decoS').textContent=STEPS[n][1];
   const o=$('#opts');o.classList.toggle('many',n>=2);$('#decoUndo').hidden=n<2;updUndo();
   if(n===0)o.innerHTML=SHAPES.map((s,i)=>opt(i,shapeIc(s),s.n,'#fff8ef')).join('');
   if(n===1)o.innerHTML=CREAMS.map((c,i)=>opt(i,'',c.n,c.c)).join('');
   if(n===2)o.innerHTML=BAGS.map((b,i)=>opt(i,ICB[b.t](b.c),b.n)).join('');
   if(n===3)o.innerHTML=TOPS.map((t,i)=>opt(i,t.t?ICB.shake(t.k):ICT[t.k],t.n)).join('');
-  if(n===4){o.innerHTML=INKS.map((t,i)=>opt(i,ICB.pipe(t.c),t.n)).join('')+`<button class="opt auto" type="button" data-auto="1" style="--c:#fff"><svg viewBox="0 0 24 24"><path d="M4 18 C8 10 10 16 13 9 C15 5 18 8 20 6" fill="none" stroke="#e8637d" stroke-width="1.8" stroke-linecap="round"/><path d="M17 14 l1 2.2 2.2 1 -2.2 1 -1 2.2 -1 -2.2 -2.2 -1 2.2 -1Z" fill="#f1c45e"/></svg><span>เขียนให้</span></button>`;
-    $('#nameGuide').style.transition='opacity .6s';$('#nameGuide').setAttribute('opacity','1');selTool(CREAMS[creamI].ic==='#e8637d'?1:0)}
   if(n>=2&&n<4)selTool(0);
   if(!RM)$$('#opts .opt').forEach((o,i)=>o.animate([{transform:'scale(.4)',opacity:0},{transform:'none',opacity:1}],{duration:420,delay:i*50,easing:'cubic-bezier(.3,1.5,.5,1)',fill:'backwards'}))}
 function selTool(i){pick=i;const b=$$('#opts .opt')[i];$$('#opts .opt').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));
   if(step===2)tool=BAGS[i];if(step===3)tool=TOPS[i];if(step===4){tool={t:'write'};ink=INKS[i].c}}
-$('#opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;if(b.dataset.auto){autoName();return}const i=+b.dataset.i;if(b.dataset.drag){delete b.dataset.drag;return}
+$('#opts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;const i=+b.dataset.i;if(b.dataset.drag){delete b.dataset.drag;return}
   SFX.tap();vib(8);
   if(step===0){selTool(i);SH=SHAPES[i];cakeBody();SFX.drop(i);if(!RM)$('#body').animate([{transform:'translateY(-14px) scale(1.03,.94)'},{transform:'none'}],{duration:420,easing:'cubic-bezier(.3,1.6,.5,1)'});$('#decoNext').disabled=false;return}
   if(step===1){selTool(i);setCream(i);creamI=i;$('#decoNext').disabled=false;if(!creamShown){creamShown=true;SFX.pour();animAttr($('#fcr'),'height',0,215,800)}else SFX.drop(i);return}
@@ -539,16 +537,12 @@ cakeSvg.addEventListener('pointermove',e=>{if(!act)return;const p=svgPt(e);
 function endAct(e){if(!act)return;if(act.m==='move')dropTop(act.o,{x:+act.o.getAttribute('transform').match(/[\d.-]+/g)[0],y:+act.o.getAttribute('transform').match(/[\d.-]+/g)[1]});
   if(ghost){ghost.remove();ghost=null}if(act.m==='pipe'||act.m==='write')vib(6);act=null;cur=null;updUndo()}
 cakeSvg.addEventListener('pointerup',endAct);cakeSvg.addEventListener('pointercancel',endAct);
-async function autoName(){const t=$('#nameT');if(t.getAttribute('opacity')==='1')return;SFX.tap();t.textContent=DATA.to;t.style.fill=ink;t.setAttribute('opacity','1');t.removeAttribute('font-size');t.setAttribute('font-size','26');
-  try{await document.fonts.ready}catch(e){}const b=SH.T[0],mx=SH.name==='top'?b.rx*1.2:Math.min(156,b.rx*1.7),L=t.getComputedTextLength();if(L>mx)t.setAttribute('font-size',Math.max(12,26*mx/L).toFixed(1));
-  $('#nameGuide').setAttribute('opacity','0');
-  const iv=setInterval(()=>SFX.pipe(),300);await animAttr($('#ncr'),'width',0,240,1300);clearInterval(iv)}
 async function candles(){candDone=true;$('#decoNext').disabled=true;$('#decoUndo').hidden=true;$('#nameGuide').setAttribute('opacity','0');$('#opts').innerHTML='';
   $('#decoT').textContent=AGE?'ปักเทียนอายุ '+AGE:'ปักเทียน';$('#decoS').textContent='';
   const cs=$$('.cdl');cs.forEach((c,i)=>{c.style.opacity=1;if(!RM)c.animate([{transform:'translateY(-90px)',opacity:0},{transform:'translateY(4px)',opacity:1,offset:.8},{transform:'none',opacity:1}],{duration:600,delay:i*160,easing:'cubic-bezier(.3,.7,.4,1)',fill:'backwards'});setTimeout(()=>SFX.drop(2+i),i*160+420)});
   await wait(cs.length*160+700);const nx=$('#decoNext');nx.textContent='ปิดไฟ จุดเทียน';nx.disabled=false}
 function startDeco(){show('deco');decoStep(0)}
-$('#decoNext').addEventListener('click',()=>{SFX.tap();if(step<4){if(step<2&&pick<0)return;decoStep(step+1)}else if(!candDone)candles();else startWish()});
+$('#decoNext').addEventListener('click',()=>{SFX.tap();if(step<3){if(step<2&&pick<0)return;decoStep(step+1)}else if(!candDone)candles();else startWish()});
 
 /* ===== ③ อธิษฐาน + เป่าเทียน ===== */
 let lit=false,blown=false;
