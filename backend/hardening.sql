@@ -29,8 +29,8 @@ revoke all on function public.rl_hit(text, int, interval, int) from public, anon
 create or replace function public.data_ok(p jsonb) returns void language plpgsql immutable as $$
 begin
   if p is null then raise exception 'missing'; end if;
-  if pg_column_size(p) > 65536 then raise exception 'too big'; end if;
-  if p::text ~* '(onerror|onload|<\s*script|javascript:)' then raise exception 'bad data'; end if;
+  if pg_column_size(p) > 65536 then raise exception 'ข้อความยาวเกินไป กรุณาลดข้อความลงแล้วส่งใหม่'; end if;
+  if p::text ~* '(onerror|onload|<\s*script|javascript:)' then raise exception 'มีข้อความบางคำที่ระบบรับไม่ได้ กรุณาแก้แล้วส่งใหม่'; end if;
 end $$;
 revoke all on function public.data_ok(jsonb) from public, anon, authenticated;
 
