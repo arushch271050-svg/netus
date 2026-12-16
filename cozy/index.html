@@ -854,7 +854,7 @@ const YTS={id:'Rq7pU0mk_ms',s:21,e:300};
 // บังสั่ง 16 ธ.ค. (เลือกเอง ยอมรับความเสี่ยงลิขสิทธิ์): ตัวอย่างใช้ไฟล์ media/cozy-song.mp3 (โลกอีกใบ - LHAM ช่วง 0:23–1:29 จากคลิปที่ซินส่ง) วนกลับท่อนฮุก (0:54 → วินาทีที่ 31 ของไฟล์) · YouTube เลิกใช้ (ytInit ไม่ถูกเรียกแล้ว)
 const HOOK=31;
 const aud=$('aud');let MG=null,MODE='',YP=null,YRDY=false,ytVol=100,ytFade=0;
-const VOL=.7,MST=()=>+DATA.musicStart||0;
+const VOL=.7,VOLBG=.32,MST=()=>+DATA.musicStart||0;
 function ytInit(){if(DATA.music)return;window.onYouTubeIframeAPIReady=()=>{try{YP=new YT.Player('ytp',{width:200,height:200,videoId:YTS.id,
   playerVars:{start:YTS.s,end:YTS.e,playsinline:1,controls:0,disablekb:1,rel:0,fs:0,iv_load_policy:3},
   events:{onReady:()=>{YRDY=true},onStateChange:e=>{if(e.data===0&&MODE==='yt'&&!M2.held){YP.seekTo(YTS.s,true);YP.playVideo()}}}})}catch(e){}};
@@ -863,19 +863,21 @@ function ytInit(){if(DATA.music)return;window.onYouTubeIframeAPIReady=()=>{try{Y
 function ytSetVol(v){ytVol=v;try{YP.setVolume(Math.round(v))}catch(e){}}
 function ytRamp(to,ms,cb){clearInterval(ytFade);const from=ytVol,t0=performance.now();ytFade=setInterval(()=>{const u=Math.min(1,(performance.now()-t0)/ms);ytSetVol(from+(to-from)*u*u*(3-2*u));if(u>=1){clearInterval(ytFade);cb&&cb()}},50)}
 const M2={held:false,
-  start(){if(!DATA.music&&YRDY){MODE='yt';try{YP.unMute();ytSetVol(100);YP.seekTo(YTS.s,true);YP.playVideo()}catch(e){}return}
-    MODE='file';const a=ac();aud.crossOrigin='anonymous';aud.loop=false;aud.src=DATA.music||'../media/cozy-song.mp3';
-    try{const s=a.createMediaElementSource(aud);MG=a.createGain();MG.gain.value=VOL;s.connect(MG);MG.connect(a.destination)}catch(e){MG=null;aud.volume=VOL}
-    const st=MST();if(st)aud.addEventListener('loadedmetadata',()=>{try{aud.currentTime=st}catch(e){}},{once:true});
-    aud.addEventListener('ended',()=>{try{aud.currentTime=DATA.music?MST():HOOK}catch(e){}if(!M2.held)aud.play().catch(()=>{})});
+  // บังสั่ง 16 ธ.ค. ดึก: ในห้อง = เพลงคลอเบาๆ (dream.mp3 กล่องดนตรี) → ออกหน้าต่างแล้ววิดีโอขึ้น = เพลงของลูกค้า (ตัวอย่าง cozy-song.mp3 วนท่อนฮุก)
+  phase:'room',
+  start(){MODE='file';const a=ac();aud.crossOrigin='anonymous';aud.loop=true;aud.src='../media/dream.mp3';
+    try{const s=a.createMediaElementSource(aud);MG=a.createGain();MG.gain.value=VOLBG;s.connect(MG);MG.connect(a.destination)}catch(e){MG=null;aud.volume=VOLBG}
+    aud.addEventListener('ended',()=>{if(M2.phase!=='song')return;try{aud.currentTime=DATA.music?MST():HOOK}catch(e){}if(!M2.held)aud.play().catch(()=>{})});
     aud.play().catch(()=>{})},
+  song(){this.phase='song';aud.pause();aud.loop=false;aud.src=DATA.music||'../media/cozy-song.mp3';const st=DATA.music?MST():0;
+    if(st)aud.addEventListener('loadedmetadata',()=>{try{aud.currentTime=st}catch(e){}},{once:true})},
   // กลั้นหายใจ: ค่อยๆ เบาลงจนเงียบ (ไม่หยุดกะทันหัน) แล้วพักไว้
   hold(ms=1600){this.held=true;
     if(MODE==='yt'){ytRamp(0,ms,()=>{try{YP.mute();YP.pauseVideo()}catch(e){}})}
     else if(MG){const a=ac(),n=a.currentTime;MG.gain.cancelScheduledValues(n);MG.gain.setValueAtTime(MG.gain.value,n);MG.gain.linearRampToValueAtTime(.0001,n+ms/1000);setTimeout(()=>{if(this.held)aud.pause()},ms+60)}
     else{let k=0;const iv=setInterval(()=>{k++;aud.volume=Math.max(0,VOL*(1-k/16));if(k>=16){clearInterval(iv);if(this.held)aud.pause()}},ms/16)}},
   // หายใจออก: เล่นต่อจากจุดเดิม ค่อยๆ ดังขึ้น
-  resume(ms=2200){this.held=false;
+  resume(ms=2200){this.held=false;if(this.phase!=='song')this.song();
     if(MODE==='yt'){try{YP.unMute();ytSetVol(0);YP.playVideo()}catch(e){}ytRamp(100,ms)}
     else{aud.play().catch(()=>{});if(MG){const a=ac(),n=a.currentTime;MG.gain.cancelScheduledValues(n);MG.gain.setValueAtTime(.0001,n);MG.gain.linearRampToValueAtTime(VOL,n+ms/1000)}
       else{let k=0;aud.volume=0;const iv=setInterval(()=>{k++;aud.volume=Math.min(VOL,VOL*k/16);if(k>=16)clearInterval(iv)},ms/16)}}}};
