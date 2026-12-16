@@ -111,7 +111,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const OWNER='owner@netus.app';
 const sb=window.supabase.createClient(NETUS.url,NETUS.key);
 const base=location.href.replace(/admin\.html.*$/,'');
-const TPLDIR={gacha:'gacha/',cinema:'cinema/',ocean:'ocean/',wish:'wish/',vip:'vip/',orbit:'orbit/'};const dirOf=d=>(d&&TPLDIR[d.tpl])||'';
+const TPLDIR={gacha:'gacha/',cinema:'cinema/',ocean:'ocean/',wish:'wish/',vip:'vip/',orbit:'orbit/',cozy:'cozy/'};const dirOf=d=>(d&&TPLDIR[d.tpl])||'';
 const linkOf=o=>`${base}${dirOf(o.data)}?o=${o.code}`;
 const fmt=t=>t?new Date(t).toLocaleString('th-TH',{day:'numeric',month:'short',year:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
@@ -135,7 +135,7 @@ async function load(){
 }
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#tabs button').forEach(x=>x.classList.toggle('on',x===b));filter=b.dataset.f;render()});
 
-function count(d){if(d.tpl==='orbit')return `ครบรอบ · ${d.since?'คบตั้งแต่ '+d.since:'ไม่ใส่วันที่'} · รูป ${(d.planets||[]).filter(p=>p&&p.photo).length} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='bloom')return `ช่อดอกไม้ · ${(d.flowers||[]).map(x=>({rose:'กุหลาบ',tulip:'ทิวลิป',sunflower:'ทานตะวัน',lavender:'ลาเวนเดอร์',hydrangea:'ไฮเดรนเยีย',lily:'ลิลลี่',daisy:'เดซี่',peony:'พีโอนี'})[x]||x).join('/')||'ช่อตัวอย่าง'} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='vip')return `วันเกิด VIP · ${{lover:'แฟน',family:'ครอบครัว',friend:'เพื่อน'}[d.rel]||''} · รูป ${(d.photos||[]).filter(p=>p&&p.photo).length} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='wish')return `วันเกิด · ${{lover:'แฟน',family:'ครอบครัว',friend:'เพื่อน'}[d.rel]||''} · ${d.photo?'มีรูป':'ไม่มีรูป'} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='ocean')return `มหาสมุทร · รูป ${(d.photos||[]).filter(p=>p&&p.photo).length} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='cinema')return `โรงหนัง · ${d.clip?'มีคลิป':'ไม่มีคลิป'} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='gacha'){const p=(d.caps||[]).filter(c=>c.photo).length+(d.booth||[]).filter(Boolean).length;return `กาชาปอง · รูป ${p} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`}const c=(d.stories||[]).reduce((a,s)=>a+(s.clips||[]).filter(Boolean).length,0),p=(d.moments||[]).filter(m=>m.photo).length;return `คลิป ${c} · รูป ${p}`}
+function count(d){if(d.tpl==='cozy')return `ห้องอุ่น · รูป ${(d.photos||[]).filter(p=>p&&p.photo).length} · คลิป ${(d.videos||[]).filter(v=>v&&v.src).length} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='orbit')return `ครบรอบ · ${d.since?'คบตั้งแต่ '+d.since:'ไม่ใส่วันที่'} · รูป ${(d.planets||[]).filter(p=>p&&p.photo).length} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='bloom')return `ช่อดอกไม้ · ${(d.flowers||[]).map(x=>({rose:'กุหลาบ',tulip:'ทิวลิป',sunflower:'ทานตะวัน',lavender:'ลาเวนเดอร์',hydrangea:'ไฮเดรนเยีย',lily:'ลิลลี่',daisy:'เดซี่',peony:'พีโอนี'})[x]||x).join('/')||'ช่อตัวอย่าง'} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='vip')return `วันเกิด VIP · ${{lover:'แฟน',family:'ครอบครัว',friend:'เพื่อน'}[d.rel]||''} · รูป ${(d.photos||[]).filter(p=>p&&p.photo).length} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='wish')return `วันเกิด · ${{lover:'แฟน',family:'ครอบครัว',friend:'เพื่อน'}[d.rel]||''} · ${d.photo?'มีรูป':'ไม่มีรูป'} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='ocean')return `มหาสมุทร · รูป ${(d.photos||[]).filter(p=>p&&p.photo).length} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='cinema')return `โรงหนัง · ${d.clip?'มีคลิป':'ไม่มีคลิป'} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`;if(d.tpl==='gacha'){const p=(d.caps||[]).filter(c=>c.photo).length+(d.booth||[]).filter(Boolean).length;return `กาชาปอง · รูป ${p} · ${d.music?'มีเพลง':'ไม่มีเพลง'}`}const c=(d.stories||[]).reduce((a,s)=>a+(s.clips||[]).filter(Boolean).length,0),p=(d.moments||[]).filter(m=>m.photo).length;return `คลิป ${c} · รูป ${p}`}
 function render(){
   const L=orders.filter(o=>filter==='hidden'?o.hidden:!o.hidden&&(filter==='all'||(filter==='web'?o.web&&o.status!=='approved'&&o.status!=='rejected':o.status===filter)));
   if(filter==='web')L.sort((a,b)=>(b.unread>0)-(a.unread>0)||new Date(b.last_msg_at||b.created_at)-new Date(a.last_msg_at||a.created_at));
@@ -160,7 +160,8 @@ const QRT={'':{n:'Net1ove',bg:'#0b0b0c',bg2:'#1a0c0e',ink:'#f3efe8',ac:'#d42a35'
  ocean:{n:'Deep Blue Love',bg:'#04142a',bg2:'#01060f',ink:'#eaf8ff',ac:'#7fe9ff'},
  wish:{n:'Make a Wish',bg:'#fff4e8',bg2:'#ffe1e7',ink:'#5b3a2e',ac:'#e8637d'},
  vip:{n:'The VIP Night',bg:'#141210',bg2:'#050505',ink:'#f5ecd7',ac:'#d4af37'},
- orbit:{n:'Our Orbit',bg:'#10143a',bg2:'#060818',ink:'#f4f1ff',ac:'#ff9cc8'}};
+ orbit:{n:'Our Orbit',bg:'#10143a',bg2:'#060818',ink:'#f4f1ff',ac:'#ff9cc8'},
+ cozy:{n:'Warm Little Home',bg:'#3a2418',bg2:'#1a1210',ink:'#fbf3e4',ac:'#ffc773'}};
 function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
 function fitText(g,t,max,size,w){let s=size;do{g.font=`${w} ${s}px "IBM Plex Sans Thai",system-ui,sans-serif`;s-=2}while(g.measureText(t).width>max&&s>20);return g.font}
 async function drawQR(o){
@@ -236,7 +237,7 @@ $('#list').addEventListener('click',async e=>{
     return}
   if(a==='ok'&&o.web&&o.pay!=='ok'&&!confirm('ยังไม่ได้กด "เงินเข้าแล้ว" ให้ออเดอร์นี้ อนุมัติเลยไหม?'))return;
   if(a==='copy'){const inp=card.querySelector('.link input');try{await navigator.clipboard.writeText(inp.value)}catch(err){inp.select();document.execCommand('copy')}toast('คัดลอกลิงก์แล้ว');return}
-  if(a==='view'){window.__netusDraft=o.data;window.__gachaDraft=o.data;window.__cinemaDraft=o.data;window.__oceanDraft=o.data;window.__wishDraft=o.data;window.__vipDraft=o.data;window.__orbitDraft=o.data;const L=document.createElement('div');L.className='live';L.innerHTML='<iframe src="'+dirOf(o.data)+'index.html?preview=1" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><button class="btn gh x" style="background:rgba(11,11,12,.7)">ปิด</button>';document.body.appendChild(L);L.querySelector('.x').onclick=()=>L.remove();return}
+  if(a==='view'){window.__netusDraft=o.data;window.__gachaDraft=o.data;window.__cinemaDraft=o.data;window.__oceanDraft=o.data;window.__wishDraft=o.data;window.__vipDraft=o.data;window.__orbitDraft=o.data;window.__cozyDraft=o.data;const L=document.createElement('div');L.className='live';L.innerHTML='<iframe src="'+dirOf(o.data)+'index.html?preview=1" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><button class="btn gh x" style="background:rgba(11,11,12,.7)">ปิด</button>';document.body.appendChild(L);L.querySelector('.x').onclick=()=>L.remove();return}
   let patch;
   if(a==='ok'){const plan=card.querySelector('input[type=radio]:checked').value;const now=new Date();patch={status:'approved',plan,approved_at:now.toISOString(),expires_at:plan==='premium'?null:new Date(now.getTime()+30*864e5).toISOString()}}
   if(a==='no')patch={status:'rejected'};

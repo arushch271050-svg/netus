@@ -181,7 +181,8 @@ const base=location.href.replace(/order\.html.*$/,'');
 const T={gacha:{n:'Love Gachapon',c:['#e23a4c','#ff9fb6','#ffd77a'],p:'000'},cinema:{n:'Our Little Theater',c:['#0e1a33','#e0b54f','#f1ece2'],p:'000'},
   ocean:{n:'Deep Blue Love',c:['#01060f','#7fe9ff','#ffd6e7'],p:'000'},
   wish:{n:'Make a Wish',c:['#5b3a2e','#f6b3c3','#e8637d'],p:'000'},
-  orbit:{n:'Our Orbit',c:['#060818','#ff9cc8','#7ef0ff'],p:'000'}};
+  orbit:{n:'Our Orbit',c:['#060818','#ff9cc8','#7ef0ff'],p:'000'},
+  cozy:{n:'Warm Little Home',c:['#1a1210','#ffc773','#fbf3e4'],p:'000'}};
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
 const busy=(on,t)=>{$('#busy').classList.toggle('on',on);if(t)$('#busyT').textContent=t};
 const KEY='net1ove-orders';const mine=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}};
@@ -295,7 +296,8 @@ else{const L=mine();$('#list').hidden=false;
 /* การ์ด QR (แบบเดียวกับหลังบ้าน) */
 const QRT={gacha:{n:'Love Gachapon',bg:'#fff1ee',bg2:'#ffd9df',ink:'#3a2326',ac:'#e23a4c'},cinema:{n:'Our Little Theater',bg:'#0e1a33',bg2:'#070b16',ink:'#f3efe8',ac:'#e0b54f'},
  ocean:{n:'Deep Blue Love',bg:'#04142a',bg2:'#01060f',ink:'#eaf8ff',ac:'#7fe9ff'},wish:{n:'Make a Wish',bg:'#fff4e8',bg2:'#ffe1e7',ink:'#5b3a2e',ac:'#e8637d'},
- orbit:{n:'Our Orbit',bg:'#10143a',bg2:'#060818',ink:'#f4f1ff',ac:'#ff9cc8'}};
+ orbit:{n:'Our Orbit',bg:'#10143a',bg2:'#060818',ink:'#f4f1ff',ac:'#ff9cc8'},
+ cozy:{n:'Warm Little Home',bg:'#3a2418',bg2:'#1a1210',ink:'#fbf3e4',ac:'#ffc773'}};
 function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
 function fitText(g,t,max,size,w){let s=size;do{g.font=`${w} ${s}px "IBM Plex Sans Thai",system-ui,sans-serif`;s-=2}while(g.measureText(t).width>max&&s>20)}
 async function drawQR(url,tpl){const T=QRT[tpl]||QRT.gacha;try{await document.fonts.load('700 60px "IBM Plex Sans Thai"')}catch(e){}
