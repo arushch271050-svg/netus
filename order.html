@@ -224,7 +224,7 @@ if(q.get('tpl')&&T[q.get('tpl')]){
       const up=await sb.storage.from('media').upload(path,b,{contentType:b.type||slip.type,upsert:false});if(up.error)throw up.error;
       const {data,error}=await sb.rpc('buy_order',{p_id:id,p_tpl:tpl,p_slip:path,p_nick:$('#nick').value,p_pin:pinEl.value,p_plan:pl,p_amount:am});if(error)throw error;
       remember({o:id,t:data.token,tpl,no:data.no,at:Date.now()});location.replace(`order.html?o=${id}&t=${data.token}&new=1`)}
-    catch(e){busy(false);toast('ส่งไม่สำเร็จ ลองอีกครั้ง');console.warn(e)}});
+    catch(e){busy(false);toast(/ส่งเยอะเกินไป/.test(e&&e.message)?e.message:'ส่งไม่สำเร็จ ลองอีกครั้ง');console.warn(e)}});
 }
 /* ===== 2) หน้าออเดอร์ ===== */
 else if(R.test(q.get('o')||'')&&R.test(q.get('t')||'')){
@@ -271,7 +271,7 @@ else if(R.test(q.get('o')||'')&&R.test(q.get('t')||'')){
       const a=document.createElement('a');a.href=u;a.download=file.name;document.body.appendChild(a);a.click();a.remove()})};
   $('#reslip').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;busy(true,'กำลังส่งสลิปใหม่…');
     try{const b=await shrink(f),path=`orders/${id}/slip-${Date.now().toString(36)}.jpg`;const up=await sb.storage.from('media').upload(path,b,{contentType:'image/jpeg',upsert:false});if(up.error)throw up.error;
-      const {error}=await sb.rpc('resend_slip',{p_id:id,p_token:tok,p_slip:path});if(error)throw error;toast('ส่งสลิปใหม่แล้ว');await load()}catch(err){toast('ส่งไม่สำเร็จ ลองอีกครั้ง')}finally{busy(false);e.target.value=''}});
+      const {error}=await sb.rpc('resend_slip',{p_id:id,p_token:tok,p_slip:path});if(error)throw error;toast('ส่งสลิปใหม่แล้ว');await load()}catch(err){toast(/ส่งเยอะเกินไป/.test(err&&err.message)?err.message:'ส่งไม่สำเร็จ ลองอีกครั้ง')}finally{busy(false);e.target.value=''}});
   const ta=$('#msg');ta.addEventListener('input',()=>{ta.style.height='auto';ta.style.height=Math.min(140,ta.scrollHeight)+'px'});
   async function send(){const v=ta.value.trim();if(!v)return;$('#sendBtn').disabled=true;
     const {error}=await sb.rpc('send_msg',{p_id:id,p_token:tok,p_body:v});$('#sendBtn').disabled=false;

@@ -16,7 +16,7 @@ declare h json := nullif(current_setting('request.headers', true), '')::json;
   v_k text := p_fn || ':' || md5(ip);
 begin
   if (select count(*) from public.rl where rl.k = v_k and at > now() - p_win) >= p_lim then
-    raise exception 'too many' using hint = 'ลองใหม่อีกครั้งในอีกสักครู่';
+    raise exception 'ส่งเยอะเกินไป กรุณารอสักครู่';
   end if;
   if p_global is not null and (select count(*) from public.rl where rl.k like p_fn || ':%' and at > now() - interval '1 hour') >= p_global then
     raise exception 'busy' using hint = 'ตอนนี้มีคนสั่งเยอะ ลองใหม่อีกครั้งในอีกสักครู่';
