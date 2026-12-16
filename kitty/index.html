@@ -328,6 +328,7 @@ function draw(now){
   update(t);scene(t);
   const d=og.getImageData(0,0,COLS,ROWS).data;
   g.setTransform(DPR,0,0,DPR,0,0);g.fillStyle='#050506';g.fillRect(0,0,CW,CH);
+  if(started){g.imageSmoothingEnabled=true;g.globalAlpha=Math.min(1,(now-t0)/2200)*.62;g.filter='saturate(1.25) brightness(1.15)';g.drawImage(off,0,0,COLS*CX,ROWS*CY);g.filter='none';g.globalAlpha=1}
   g.font=`500 ${FS}px "IBM Plex Mono",monospace`;g.textBaseline='top';
   const reveal=started?Math.min(1.2,(now-t0)/2200):0;
   KEY.clear();
@@ -339,8 +340,8 @@ function draw(now){
     else ch=RAMP[Math.min(RAMP.length-1,1+((l*(RAMP.length-1.2))|0))];
     const k=((R>>4)<<8)|((G2>>4)<<4)|(B2>>4);let a=KEY.get(k);if(!a){a=[];KEY.set(k,a)}a.push(col*CX,r*CY,ch);
   }
-  for(const [k,a] of KEY){const R=((k>>8)&15)*17,G2=((k>>4)&15)*17,B2=(k&15)*17,m=1.45;
-    g.fillStyle=`rgb(${Math.min(255,R*m)|0},${Math.min(255,G2*m)|0},${Math.min(255,B2*m)|0})`;for(let j=0;j<a.length;j+=3)g.fillText(a[j+2],a[j],a[j+1])}
+  for(const [k,a] of KEY){const R=((k>>8)&15)*17,G2=((k>>4)&15)*17,B2=(k&15)*17,m=1.5;
+    g.fillStyle=`rgb(${Math.min(255,R*m+40)|0},${Math.min(255,G2*m+40)|0},${Math.min(255,B2*m+40)|0})`;for(let j=0;j<a.length;j+=3)g.fillText(a[j+2],a[j],a[j+1])}
   // เรืองแสงเบาๆ
   g.globalCompositeOperation='lighter';
   const glow=(x,y,r,col)=>{const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,col);q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(x-r,y-r,r*2,r*2)};
