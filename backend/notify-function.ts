@@ -1,4 +1,5 @@
 // Net1ove: ส่งแจ้งเตือนเด้งเข้ามือถือของร้าน (Web Push) เมื่อมีออเดอร์/สลิป/ข้อความใหม่จากลูกค้า (ซินสั่ง 15 ธ.ค.)
+// ใช้คีย์ลับแบบใหม่ (secret NETUS_SB_KEY = sb_secret default2) แทน service_role เก่า — บังสั่งปิดคีย์เก่า 16 ธ.ค. 2026
 // เรียกได้ 2 ทาง: จาก trigger ในฐานข้อมูล (header x-cron-secret) หรือปุ่ม "ทดสอบแจ้งเตือน" ในหลังบ้าน (JWT ของร้าน)
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import webpush from "npm:web-push@3.6.7";
@@ -9,7 +10,7 @@ Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: cors });
   // คีย์สาธารณะ (ไม่ลับ) ให้หลังบ้านใช้ตอนเปิดแจ้งเตือน
   if (req.method === "GET") return Response.json({ key: Deno.env.get("VAPID_PUBLIC") || "" }, { headers: cors });
-  const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+  const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("NETUS_SB_KEY")!);
   let ok = req.headers.get("x-cron-secret") === Deno.env.get("NETUS_CRON_SECRET");
   if (!ok) {
     const jwt = (req.headers.get("authorization") || "").replace(/^Bearer\s+/i, "");
