@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07040a">
+<title>love.exe · Net1ove</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#fff0f5;--mute:rgba(255,230,240,.62);--pk:#ff4f8b;--pk2:#ffb3cf;--ease:cubic-bezier(.22,1,.36,1);--mo:"IBM Plex Mono",ui-monospace,monospace;--sa:"IBM Plex Sans Thai",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#07040a;overflow:hidden}
+body{font:500 16px/1.6 var(--sa);color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+#cv{position:fixed;inset:0;width:100vw;height:100vh;height:100svh;display:block;touch-action:none}
+button{font:inherit;color:inherit;-webkit-appearance:none;appearance:none;cursor:pointer}
+.hud{position:fixed;left:12px;top:max(10px,env(safe-area-inset-top));font:400 10.5px/1.6 var(--mo);color:rgba(255,180,210,.75);pointer-events:none;z-index:5}
+.hud b{color:#fff;font-weight:600}
+.code{position:fixed;left:0;right:0;bottom:0;height:24vh;min-height:150px;z-index:4;background:linear-gradient(180deg,rgba(14,8,14,.86),rgba(10,6,10,.96));border-top:1px solid rgba(255,79,139,.25);
+  font:400 10.5px/1.62 var(--mo);color:rgba(255,220,235,.55);padding:6px 0 0;overflow:hidden;pointer-events:none}
+.code .tab{display:flex;gap:14px;padding:0 12px 6px;font-size:10px;color:rgba(255,200,220,.5);border-bottom:1px solid rgba(255,255,255,.06)}
+.code .tab b{color:#fff;font-weight:600}
+.code .ln{white-space:pre;padding:0 12px;transition:background .3s}
+.code .ln.on{background:rgba(255,79,139,.16);color:#fff}
+.code .n{display:inline-block;width:26px;color:rgba(255,200,220,.3)}
+.kw{color:#ff79b0}.st{color:#ffd28a}.fn{color:#8fd3ff}.cm{color:rgba(255,220,235,.35)}
+.tip{position:fixed;left:50%;bottom:calc(max(24vh,150px) + 14px);transform:translateX(-50%);z-index:6;max-width:92vw;width:max-content;
+  padding:8px 16px;border-radius:12px;font:500 13.5px/1.45 var(--sa);text-align:center;background:rgba(20,8,16,.8);border:1px solid rgba(255,79,139,.35);transition:opacity .5s,transform .5s var(--ease)}
+.tip.hide{opacity:0;transform:translate(-50%,10px)}
+.veil{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:24px;background:rgba(5,0,4,.55);opacity:0;pointer-events:none;transition:opacity .4s var(--ease)}
+.veil.on{opacity:1;pointer-events:auto}
+.card{width:min(330px,88vw);background:#120810;border:1px solid rgba(255,79,139,.45);border-radius:12px;padding:16px;font:400 12.5px/1.6 var(--mo);color:#ffd9e8;
+  box-shadow:0 0 50px -10px rgba(255,79,139,.5),0 30px 60px -20px #000;transform:scale(.4);opacity:0;transition:transform .5s var(--ease),opacity .35s;transform-origin:var(--ox,50%) var(--oy,50%)}
+.veil.on .card{transform:scale(1);opacity:1}
+.card .k{color:var(--pk2)}
+.card .msg{margin-top:10px;font:500 16.5px/1.7 var(--sa);color:#fff;white-space:pre-wrap}
+.card .x{display:block;margin:16px auto 0;height:40px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,79,139,.6);background:transparent;color:#ffd9e8;font:500 13px var(--mo)}
+.card .x:active{transform:scale(.96)}
+.letter::after{content:"▌";color:var(--pk);animation:bl 1s steps(1) infinite}.letter.done::after{display:none}
+@keyframes bl{50%{opacity:0}}
+.over{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;background:rgba(7,4,10,.88);transition:opacity .9s var(--ease)}
+.over.hide{opacity:0;pointer-events:none}
+.over .eb{font:500 11px/1 var(--mo);letter-spacing:.28em;color:var(--pk)}
+.over h1{margin:14px 0 8px;font:700 clamp(40px,12vw,68px)/1 var(--mo);letter-spacing:-.03em;color:#fff;text-shadow:0 0 30px rgba(255,79,139,.7)}
+.over p{margin:0 auto;max-width:24em;color:var(--mute);font:400 14.5px/1.7 var(--sa)}
+.big{margin-top:26px;height:50px;padding:0 26px;border-radius:999px;border:0;background:var(--pk);color:#fff;font:600 15px var(--mo);box-shadow:0 0 30px rgba(255,79,139,.55)}
+.big:active{transform:scale(.96)}
+.sample{display:inline-block;margin-top:14px;padding:3px 12px;border-radius:999px;border:1px dashed rgba(255,255,255,.35);font:500 11.5px var(--sa);color:var(--mute)}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div class="hud" id="hud"></div>
+<div class="code" id="code"></div>
+<div class="tip hide" id="tip"></div>
+<div class="veil" id="veil"><div class="card" id="card"></div></div>
+<div class="over" id="intro">
+  <div class="eb">$ ./love.exe</div>
+  <h1>love.exe</h1>
+  <p>โปรแกรมเล็กๆ ที่เขียนขึ้นเพื่อเธอคนเดียว<br>รันแล้วลองแตะ ลาก กดค้าง ดูว่ามีอะไรซ่อนอยู่</p>
+  <button class="big" id="go">▶ run</button>
+  <span class="sample" id="smp">หน้าตัวอย่าง</span>
+</div>
+<div class="over hide" id="end">
+  <div class="eb">process exited with code &lt;3</div>
+  <h1>love.exe</h1>
+  <p id="endTxt"></p>
+  <button class="big" id="again">↻ run again</button>
+</div>
+<audio id="aud" loop preload="auto"></audio>
+<script src="../bloom/langs.js"></script>
+<script>
+/* ---------- ข้อมูล (ตัวอย่าง) ---------- */
+const DATA={
+  from:'เรา',text:'I love you',core:'รักเธอที่สุด',
+  hidden:['ขอบคุณที่เข้ามาในชีวิตฉัน','เธอคือคนที่ฉันอยากเจอทุกวัน','อยู่ด้วยกันไปนานๆ นะ','ยิ้มของเธอคือสิ่งที่ฉันชอบที่สุด','ฉันจะรักเธอแบบนี้ไปเรื่อยๆ'],
+  letter:'ถึงเธอ\n\nโค้ดทุกบรรทัดในนี้ เขียนขึ้นมาเพื่อบอกคำเดียว\nว่าฉันรักเธอ\n\nต่อให้โปรแกรมพัง ฉันก็จะแก้ให้มันกลับมาทำงานเสมอ เหมือนที่ฉันจะดูแลความรักของเรา\n\nรักเธอนะ',
+  end:'ฉันรักเธอ ในทุกภาษา',
+  music:''
+};
+const SAMPLE=true;
+const LANGS=(window.BLOOM_LANGS||[['อังกฤษ','I love you'],['ไทย','ฉันรักเธอ']]);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+
+/* ---------- โค้ดด้านล่าง ---------- */
+const SRC=[
+ ['<span class="cm">// love.exe — written for you</span>'],
+ ['<span class="kw">const</span> me = <span class="fn">heart</span>(<span class="st">"'+esc(DATA.from)+'"</span>);'],
+ ['<span class="kw">function</span> <span class="fn">phrase</span>(t){ <span class="kw">return</span> pixels(<span class="st">"'+esc(DATA.text)+'"</span>) }'],
+ ['<span class="kw">function</span> <span class="fn">form</span>(p){ p.<span class="fn">flyTo</span>(heartShape(t)) }'],
+ ['<span class="kw">function</span> <span class="fn">languages</span>(){ <span class="kw">return</span> LANGS.length <span class="cm">// '+LANGS.length+'</span> }'],
+ ['<span class="kw">while</span> (alive) { me.<span class="fn">beat</span>(<span class="st">"for you"</span>) }'],
+ ['<span class="kw">try</span> { forget(you) } <span class="kw">catch</span>(e) { <span class="cm">/* impossible */</span> }'],
+ ['<span class="kw">export default</span> <span class="fn">love</span>(you);']];
+const code=document.getElementById('code');
+code.innerHTML='<div class="tab"><b>love.js</b><span>heart.py</span><span>you.md</span></div>'+SRC.map((l,i)=>`<div class="ln" data-i="${i}"><span class="n">${i+1}</span>${l[0]}</div>`).join('');
+function hl(i){[...code.querySelectorAll('.ln')].forEach(e=>e.classList.toggle('on',+e.dataset.i===i))}
+
+/* ---------- canvas ---------- */
+const cv=document.getElementById('cv'),g=cv.getContext('2d');
+let DPR=1,CW=0,CH=0,HX=0,HY=0,HS=0,cols=[],P=[],words=[],tgtText=[],tgtHeart=[];
+function rs(){DPR=Math.min(2,devicePixelRatio||1);CW=innerWidth;CH=innerHeight;cv.width=CW*DPR;cv.height=CH*DPR;
+  const codeH=Math.max(CH*.24,150);HX=CW/2;HY=(CH-codeH)*.53;HS=Math.min(CW*.36,(CH-codeH)*.33);
+  cols=[];const cw=14;for(let x=0;x<CW;x+=cw)cols.push({x,y:Math.random()*CH,v:1+Math.random()*3,len:8+Math.random()*18});
+  build()}
+function heartPt(t,r){const x=16*Math.pow(Math.sin(t),3),y=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));return[HX+x*HS/16*r,HY+y*HS/16*r-HS*.1]}
+function inHeart(x,y){const nx=(x-HX)/(HS*1.05),ny=-(y-HY+HS*.1)/(HS*1.05);const a=nx*nx+ny*ny-1;return a*a*a-nx*nx*ny*ny*ny<=0}
+function build(){
+  const N=Math.round(Math.min(3200,HS*HS*.11));
+  // เป้าหมาย: ข้อความพิกเซล
+  const oc=document.createElement('canvas'),W=180,H=60;oc.width=W;oc.height=H;const o=oc.getContext('2d');
+  o.fillStyle='#fff';o.font='700 30px "IBM Plex Mono",monospace';o.textAlign='center';o.textBaseline='middle';
+  const lines=DATA.text.length>8?[DATA.text.split(' ').slice(0,1).join(' '),DATA.text.split(' ').slice(1).join(' ')]:[DATA.text];
+  lines.forEach((l,i)=>o.fillText(l,W/2,H/2+(i-(lines.length-1)/2)*28));
+  const d=o.getImageData(0,0,W,H).data,pts=[];for(let y=0;y<H;y+=1)for(let x=0;x<W;x+=1)if(d[(y*W+x)*4+3]>128)pts.push([x,y]);
+  const sc=Math.min(CW*.9/W,HS*2.2/H);
+  tgtText=[];for(let i=0;i<N;i++){const p=pts[(Math.random()*pts.length)|0];tgtText.push([HX+(p[0]-W/2)*sc+(Math.random()-.5)*sc,HY+(p[1]-H/2)*sc+(Math.random()-.5)*sc])}
+  // เป้าหมาย: หัวใจทึบ
+  tgtHeart=[];while(tgtHeart.length<N){const x=HX+(Math.random()*2-1)*HS*1.25,y=HY-HS*1.5+Math.random()*HS*2.7;if(inHeart(x,y))tgtHeart.push([x,y])}
+  tgtHeart.sort((a,b)=>a[1]-b[1]);
+  P=[];for(let i=0;i<N;i++)P.push({x:Math.random()*CW,y:-Math.random()*CH,vx:0,vy:0,ch:'01♥'[(Math.random()*3)|0],tx:0,ty:0,s:.7+Math.random()*.6});
+  setTargets();
+  // คำหลายภาษารอบหัวใจ (5 คำเป็นข้อความลับ)
+  words=[];const n=Math.min(30,LANGS.length),hidN=DATA.hidden.length;
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2+Math.random()*.1,r=HS*(1.35+((i*7)%5)*.08);
+    words.push({a,r,w:LANGS[(i*3)%LANGS.length],sec:i%Math.floor(n/hidN)===2&&words.filter(w=>w.sec!=null).length<hidN?words.filter(w=>w.sec!=null).length:null,found:false,sz:9+((i*5)%4)})}
+}
+let stage=0,t0=0,beat=0,beats=0,hold=0,holdT=0,shock=[],burst=[],found=new Set(),started=false,busy=false,coreOpen=false;
+function setTargets(){const T=stage<=1?tgtText:tgtHeart;P.forEach((p,i)=>{const q=T[i%T.length];p.tx=q[0];p.ty=q[1]})}
+/* ---------- วาด ---------- */
+function frame(now){
+  const t=(now-t0)/1000;
+  g.setTransform(DPR,0,0,DPR,0,0);g.fillStyle='rgba(7,4,10,.36)';g.fillRect(0,0,CW,CH);
+  // ฝนโค้ดสีชมพู
+  g.font='500 12px "IBM Plex Mono",monospace';
+  for(const c of cols){c.y+=c.v;if(c.y-c.len*13>CH){c.y=-Math.random()*200;c.v=1+Math.random()*3}
+    for(let k=0;k<c.len;k+=2){const y=c.y-k*13;if(y<0||y>CH)continue;g.fillStyle=k===0?'rgba(255,220,235,.75)':`rgba(255,79,139,${.22*(1-k/c.len)})`;g.fillText(String.fromCharCode(0x30A0+((c.x*7+k*13+(now/90|0))%96)),c.x,y)}}
+  // อัปเดตอนุภาค
+  beat*=.92;const bs=1+beat*.06+(stage>=2?Math.sin(t*2.2)*.012:0);
+  const holdF=hold>0?Math.min(1,(now-holdT)/1800):0;
+  g.font='600 9px "IBM Plex Mono",monospace';g.textAlign='center';g.textBaseline='middle';
+  for(let i=0;i<P.length;i++){const p=P[i];
+    const tx=HX+(p.tx-HX)*bs,ty=HY+(p.ty-HY)*bs;
+    p.vx+=(tx-p.x)*.012;p.vy+=(ty-p.y)*.012;
+    if(drag){const dx=p.x-drag.x,dy=p.y-drag.y,d2=dx*dx+dy*dy;if(d2<6400){const f=(6400-d2)/6400*2.6;p.vx+=dx/Math.sqrt(d2+1)*f;p.vy+=dy/Math.sqrt(d2+1)*f}}
+    p.vx*=.86;p.vy*=.86;p.x+=p.vx;p.y+=p.vy;
+    // แสงเงาแบบหัวใจมันวาว
+    let col;if(stage>=2){const nx=(p.x-HX)/HS,ny=(p.y-HY)/HS,lit=Math.max(0,1-Math.hypot(nx+.38,ny+.45)*1.1),edge=Math.min(1,Math.hypot(nx,ny*1.1)*.9);
+      const r=255,gg=(60+lit*170+holdF*80)|0,b=(120+lit*110+holdF*60)|0;col=`rgba(${r},${Math.min(255,gg)},${Math.min(255,b)},${.55+lit*.45-edge*.2})`}
+    else col=`rgba(255,${140+((i*13)%100)},${190+((i*7)%60)},.9)`;
+    g.fillStyle=col;g.fillText(p.ch,p.x,p.y)}
+  // ข้อความกลางหัวใจ (กดค้าง)
+  if(holdF>0||coreOpen){const a=coreOpen?1:holdF;g.save();g.globalAlpha=a;g.fillStyle='#fff';g.shadowColor='#ff4f8b';g.shadowBlur=18;
+    g.font=`600 ${Math.min(26,HS*.16)}px "IBM Plex Sans Thai",sans-serif`;g.fillText(DATA.core,HX,HY-HS*.05);g.restore()}
+  // คำรอบหัวใจ
+  if(stage>=3){g.font='500 11px "IBM Plex Mono","IBM Plex Sans Thai",monospace';
+    for(const w of words){const a=w.a+t*.08,x=HX+Math.cos(a)*w.r*1.05,y=HY-HS*.05+Math.sin(a)*w.r*.72;w.x=x;w.y=y;
+      const fl=w.sec!=null&&!w.found?(.6+.4*Math.sin(t*5+w.a*3)):1;
+      g.font=`500 ${w.sz+(w.sec!=null&&!w.found?2:0)}px "IBM Plex Sans Thai","IBM Plex Mono",sans-serif`;
+      g.fillStyle=w.sec!=null?(w.found?'rgba(140,255,190,.9)':`rgba(255,240,150,${fl})`):'rgba(255,200,225,.65)';
+      const txt=w.sec!=null&&!w.found?glitch(w.w[1],t):w.w[1];g.fillText(txt,x,y)}}
+  // คลื่นกระแทก
+  for(const s of shock){s.r+=6;s.l-=.02;g.strokeStyle=`rgba(255,120,170,${s.l})`;g.lineWidth=2;g.beginPath();for(let k=0;k<=60;k++){const q=heartPt(k/60*Math.PI*2,s.r/HS);k?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])}g.stroke()}
+  shock=shock.filter(s=>s.l>0);
+  for(const b of burst){b.x+=b.vx;b.y+=b.vy;b.vy+=.05;b.l-=.012;g.fillStyle=`rgba(255,${120+(b.l*100|0)},180,${b.l})`;g.font=`${b.s}px sans-serif`;g.fillText('♥',b.x,b.y)}
+  burst=burst.filter(b=>b.l>0);
+  // วงแหวนกดค้าง
+  if(hold>0&&!coreOpen){g.strokeStyle='rgba(255,255,255,.8)';g.lineWidth=3;g.beginPath();g.arc(HX,HY+HS*1.15,14,-Math.PI/2,-Math.PI/2+holdF*Math.PI*2);g.stroke();
+    if(holdF>=1){coreOpen=true;SFX.chime();secret('core')}}
+}
+const GL='!<>-_\\/[]{}—=+*^?#';
+function glitch(s,t){return [...s].map((c,i)=>Math.sin(t*8+i*2.3)>.55?GL[(i+(t*20|0))%GL.length]:c).join('')}
+/* ---------- เสียง ---------- */
+let AC=null;const ac=()=>AC||(AC=new (window.AudioContext||window.webkitAudioContext)());
+function tone(f,d,v,ty,to){try{const a=ac(),o=a.createOscillator(),gg=a.createGain();o.type=ty||'sine';o.frequency.setValueAtTime(f,a.currentTime);if(to)o.frequency.exponentialRampToValueAtTime(to,a.currentTime+d);gg.gain.setValueAtTime(v,a.currentTime);gg.gain.exponentialRampToValueAtTime(.001,a.currentTime+d);o.connect(gg);gg.connect(a.destination);o.start();o.stop(a.currentTime+d)}catch(e){}}
+const SFX={beat:()=>{tone(70,.18,.35,'sine',40);setTimeout(()=>tone(62,.16,.25,'sine',38),190)},key:()=>tone(1500+Math.random()*500,.025,.025,'square'),
+  whoosh:()=>{try{const a=ac(),n=a.createBufferSource(),b=a.createBuffer(1,a.sampleRate*.8,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1;n.buffer=b;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.setValueAtTime(400,a.currentTime);f.frequency.exponentialRampToValueAtTime(3000,a.currentTime+.7);const gg=a.createGain();gg.gain.setValueAtTime(.2,a.currentTime);gg.gain.exponentialRampToValueAtTime(.001,a.currentTime+.8);n.connect(f);f.connect(gg);gg.connect(a.destination);n.start()}catch(e){}},
+  glitch:()=>{for(let i=0;i<6;i++)setTimeout(()=>tone(200+Math.random()*2000,.04,.05,'square'),i*35)},
+  chime:()=>[0,4,7,12,16].forEach((s,i)=>setTimeout(()=>tone(523*Math.pow(2,s/12),.9,.05,'triangle'),i*80)),
+  word:()=>tone(880+Math.random()*440,.3,.04,'sine')};
+const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+/* ---------- UI ---------- */
+const $=id=>document.getElementById(id),veil=$('veil'),card=$('card');
+function hud(){$('hud').innerHTML=`particles <b>${P.length.toLocaleString()}</b> · languages <b>${LANGS.length}</b><br>beats <b>${beats}</b> · secrets <b>${found.size}/${DATA.hidden.length+1}</b>`}
+function tip(s){$('tip').innerHTML=s;$('tip').classList.remove('hide')}
+function openCard(html,x,y,btn,cb){card.style.setProperty('--ox',x+'px');card.style.setProperty('--oy',y+'px');card.innerHTML=html+`<button class="x" id="xx">${btn||'close()'}</button>`;veil.classList.add('on');
+  $('xx').onclick=()=>{veil.classList.remove('on');setTimeout(()=>cb?cb():after(),350)}}
+function secret(k,x,y,txt){if(found.has(k))return;found.add(k);hud();busy=true;
+  setTimeout(()=>{busy=false;buzz([10,40,10]);openCard(`<div class="k">&gt; decrypt(${k==='core'?'heart.core':'fragment_'+(+k+1)})<br>&gt; ok · ${found.size}/${DATA.hidden.length+1}</div><div class="msg">${esc(k==='core'?DATA.core:txt)}</div>`,x??CW/2,y??CH/2)},k==='core'?400:500)}
+function after(){hud();const left=DATA.hidden.length+1-found.size;
+  if(left<=0){tip('ครบแล้ว <b>แตะหัวใจ</b> อีกครั้ง');return}
+  const parts=[];if(!found.has('core'))parts.push('กดค้างที่หัวใจ');if(words.some(w=>w.sec!=null&&!w.found))parts.push('แตะคำสีเหลืองที่กระพริบ');
+  tip('ความลับเหลืออีก '+left+' · '+parts.join(' · '))}
+/* ---------- ลำดับเปิด ---------- */
+function run(){started=true;t0=performance.now();stage=0;hl(0);setTargets();
+  let i=0;const iv=setInterval(()=>{SFX.key();if(++i>10)clearInterval(iv)},70);
+  setTimeout(()=>{stage=1;hl(2);setTargets();SFX.whoosh()},400);
+  setTimeout(()=>{stage=2;hl(3);setTargets();SFX.whoosh();P.forEach(p=>{p.vx+=(Math.random()-.5)*20;p.vy+=(Math.random()-.5)*20})},3600);
+  setTimeout(()=>{stage=3;hl(4);SFX.chime();tip('แตะหัวใจ · ลากนิ้วผ่าน · กดค้าง · แตะคำที่กระพริบ');hud()},6200);
+  setTimeout(()=>hl(5),8000)}
+/* ---------- แตะ ---------- */
+let drag=null,downAt=null;
+cv.addEventListener('pointerdown',e=>{if(!started||busy||veil.classList.contains('on'))return;const x=e.clientX,y=e.clientY;downAt={x,y,t:performance.now()};
+  if(stage<3)return;
+  // คำ
+  for(const w of words){if(w.x!=null&&Math.abs(x-w.x)<44&&Math.abs(y-w.y)<14){
+    if(w.sec!=null&&!w.found){w.found=true;SFX.glitch();secret(w.sec,x,y,DATA.hidden[w.sec])}
+    else{SFX.word();tip(`<b>${esc(w.w[0])}</b> · ${esc(w.w[1])}`)}return}}
+  if(inHeart(x,y)){if(found.size>=DATA.hidden.length+1){finale();return}
+    hold=1;holdT=performance.now();beat=1;beats++;SFX.beat();buzz(20);shock.push({r:HS*.9,l:1});hl(5);hud()}
+  else{for(let k=0;k<10;k++)burst.push({x,y,vx:(Math.random()-.5)*4,vy:-Math.random()*4,l:1,s:10+Math.random()*10});SFX.word();drag={x,y}}});
+cv.addEventListener('pointermove',e=>{if(!downAt||stage<3)return;const d=Math.hypot(e.clientX-downAt.x,e.clientY-downAt.y);if(d>12){hold=0;drag={x:e.clientX,y:e.clientY};hl(6)}});
+addEventListener('pointerup',()=>{hold=0;drag=null;downAt=null});
+function finale(){busy=true;hl(7);SFX.chime();for(let k=0;k<80;k++)burst.push({x:HX,y:HY,vx:(Math.random()-.5)*10,vy:(Math.random()-.5)*10,l:1.2,s:10+Math.random()*16});
+  P.forEach(p=>{p.vx+=(p.x-HX)*.3;p.vy+=(p.y-HY)*.3});
+  setTimeout(()=>{busy=false;const txt=DATA.letter;openCard(`<div class="k">$ cat you.md</div><div class="msg letter" id="lt"></div>`,CW/2,CH/2,'exit(0)',ending);
+    let n=0;const lt=$('lt');const tk=()=>{n++;lt.textContent=txt.slice(0,n);if(n%2)SFX.key();if(n<txt.length)setTimeout(tk,txt[n-1]==='\n'?200:45);else lt.classList.add('done')};tk()},1400)}
+function ending(){$('endTxt').textContent=DATA.end;$('end').classList.remove('hide');$('tip').classList.add('hide')}
+$('again').onclick=()=>{found=new Set();coreOpen=false;words.forEach(w=>w.found=false);$('end').classList.add('hide');P.forEach(p=>{p.x=Math.random()*CW;p.y=-Math.random()*CH});run()};
+/* ---------- เริ่ม ---------- */
+const aud=$('aud');
+$('go').onclick=()=>{ac().resume&&AC.resume();aud.src=DATA.music||'../media/song.mp3';aud.volume=.6;aud.play().catch(()=>{});$('intro').classList.add('hide');run()};
+if(!SAMPLE)$('smp').remove();
+rs();hud();addEventListener('resize',()=>{rs();if(started)setTargets()});
+(function loop(n){frame(n);requestAnimationFrame(loop)})(performance.now());
+window.__qa={all:()=>{found.add('core');DATA.hidden.forEach((_,i)=>found.add(i));words.forEach(w=>w.found=true);after()}};
+</script>
+</body>
+</html>
