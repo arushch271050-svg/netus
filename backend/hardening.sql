@@ -19,7 +19,7 @@ begin
     raise exception 'ส่งเยอะเกินไป กรุณารอสักครู่';
   end if;
   if p_global is not null and (select count(*) from public.rl where rl.k like p_fn || ':%' and at > now() - interval '1 hour') >= p_global then
-    raise exception 'busy' using hint = 'ตอนนี้มีคนสั่งเยอะ ลองใหม่อีกครั้งในอีกสักครู่';
+    raise exception 'ตอนนี้มีคนสั่งเยอะมาก กรุณารอสักครู่แล้วลองใหม่';
   end if;
   insert into public.rl (k) values (v_k);
   if random() < 0.02 then delete from public.rl where at < now() - interval '1 day'; end if;
