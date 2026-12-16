@@ -68,6 +68,15 @@ input:focus{border-color:rgba(212,42,53,.8)}
 .chatp .sd{display:flex;gap:8px;align-items:flex-end}.chatp textarea{flex:1;font:500 16px var(--f);color:var(--ink);background:#141415;border:1px solid var(--line);border-radius:14px;padding:12px 14px;resize:none;min-height:48px;max-height:140px;outline:none}
 .payqr{display:flex;align-items:center;gap:12px;border:1px dashed var(--line);border-radius:16px;padding:12px;margin-top:12px}.payqr img{width:64px;height:64px;object-fit:contain;border-radius:8px;background:#fff}
 .payqr input{display:none}
+/* ไฟล์ขยะ (บังสั่ง 16 ธ.ค.): กรอบแดงชี้ให้เห็นชัดว่าโฟลเดอร์ไหนไม่มีออเดอร์ */
+#junkBox{display:block}#junkBox .jh{display:flex;align-items:center;gap:12px}
+.junk{margin-top:12px;border:2px solid var(--red);border-radius:14px;padding:12px;background:rgba(212,42,53,.1)}
+.junk .tag{display:inline-block;background:var(--red);color:#fff;border-radius:8px;padding:3px 9px;font:600 13px var(--f)}
+.junk .cmp{margin:8px 0;font-size:14px;line-height:1.6}.junk .cmp b{color:#ff6b74}
+.junk .th{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin:8px 0}
+.junk .th figure{margin:0;font-size:11px;word-break:break-all;opacity:.85}
+.junk .th img,.junk .th video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:#000;outline:2px solid var(--red)}
+.junk .th .nf{width:100%;aspect-ratio:1;display:grid;place-items:center;border-radius:8px;background:#141415;outline:2px solid var(--red);font-size:12px}
 </style>
 </head>
 <body>
@@ -85,6 +94,7 @@ input:focus{border-color:rgba(212,42,53,.8)}
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h1>ออเดอร์</h1><button class="btn gh" id="shopQR" type="button">QR หน้าร้าน</button></div><p class="mute">ตรวจงาน เลือกแพ็กเกจ แล้วกดอนุมัติ เพื่อได้การ์ด QR (และลิงก์) ส่งให้ลูกค้า</p>
     <div class="tabs" id="tabs"><button data-f="web" class="on">สั่งจากเว็บ<span class="bd" id="bdWeb"></span></button><button data-f="pending">รอตรวจ</button><button data-f="approved">อนุมัติแล้ว</button><button data-f="rejected">ไม่ผ่าน</button><button data-f="all">ทั้งหมด</button><button data-f="hidden">ซ่อนไว้</button></div>
     <div class="payqr" id="pushBox"><div style="flex:1"><b style="font-size:15px">แจ้งเตือนเด้งเข้ามือถือ</b><div class="mute" id="pushT">กำลังตรวจ…</div></div><button class="btn gh" id="pushBtn" type="button" hidden>เปิดแจ้งเตือน</button><button class="btn gh" id="pushTest" type="button" hidden>ทดสอบ</button></div>
+    <div class="payqr" id="junkBox"><div class="jh"><div style="flex:1"><b style="font-size:15px">ไฟล์ขยะ</b><div class="mute" id="junkT">กำลังตรวจ…</div></div><button class="btn gh" id="junkRe" type="button">ตรวจอีกครั้ง</button></div><div id="junkL"></div></div>
     <div class="payqr" id="payqr"><img id="pqImg" alt="" hidden><div style="flex:1"><b style="font-size:15px">QR รับเงิน (กสิกร)</b><div class="mute" id="pqT">ลูกค้าเห็นรูปนี้ตอนสั่งซื้อ</div></div><label class="btn gh">เปลี่ยนรูป<input type="file" accept="image/*" id="pqF"></label></div>
     <div id="list"></div>
   </div>
@@ -300,7 +310,37 @@ $('#pushTest').addEventListener('click',async()=>{const {data}=await sb.auth.get
   const r=await fetch(FN,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+data.session.access_token},body:JSON.stringify({title:'ทดสอบแจ้งเตือน Net1ove',body:'ถ้าเห็นข้อความนี้ แปลว่าใช้ได้แล้ว',tag:'test'})});
   const j=await r.json().catch(()=>({}));toast(r.ok?`ส่งแล้ว (${j.sent||0} เครื่อง)`:'ส่งไม่สำเร็จ')});
 navigator.serviceWorker&&navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='reload')load()});
-const _show=show;show=async function(){await _show();live();pqShow();pushState()};
+// ---- ไฟล์ขยะ (บังสั่ง 16 ธ.ค.): ไฟล์ที่ไม่มีออเดอร์จับคู่เกิน 1 วัน · แค่โชว์ ลบเมื่อร้านกดยืนยันเท่านั้น ----
+const fmtB=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+async function junkShow(){const T=$('#junkT'),L=$('#junkL');T.textContent='กำลังตรวจ…';L.textContent='';
+  const {data,error}=await sb.rpc('junk_files');if(error){T.textContent='ตรวจไม่ได้ ('+error.message+')';return}
+  const G={};for(const f of data||[])(G[f.folder]=G[f.folder]||[]).push(f);const keys=Object.keys(G);
+  if(!keys.length){T.textContent='ไม่มีไฟล์ขยะ · ไฟล์ทุกโฟลเดอร์มีออเดอร์จับคู่ครบ';return}
+  const tot=(data||[]).reduce((a,f)=>a+(+f.size||0),0);
+  T.textContent=`พบ ${keys.length} โฟลเดอร์ · ${data.length} ไฟล์ · ${fmtB(tot)} — ตรวจกรอบแดงข้างล่างก่อนกดลบ`;
+  for(const k of keys){const F=G[k],no=k.slice(0,8).toUpperCase(),up=new Date(Math.max(...F.map(f=>+new Date(f.created_at))));
+    const box=document.createElement('div');box.className='junk';
+    const tag=document.createElement('span');tag.className='tag';tag.textContent='ไฟล์ขยะ';
+    const c=document.createElement('div');c.className='cmp';
+    c.append('โฟลเดอร์เลข ',Object.assign(document.createElement('b'),{textContent:'#'+no}),' → ค้นในออเดอร์ทั้งหมด ',String(orders.length),' อัน → ',Object.assign(document.createElement('b'),{textContent:'ไม่พบออเดอร์นี้'}),
+      document.createElement('br'),`อัปล่าสุด ${fmt(up.toISOString())} (เกิน 1 วันแล้ว ไม่มีใครสั่งซื้อหรือส่งฟอร์มด้วยเลขนี้) · ${F.length} ไฟล์ ${fmtB(F.reduce((a,f)=>a+(+f.size||0),0))}`);
+    const th=document.createElement('div');th.className='th';
+    for(const f of F){const fg=document.createElement('figure'),u=NETUS.url+'/storage/v1/object/public/media/'+f.name.split('/').map(encodeURIComponent).join('/');
+      let m;if(/^image\//.test(f.mime||'')){m=document.createElement('img');m.loading='lazy';m.alt='';m.src=u}
+      else if(/^video\//.test(f.mime||'')){m=document.createElement('video');m.muted=true;m.playsInline=true;m.preload='metadata';m.controls=true;m.src=u+'#t=0.1'}
+      else{m=document.createElement('div');m.className='nf';m.textContent=(f.mime||'ไฟล์').split('/')[0]}
+      const cap=document.createElement('figcaption');cap.textContent=f.name.split('/').pop()+' · '+fmtB(+f.size||0);fg.append(m,cap);th.append(fg)}
+    const btn=document.createElement('button');btn.className='btn gh del';btn.type='button';btn.textContent='ลบไฟล์ขยะโฟลเดอร์นี้';
+    btn.onclick=async()=>{const ans=prompt(`ลบไฟล์ ${F.length} ไฟล์ในโฟลเดอร์ #${no} ถาวร ย้อนกลับไม่ได้\nพิมพ์เลข ${no} เพื่อยืนยัน`);
+      if(ans==null)return;if(ans.trim().toUpperCase().replace(/^#/,'')!==no){toast('เลขไม่ตรง ยังไม่ได้ลบ');return}
+      btn.disabled=true;try{/* ตรวจซ้ำก่อนลบ: ต้องยังเป็นขยะอยู่ (ไม่มีออเดอร์เกิดขึ้นระหว่างนี้) */
+        const {data:N,error:e1}=await sb.rpc('junk_files');if(e1)throw e1;const now=(N||[]).filter(f=>f.folder===k).map(f=>f.name);
+        if(!now.length){toast('โฟลเดอร์นี้ไม่ใช่ขยะแล้ว ไม่ได้ลบ');junkShow();return}
+        const {error:e2}=await sb.storage.from('media').remove(now);if(e2)throw e2;toast('ลบไฟล์ขยะแล้ว '+now.length+' ไฟล์');junkShow()}
+      catch(e){btn.disabled=false;toast('ลบไม่สำเร็จ: '+e.message)}};
+    box.append(tag,c,th,btn);L.append(box)}}
+$('#junkRe').addEventListener('click',junkShow);
+const _show=show;show=async function(){await _show();live();pqShow();pushState();junkShow()};
 })();
 </script>
 </body>
