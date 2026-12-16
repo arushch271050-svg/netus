@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#050506">
 <title>Purr &amp; Love · Net1ove</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Mali:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#f2f2ec;--mute:rgba(242,242,236,.66);--line:rgba(242,242,236,.16);--ease:cubic-bezier(.22,1,.36,1);--acc:#ffb3c7;--mo:"IBM Plex Mono",ui-monospace,monospace;--sa:"IBM Plex Sans Thai",system-ui,sans-serif}
 *{box-sizing:border-box}
@@ -38,6 +38,17 @@ button{font:inherit;color:inherit;-webkit-appearance:none;appearance:none;cursor
 .card .x:active{transform:scale(.96)}
 .tag{position:absolute;left:0;top:0;margin:8px;padding:2px 9px;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font:500 10.5px var(--sa)}
 .letter::after{content:"█";color:#7dffa0;animation:bl 1s steps(1) infinite}.letter.done::after{display:none}
+.card.paper{width:min(350px,90vw);background:#fbf6ec;color:#3b2a26;border:0;border-radius:4px;padding:30px 24px 22px;font:400 13px/1.6 var(--sa);position:relative;
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 30px 60px -20px #000,0 0 0 1px rgba(80,40,30,.08)}
+.card.paper::before{content:"";position:absolute;left:50%;top:-14px;width:34px;height:34px;margin-left:-17px;border-radius:50%;
+  background:radial-gradient(circle at 38% 34%,#e0566e,#a51d39 70%);box-shadow:0 3px 8px rgba(80,0,20,.45),inset 0 0 0 3px rgba(255,255,255,.12)}
+.card.paper .seal{position:absolute;left:50%;top:-6px;transform:translateX(-50%);color:#ffd9e0;font:600 15px/1 var(--mo);pointer-events:none}
+.card.paper .stamp{font:400 10.5px/1 var(--mo);color:rgba(165,29,57,.55);text-align:right;margin-bottom:14px;letter-spacing:.02em}
+.card.paper .msg{font:500 17px/34px "Mali",var(--sa);color:#3b2a26;min-height:204px;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 33px,rgba(190,120,130,.22) 33px,rgba(190,120,130,.22) 34px)}
+.card.paper .letter::after{content:"▍";color:#d2486a}
+.card.paper .sign{margin-top:6px;text-align:right;font:500 16px/1.6 "Mali",var(--sa);color:#a51d39;opacity:0;transition:opacity .8s var(--ease)}
+.card.paper .sign.on{opacity:1}
+.card.paper .x{border-color:rgba(165,29,57,.35);color:#a51d39;font:500 13px var(--sa)}
 @keyframes bl{50%{opacity:0}}
 .over{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;background:rgba(3,3,4,.82);transition:opacity .9s var(--ease)}
 .over.hide{opacity:0;pointer-events:none}
@@ -117,7 +128,7 @@ let mood='sleep',moodT=0,blink=0,purr=0,eat=0,paw=0,petDist=0,hearts=[],shoot=nu
 let catX=0,catTX=0,catJ=0,look=null,laser=null,laserTimer=0,pounceCd=0,swipeCd=0,walkPh=0;
 const Y={x:0,y:0,vx:0,vy:0,r:10,held:false,trail:[],throws:0,morph:0,heart:null,init:0,lastT:0};
 const B={x:0,y:0,held:false,tilt:0,home:true};let fill=0,kib=[],fed=false;
-const G={step:0,pull:0,pullV:null,tear:0,lift:0,open:0,bits:[],lastSide:0};
+const GW=8,GH=6;const G={step:0,pull:0,pullV:null,tear:0,lift:0,open:0,bits:[],lastSide:0,torn:new Float32Array(GW*GH),lidA:0,auto:0};
 let found=new Set(),started=false,busy=false,t0=0;
 /* ---------- วาดฉาก (สีจริง) ลง canvas ใหญ่ แล้วย่อเป็นตาราง ---------- */
 const big=document.createElement('canvas'),bg=big.getContext('2d');
@@ -146,6 +157,10 @@ function scene(t){
   c.strokeStyle='#2c3a2c';c.lineWidth=2;c.beginPath();for(let k=0;k<26;k++){const x=k/25*CW,y=bulbY(k);k?c.lineTo(x,y):c.moveTo(x,y)}c.stroke();
   for(let k=0;k<26;k++){const x=k/25*CW,y=bulbY(k)+6;const w=Math.max(0,1-Math.abs(lightsWave-k/25)*4)+flare[k];
     c.fillStyle=['#ff4d6d','#ffd166','#4cc9f0','#b8f27a','#ff8fab'][k%5];c.globalAlpha=Math.min(1,.55+.45*Math.sin(t*2.5+k)+w);c.beginPath();c.arc(x,y+flare[k]*4,4+w*6,0,7);c.fill();c.globalAlpha=1}
+  // รอยเท้า
+  for(const p of paws){c.fillStyle=`rgba(255,200,220,${p.l})`;c.beginPath();c.arc(p.x,p.y,6,0,7);c.fill();for(let k=-1;k<=1;k++){c.beginPath();c.arc(p.x+k*6,p.y-8,3,0,7);c.fill()}}
+  // แมว (วาดก่อนของ ของทุกชิ้นอยู่ข้างหน้าแมว)
+  cat(c,t);
   // เส้นไหมพรมที่คลายออก
   if(Y.trail.length>1){c.strokeStyle='#ff8fb0';c.lineWidth=Math.max(2,u*.012);c.lineJoin=c.lineCap='round';c.beginPath();
     Y.trail.forEach((p,k)=>{let x=p[0],y=p[1];if(Y.heart&&Y.morph>0){const h=Y.heart[k];x+=(h[0]-x)*Y.morph;y+=(h[1]-y)*Y.morph}k?c.lineTo(x,y):c.moveTo(x,y)});
@@ -163,10 +178,6 @@ function scene(t){
   // ไหมพรม
   c.fillStyle='#ff6b9a';c.beginPath();c.arc(Y.x,Y.y,Y.r,0,7);c.fill();
   c.strokeStyle='#ffc2d6';c.lineWidth=Math.max(2,Y.r*.12);const rot=Y.x/Y.r;for(let k=0;k<4;k++){c.beginPath();c.arc(Y.x,Y.y,Y.r*.85,k+rot,k+1.6+rot);c.stroke()}
-  // รอยเท้า
-  for(const p of paws){c.fillStyle=`rgba(255,200,220,${p.l})`;c.beginPath();c.arc(p.x,p.y,6,0,7);c.fill();for(let k=-1;k<=1;k++){c.beginPath();c.arc(p.x+k*6,p.y-8,3,0,7);c.fill()}}
-  // แมว
-  cat(c,t);
   // เลเซอร์
   if(laser){c.fillStyle='rgba(255,40,60,.5)';c.beginPath();c.arc(laser.x,laser.y,u*.04,0,7);c.fill();c.fillStyle='#ff3b4e';c.beginPath();c.arc(laser.x,laser.y,u*.018,0,7);c.fill()}
   // หัวใจ
@@ -186,15 +197,27 @@ function drawBag(c){const u=L.u,w=u*.13,h=u*.18;c.save();c.translate(B.x,B.y);c.
 function drawGift(c,t){const u=L.u,gs=u*.1,[gx,gy]=L.gift;
   if(G.step>=3){c.fillStyle=`rgba(255,220,150,${.25+.15*Math.sin(t*3)})`;c.beginPath();c.arc(gx,gy-gs*1.4,gs*1.4,0,7);c.fill()}
   // กล่อง
-  if(G.step<=1){c.fillStyle='#b8865a';c.fillRect(gx-gs,gy-gs*1.3,gs*2,gs*1.3);
-    // กระดาษห่อ (ฉีกจากบนลงล่าง)
-    const keep=1-G.tear;if(keep>0){c.fillStyle='#d63a4a';c.fillRect(gx-gs,gy-gs*1.3*keep,gs*2,gs*1.3*keep);
-      c.fillStyle='#b02a3a';for(let k=0;k<6;k++){c.beginPath();c.arc(gx-gs+((k*37)%20)/10*gs,gy-gs*1.3*keep*((k*29)%10)/10,gs*.08,0,7);c.fill()}
-      c.fillStyle='#ffffff';c.beginPath();const ey=gy-gs*1.3*keep;c.moveTo(gx-gs,ey);for(let k=0;k<=8;k++)c.lineTo(gx-gs+k*gs/4,ey+(k%2?gs*.08:0));c.lineTo(gx+gs,ey);c.fill()}
+  if(G.step<=1){c.fillStyle='#b8865a';c.fillRect(gx-gs,gy-gs*1.3,gs*2,gs*1.3);c.fillStyle='#8a6440';c.fillRect(gx-gs,gy-gs*1.3,gs*2,gs*.1);
+    // กระดาษห่อ: ฉีกเป็นแผ่นตามทางที่นิ้วลาก ขอบขาดหยักๆ เห็นกระดาษด้านในสีขาว
+    const cw=gs*2/GW,chh=gs*1.3/GH,x0=gx-gs,y0=gy-gs*1.3;
+    for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const v=G.torn[j*GW+i];if(v>=1)continue;
+      const cx=x0+i*cw,cy=y0+j*chh;
+      if(v<=0){c.fillStyle=(i+j)%2?'#d63a4a':'#cf3343';c.fillRect(cx-.5,cy-.5,cw+1,chh+1)}
+      else{ // กำลังลอก: ม้วนขึ้น เห็นด้านในสีขาว ขอบหยัก
+        const h=chh*(1-v);c.fillStyle='#d63a4a';c.fillRect(cx,cy+chh-h,cw,h);
+        c.fillStyle='#fff3ea';c.beginPath();c.moveTo(cx,cy+chh-h);for(let k=0;k<=4;k++)c.lineTo(cx+k*cw/4,cy+chh-h-(k%2?chh*.35:0)*(1-v*.5));c.lineTo(cx+cw,cy+chh-h);c.fill()}}
+    // ขอบกระดาษที่ขาด (เส้นขาวหยักรอบรู)
+    c.fillStyle='#fff3ea';for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){if(G.torn[j*GW+i]<1)continue;const cx=x0+i*cw,cy=y0+j*chh;
+      const nb=[[i-1,j],[i+1,j],[i,j-1],[i,j+1]];for(const [a,b] of nb){if(a<0||b<0||a>=GW||b>=GH||G.torn[b*GW+a]>=1)continue;
+        const ex=a<i?cx:a>i?cx+cw:cx,ey=b<j?cy:b>j?cy+chh:cy,vert=a!==i;c.beginPath();
+        if(vert){for(let k=0;k<=3;k++)c.lineTo(ex+((k*7+i*3+j)%3-1)*cw*.14,ey+k*chh/3)}else{for(let k=0;k<=3;k++)c.lineTo(ex+k*cw/3,ey+((k*5+i+j*3)%3-1)*chh*.16)}
+        c.lineTo(vert?ex+(a<i?cw*.12:-cw*.12):ex+cw,vert?ey+chh:ey+(b<j?chh*.12:-chh*.12));c.closePath();c.fill()}}
     if(G.step===0){c.fillStyle='#ffd166';c.fillRect(gx-gs*.15,gy-gs*1.3,gs*.3,gs*1.3);c.fillRect(gx-gs,gy-gs*.75,gs*2,gs*.22)}}
   else{c.fillStyle='#b8865a';c.fillRect(gx-gs,gy-gs*1.3,gs*2,gs*1.3);c.fillStyle='#8a6440';c.fillRect(gx-gs,gy-gs*1.3,gs*2,gs*.1)}
   // ฝา
+  if(G.step===3&&G.lidA<1){const e=1-Math.pow(1-G.lidA,3),ly=gy-gs*1.3-G.lift-e*gs*1.6;c.save();c.globalAlpha=1-G.lidA;c.translate(gx+e*gs*.6,ly-gs*.15);c.rotate(e*.35);c.fillStyle='#c9976a';c.fillRect(-gs*1.08,-gs*.17,gs*2.16,gs*.34);c.fillStyle='#ffd166';c.fillRect(-gs*1.08,gs*.1,gs*2.16,gs*.05);c.restore()}
   if(G.step<3){const ly=gy-gs*1.3-G.lift;c.fillStyle=G.step===0?'#e04a5a':G.step===1&&G.tear<.05?'#e04a5a':'#c9976a';c.fillRect(gx-gs*1.08,ly-gs*.32,gs*2.16,gs*.34);
+    if(G.step===2){c.fillStyle='rgba(255,230,170,.9)';c.fillRect(gx-gs,ly+gs*.02,gs*2,Math.max(1,G.lift*.6))}
     if(G.step===0){c.fillStyle='#ffd166';c.fillRect(gx-gs*.15,ly-gs*.32,gs*.3,gs*.34);
       // โบ (ยืดตามนิ้ว)
       const bx=gx,by=ly-gs*.42,px=G.pullV?G.pullV[0]:0,py=G.pullV?G.pullV[1]:0,p=G.pull;
@@ -294,8 +317,8 @@ function update(t){const u=L.u,dt=1;
   if(eat>0&&eat<1)eat+=.006;
   // ของขวัญ
   if(!G.pullV&&G.step===0)G.pull*=.85;
-  if(G.step===2&&!gDrag)G.lift*=.8;
-  if(G.step===3)G.open+=.02;
+  if(G.step===2&&G.auto>0){G.auto+=.016;G.lift=u*.06*Math.min(1,G.auto/1.1)+Math.sin(G.auto*9)*u*.004*(G.auto<1.1?1:0);if(G.auto>1.25)openLid()}
+  if(G.step===3){G.open+=.02;G.lidA=Math.min(1,G.lidA+.012)}
   for(const b of G.bits){b.vy+=u*.0012;b.x+=b.vx;b.y+=b.vy;b.a+=b.va;b.l-=.01}G.bits=G.bits.filter(b=>b.l>0&&b.y<CH);
 }
 /* ---------- วาดตัวอักษร ---------- */
@@ -339,11 +362,41 @@ const SFX={
   boing:()=>tone(220,.35,.1,'sine',660),thud:v=>tone(90,.12,.12*v,'sine',50),
   pounce:()=>{noise(.25,.15,300,1200);setTimeout(()=>tone(160,.15,.12,'sine',70),200)},
   kib:()=>tone(1800+Math.random()*900,.04,.04,'triangle'),
-  rip:()=>noise(.18,.22,1500,5000,'highpass'),swish:()=>noise(.35,.15,600,2500),
+  rip:()=>tearBurst(.35,.5),swish:()=>noise(.35,.15,600,2500),
+  lux:()=>luxOpen(),
   key:()=>tone(1200+Math.random()*400,.03,.03,'square'),
   chime:()=>[0,4,7,12].forEach((s,i)=>setTimeout(()=>tone(659*Math.pow(2,s/12),.8,.05,'triangle'),i*80)),
   jingle:()=>{for(let i=0;i<5;i++)setTimeout(()=>tone(2400+Math.random()*1200,.2,.035,'triangle'),i*50)},
   pop:()=>tone(500,.12,.08,'triangle',900)};
+/* เสียงฉีกกระดาษจริง: เสียงกรอบแกรบเป็นเม็ดๆ (crackle) ไม่ใช่ซ่าเรียบ ดังตามความเร็วนิ้ว */
+let tearBuf=null,tearSrc=null,tearGain=null;
+function mkTear(a){const sr=a.sampleRate,n=sr*2|0,b=a.createBuffer(1,n,sr),d=b.getChannelData(0);let env=0,tgt=0,lp=0;
+  for(let i=0;i<n;i++){if(Math.random()<.004)tgt=Math.random()<.35?0:.3+Math.random()*.7;env+=(tgt-env)*.004;
+    let v=(Math.random()*2-1)*.35*env;if(Math.random()<.012*env+.0015)v+=(Math.random()<.5?-1:1)*(.5+Math.random()*.6);lp+=(v-lp)*.55;d[i]=v-lp*.4}
+  return b}
+function tearStart(){try{const a=ac();if(!tearBuf)tearBuf=mkTear(a);if(tearSrc)return;tearSrc=a.createBufferSource();tearSrc.buffer=tearBuf;tearSrc.loop=true;
+  const hp=a.createBiquadFilter();hp.type='highpass';hp.frequency.value=900;const bp=a.createBiquadFilter();bp.type='peaking';bp.frequency.value=3200;bp.gain.value=6;bp.Q.value=.8;
+  tearGain=a.createGain();tearGain.gain.value=0;tearSrc.connect(hp);hp.connect(bp);bp.connect(tearGain);tearGain.connect(a.destination);tearSrc.start(0,Math.random()*1.5)}catch(e){}}
+function tearLevel(v){if(tearGain)try{tearGain.gain.setTargetAtTime(Math.min(.55,v),AC.currentTime,.03)}catch(e){}}
+function tearStop(){if(!tearSrc)return;const s=tearSrc,g2=tearGain;tearSrc=null;tearGain=null;try{g2.gain.setTargetAtTime(0,AC.currentTime,.05);s.stop(AC.currentTime+.4)}catch(e){}}
+function tearBurst(d,v){try{const a=ac();if(!tearBuf)tearBuf=mkTear(a);const s=a.createBufferSource();s.buffer=tearBuf;const hp=a.createBiquadFilter();hp.type='highpass';hp.frequency.value=1100;
+  const gg=a.createGain(),n=a.currentTime;gg.gain.setValueAtTime(0,n);gg.gain.linearRampToValueAtTime(v,n+.03);gg.gain.setValueAtTime(v,n+d*.6);gg.gain.exponentialRampToValueAtTime(.001,n+d);
+  s.connect(hp);hp.connect(gg);gg.connect(a.destination);s.start(n,Math.random()*1.4);s.stop(n+d+.05)}catch(e){}}
+/* เสียงเปิดกล่องหรู: ฝาไถลขึ้นเบาๆ (ลมนุ่ม) → ตุ้บต่ำๆ → ประกายระฆังแก้ว มีเสียงสะท้อน */
+function luxOpen(){try{const a=ac(),n=a.currentTime,out=a.createGain();out.gain.value=1;
+  const dl=a.createDelay(1),fb=a.createGain(),wet=a.createGain();dl.delayTime.value=.23;fb.gain.value=.38;wet.gain.value=.35;out.connect(a.destination);out.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(a.destination);
+  // ลมนุ่ม (ฝากระดาษแข็งไถลออก)
+  const ns=a.createBufferSource(),nb=a.createBuffer(1,a.sampleRate*1.2|0,a.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;ns.buffer=nb;
+  const bf=a.createBiquadFilter();bf.type='bandpass';bf.Q.value=1.2;bf.frequency.setValueAtTime(350,n);bf.frequency.exponentialRampToValueAtTime(1800,n+.9);
+  const ng=a.createGain();ng.gain.setValueAtTime(0,n);ng.gain.linearRampToValueAtTime(.09,n+.5);ng.gain.exponentialRampToValueAtTime(.001,n+1.1);ns.connect(bf);bf.connect(ng);ng.connect(out);ns.start(n);
+  // ตุ้บ (ฝาหลุด แรงดูดอากาศ)
+  const o=a.createOscillator(),og2=a.createGain();o.type='sine';o.frequency.setValueAtTime(95,n+.08);o.frequency.exponentialRampToValueAtTime(42,n+.4);og2.gain.setValueAtTime(0,n+.08);og2.gain.linearRampToValueAtTime(.22,n+.1);og2.gain.exponentialRampToValueAtTime(.001,n+.5);o.connect(og2);og2.connect(a.destination);o.start(n+.08);o.stop(n+.55);
+  // ประกายระฆัง (คอร์ดเมเจอร์ 7 ไล่ขึ้น เสียงใส ค้างนาน)
+  [0,4,7,11,12,16,19,24].forEach((s2,i)=>{const t=n+.55+i*.085,f=880*Math.pow(2,s2/12);for(const dt of [0,3]){const b=a.createOscillator(),bg2=a.createGain();b.type=dt?'sine':'triangle';b.frequency.value=f*(dt?2.01:1)+dt;
+    bg2.gain.setValueAtTime(0,t);bg2.gain.linearRampToValueAtTime(dt?.012:.035,t+.008);bg2.gain.exponentialRampToValueAtTime(.0008,t+1.8);b.connect(bg2);bg2.connect(out);b.start(t);b.stop(t+1.9)}});
+  // แพดอุ่นใต้ประกาย
+  [523.25,659.25,783.99].forEach(f=>{const p=a.createOscillator(),pg=a.createGain();p.type='sine';p.frequency.value=f;pg.gain.setValueAtTime(0,n+.5);pg.gain.linearRampToValueAtTime(.025,n+1);pg.gain.exponentialRampToValueAtTime(.001,n+3.2);p.connect(pg);pg.connect(out);p.start(n+.5);p.stop(n+3.3)})
+ }catch(e){}}
 const SCALE=[0,2,4,7,9,12,14,16,19,21,24];
 const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 /* ---------- UI ---------- */
@@ -354,10 +407,10 @@ const PH=[0,1,2,3,4].map(i=>{const c=document.createElement('canvas');c.width=48
   x.fillStyle='rgba(30,20,20,.55)';x.beginPath();x.arc(190,330,48,0,7);x.arc(290,320,48,0,7);x.fill();x.fillRect(140,372,100,240);x.fillRect(242,364,100,240);
   x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,520,480,80);x.fillStyle='#fff';x.font='600 28px "IBM Plex Sans Thai",sans-serif';x.textAlign='center';x.fillText('ตัวอย่าง · รูปที่ '+(i+1),240,570);return c.toDataURL('image/jpeg',.85)});
 const KN={head:'pat_head',pet:'pet_kitty',food:'feed_kitty',yarn:'play_yarn',gift:'open_gift'};
-const HOW={head:'แตะหัวน้อง',pet:'ใช้นิ้ว<code>ลูบตัวน้อง</code>',food:'<code>ลากถุงอาหาร</code>ไปเทใส่ชาม',yarn:'<code>หยิบไหมพรมโยน</code> 3 ครั้ง',gift:'<code>ดึงโบ</code> ฉีกกระดาษ เปิดฝากล่อง'};
+const HOW={head:'แตะหัวน้อง',pet:'ใช้นิ้ว<code>ลูบตัวน้อง</code>',food:'<code>ลากถุงอาหาร</code>ไปเทใส่ชาม',yarn:'<code>หยิบไหมพรมโยน</code> 3 ครั้ง',gift:'<code>ดึงโบ</code> แล้วลากนิ้วฉีกกระดาษห่อ'};
 function hud(){$('hud').innerHTML=`kitty.mood = <b>"${mood}"</b><br>secrets <b>${found.size}/5</b> · ${(COLS*ROWS).toLocaleString()} chars`}
 let tipTo=0;function tip(s,ms){$('tip').innerHTML=s;$('tip').classList.remove('hide');clearTimeout(tipTo);if(ms)tipTo=setTimeout(()=>$('tip').classList.add('hide'),ms)}
-function openCard(html,x,y,btn,cb){card.style.setProperty('--ox',x+'px');card.style.setProperty('--oy',y+'px');card.innerHTML='<div class="bar"><i></i><i></i><i></i>&nbsp; kitty.log</div>'+html+`<button class="x" id="xx">${btn||'[ ok ]'}</button>`;veil.classList.add('on');
+function openCard(html,x,y,btn,cb,cls){card.className='card'+(cls?' '+cls:'');card.style.setProperty('--ox',x+'px');card.style.setProperty('--oy',y+'px');card.innerHTML=(cls==='paper'?'':'<div class="bar"><i></i><i></i><i></i>&nbsp; kitty.log</div>')+html+`<button class="x" id="xx">${btn||'[ ok ]'}</button>`;veil.classList.add('on');
   $('xx').onclick=()=>{veil.classList.remove('on');setTimeout(()=>cb?cb():after(),350)}}
 function secret(k,x,y){if(found.has(k))return;found.add(k);busy=true;hud();endGesture();const i=DATA.notes.findIndex(n=>n.k===k),N=DATA.notes[i],ph=N.photo||((k==='food'||k==='gift'||k==='pet')?PH[i]:'');
   setTimeout(()=>{busy=false;SFX.chime();buzz([10,40,10]);
@@ -377,7 +430,7 @@ function where(x,y){const u=L.u,P=catPos();
   const [wx,wy,ww,wh]=L.win;if(x>wx&&x<wx+ww&&y>wy&&y<wy+wh)return'win';
   const [tx,ty,tw,th]=L.tree;if(Math.abs(x-tx)<tw&&y>ty-20&&y<ty+th*1.1)return'tree';
   if(y<CH*.13)return'lights';return'floor'}
-function endGesture(){Y.held=false;B.held=false;laser=null;clearTimeout(laserTimer);gDrag=null;G.pullV=null;down=null}
+function endGesture(){tearStop();Y.held=false;B.held=false;laser=null;clearTimeout(laserTimer);gDrag=null;G.pullV=null;down=null}
 function pluck(x){const k=Math.round(x/CW*25);if(k!==lastBulb&&k>=0&&k<26){lastBulb=k;flare[k]=1.2;tone(523*Math.pow(2,SCALE[k%SCALE.length]/12)*(k>=SCALE.length?2:1),.5,.045,'triangle')}}
 cv.addEventListener('pointerdown',e=>{if(!started||busy||veil.classList.contains('on'))return;idle=0;$('ring').classList.remove('on');try{cv.setPointerCapture(e.pointerId)}catch(_){}
   const x=e.clientX,y=e.clientY,u=L.u;down={x,y,t:performance.now(),w:where(x,y)};last={x,y,t:performance.now()};finger={x,y};petDist=0;moved=0;lastBulb=-1;
@@ -420,27 +473,37 @@ function heartPts(n){const out=[],cx=L.land?CW*.64:CW/2,cy=L.land?CH*.36:CH*.3,s
 /* ของขวัญ: ดึงโบ → ฉีกกระดาษ → ยกฝา */
 function giftMove(x,y,dx,dy){const u=L.u,gs=u*.1;
   if(G.step===0){G.pullV=[x-gDrag.sx,y-gDrag.sy];G.pull=Math.min(1,Math.hypot(...G.pullV)/(u*.3));if(G.pull>=1){G.step=1;G.pullV=null;SFX.swish();buzz(20);
-      for(let k=0;k<14;k++)G.bits.push({x:L.gift[0],y:L.gift[1]-gs*1.6,vx:(Math.random()-.5)*6,vy:-Math.random()*6,a:0,va:(Math.random()-.5)*.3,s:gs*.12,c:'#ffd166',l:1});tip('<code>ปัดนิ้ว</code>ฉีกกระดาษห่อ',2500)}}
-  else if(G.step===1){const side=Math.sign(x-L.gift[0]);if(side&&side!==G.lastSide&&G.lastSide!==0&&Math.abs(dx)>1){G.tear=Math.min(1,G.tear+.2);SFX.rip();buzz(8);
-      for(let k=0;k<8;k++)G.bits.push({x,y,vx:(Math.random()-.5)*7,vy:-Math.random()*5,a:Math.random()*6,va:(Math.random()-.5)*.4,s:gs*(.1+Math.random()*.12),c:Math.random()<.7?'#d63a4a':'#fff',l:1});
-      if(G.tear>=1){G.step=2;tip('<code>ลากฝาขึ้น</code>เพื่อเปิดกล่อง',2500)}}G.lastSide=side||G.lastSide}
-  else if(G.step===2){G.lift=Math.max(0,Math.min(u*.3,gDrag.sy-y));if(G.lift>u*.22){G.step=3;G.open=0;SFX.pop();SFX.jingle();buzz([10,30,10]);
-      for(let k=0;k<12;k++)G.bits.push({x:L.gift[0],y:L.gift[1]-gs*1.6,vx:(Math.random()-.5)*5,vy:-3-Math.random()*5,a:0,va:(Math.random()-.5)*.4,s:gs*.12,c:'#ffe08a',l:1});
-      setTimeout(()=>secret('gift',L.gift[0],L.gift[1]-gs*2),500)}}}
+      for(let k=0;k<14;k++)G.bits.push({x:L.gift[0],y:L.gift[1]-gs*1.6,vx:(Math.random()-.5)*6,vy:-Math.random()*6,a:0,va:(Math.random()-.5)*.3,s:gs*.12,c:'#ffd166',l:1});tip('<code>จับกระดาษแล้วลากนิ้ว</code>ฉีกออก',2500)}}
+  else if(G.step===1){ // ฉีกตามทางนิ้ว: ช่องที่นิ้วลากผ่านค่อยๆ ลอกออก (ลากยาวต่อเนื่องได้ ไม่ต้องกดรัว)
+    const sp=Math.hypot(dx,dy);tearStart();tearLevel(Math.min(.55,sp/14));
+    const cw=gs*2/GW,chh=gs*1.3/GH,x0=L.gift[0]-gs,y0=L.gift[1]-gs*1.3,rad=gs*.42;let ripped=0;
+    for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const id=j*GW+i;if(G.torn[id]>=1)continue;const cx=x0+(i+.5)*cw,cy=y0+(j+.5)*chh,d=Math.hypot(cx-x,cy-y);
+      if(d<rad){G.torn[id]=Math.min(1,G.torn[id]+sp/(gs*.5)*(1-d/rad)+.05);if(G.torn[id]>=1){ripped++;
+        G.bits.push({x:cx,y:cy,vx:dx*.25+(Math.random()-.5)*3,vy:dy*.2-1-Math.random()*3,a:Math.random()*6,va:(Math.random()-.5)*.35,s:cw*(.4+Math.random()*.3),c:Math.random()<.75?'#d63a4a':'#fff3ea',l:1})}}}
+    if(ripped)buzz(6);
+    let sum=0;for(const v of G.torn)sum+=Math.min(1,v);G.tear=sum/G.torn.length;
+    if(G.tear>.62){finishTear()}}
+  else if(G.step===2){}}
+function finishTear(){const gs=L.u*.1;tearStop();tearBurst(.45,.55);buzz([12,30,12]);
+  for(let id=0;id<G.torn.length;id++)if(G.torn[id]<1){const i=id%GW,j=id/GW|0,cw=gs*2/GW,chh=gs*1.3/GH;G.torn[id]=1;
+    G.bits.push({x:L.gift[0]-gs+(i+.5)*cw,y:L.gift[1]-gs*1.3+(j+.5)*chh,vx:(i-GW/2)*.8+(Math.random()-.5)*2,vy:-2-Math.random()*4,a:Math.random()*6,va:(Math.random()-.5)*.35,s:cw*(.4+Math.random()*.3),c:Math.random()<.75?'#d63a4a':'#fff3ea',l:1})}
+  G.tear=1;G.step=2;G.auto=.01;gDrag=null;tip('กล่องกำลังเปิด…',1800)}
+function openLid(){if(G.step!==2)return;const gs=L.u*.1;G.step=3;G.open=0;G.lidA=0;G.auto=0;SFX.lux();buzz([8,40,8]);
+  setTimeout(()=>{for(let k=0;k<16;k++)G.bits.push({x:L.gift[0],y:L.gift[1]-gs*1.6,vx:(Math.random()-.5)*5,vy:-3-Math.random()*5,a:0,va:(Math.random()-.5)*.4,s:gs*.1,c:Math.random()<.5?'#ffe08a':'#fff6d8',l:1})},600);
+  setTimeout(()=>secret('gift',L.gift[0],L.gift[1]-gs*2),1700)}
 function giftUp(){if(G.step===0&&G.pull<1){if(Math.hypot(last.x-gDrag.sx,last.y-gDrag.sy)<8)tip('<code>จับโบแล้วดึงออก</code>',2200);G.pullV=null}
-  if(G.step===1&&G.tear===0&&G.lastSide===0)tip('<code>ปัดนิ้วไปมา</code>บนกล่องเพื่อฉีก',2200);
-  if(G.step===3&&!found.has('gift'))secret('gift',L.gift[0],L.gift[1]);
-  G.lastSide=0;gDrag=null}
+  if(G.step===1){tearStop();if(G.tear===0)tip('<code>จับกระดาษห่อแล้วลากฉีก</code>',2200)}
+  gDrag=null}
 let idle=0;
 setInterval(()=>{if(!started||veil.classList.contains('on')||!$('end').classList.contains('hide'))return;idle++;if(idle<7)return;
   const k=banner>=1?'head':['head','pet','food','yarn','gift'].find(k=>!found.has(k));if(!k)return;
   const u=L.u,P=catPos(),p={head:[P.x,P.y-u*.17],pet:[P.x,P.y+u*.24],food:[B.x,B.y-u*.09],yarn:[Y.x,Y.y],gift:[L.gift[0],L.gift[1]-u*.16]}[k];
   const r=$('ring');r.style.left=p[0]+'px';r.style.top=p[1]+'px';r.classList.add('on');if(idle===7)tip(HOW[k],4000)},1000);
-function letter(){busy=true;const txt=DATA.letter;
-  openCard(`<div class="k">$ cat letter.txt</div><br><div class="msg letter" id="lt"></div>`,innerWidth/2,innerHeight/2,'[ ไปต่อ ]',ending);
-  let n=0;const lt=$('lt');const tk=()=>{n++;lt.textContent=txt.slice(0,n);if(n%2)SFX.key();if(n<txt.length)setTimeout(tk,txt[n-1]==='\n'?200:45);else lt.classList.add('done')};tk();busy=false}
+function letter(){busy=true;const txt=DATA.letter,d=new Date(),p2=v=>String(v).padStart(2,'0');
+  openCard(`<div class="seal">&lt;3</div><div class="stamp">${d.getFullYear()}.${p2(d.getMonth()+1)}.${p2(d.getDate())} · ${p2(d.getHours())}:${p2(d.getMinutes())}</div><div class="msg letter" id="lt"></div><div class="sign" id="sg">${DATA.from?'จาก '+esc(DATA.from)+' ♥':''}</div>`,innerWidth/2,innerHeight/2,'ไปต่อ',ending,'paper');
+  let n=0;const lt=$('lt');const tk=()=>{n++;lt.textContent=txt.slice(0,n);if(n%2)SFX.key();if(n<txt.length)setTimeout(tk,txt[n-1]==='\n'?220:55);else{lt.classList.add('done');$('sg').classList.add('on')}};tk();busy=false}
 function ending(){$('endTxt').textContent=DATA.end;$('end').classList.remove('hide');$('tip').classList.add('hide')}
-$('again').onclick=()=>{found=new Set();mood='sleep';banner=0;eat=0;fill=0;fed=false;Object.assign(G,{step:0,pull:0,pullV:null,tear:0,lift:0,open:0,bits:[]});Y.trail=[];Y.heart=null;Y.morph=0;Y.throws=0;Y.init=0;catX=catTX=0;layout();
+$('again').onclick=()=>{found=new Set();mood='sleep';banner=0;eat=0;fill=0;fed=false;Object.assign(G,{step:0,pull:0,pullV:null,tear:0,lift:0,open:0,bits:[],torn:new Float32Array(GW*GH),lidA:0,auto:0});Y.trail=[];Y.heart=null;Y.morph=0;Y.throws=0;Y.init=0;catX=catTX=0;layout();
   $('end').classList.add('hide');t0=performance.now();rev=rev.map(()=>Math.random());after()};
 /* ---------- เริ่ม ---------- */
 const aud=$('aud');
@@ -450,7 +513,7 @@ $('go').onclick=()=>{ac().resume&&AC.resume();aud.src=DATA.music||'../media/song
 if(!SAMPLE)$('smp').remove();
 rs();hud();addEventListener('resize',rs);
 (function loop(n){draw(n);requestAnimationFrame(loop)})(performance.now());
-window.__qa={all:()=>{['head','pet','food','yarn','gift'].forEach(k=>found.add(k));after()},L:()=>({...L,Y:{x:Y.x,y:Y.y},B:{x:B.x,y:B.y},cat:catPos(),G:{...G,bits:0},fill,fed,found:[...found]})};
+window.__qa={letter:()=>letter(),G:()=>({step:G.step,tear:G.tear,lidA:G.lidA}),all:()=>{['head','pet','food','yarn','gift'].forEach(k=>found.add(k));after()},L:()=>({...L,Y:{x:Y.x,y:Y.y},B:{x:B.x,y:B.y},cat:catPos(),G:{...G,bits:0},fill,fed,found:[...found]})};
 </script>
 </body>
 </html>
