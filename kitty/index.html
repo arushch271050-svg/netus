@@ -136,8 +136,8 @@ function scene(t){
   if(big.width!==COLS*4){big.width=COLS*4;big.height=ROWS*4}
   const c=bg,u=L.u;c.setTransform(big.width/CW,0,0,big.height/CH,0,0);
   // ห้องกลางคืน
-  let gr=c.createLinearGradient(0,0,0,CH);gr.addColorStop(0,'#141a2e');gr.addColorStop(.7,'#1d1a26');gr.addColorStop(1,'#2a1d18');c.fillStyle=gr;c.fillRect(0,0,CW,CH);
-  c.fillStyle='#3a2a20';c.fillRect(0,L.fy-u*.02,CW,CH);c.fillStyle='#4a3628';c.fillRect(0,L.fy-u*.02,CW,u*.012);
+  let gr=c.createLinearGradient(0,0,0,CH);gr.addColorStop(0,'#56669c');gr.addColorStop(.7,'#665a7c');gr.addColorStop(1,'#7a5a42');c.fillStyle=gr;c.fillRect(0,0,CW,CH);
+  c.fillStyle='#8c664a';c.fillRect(0,L.fy-u*.02,CW,CH);c.fillStyle='#a07858';c.fillRect(0,L.fy-u*.02,CW,u*.012);
   // หน้าต่าง
   const [wx,wy,ww,wh]=L.win;c.fillStyle='#0a1430';c.fillRect(wx,wy,ww,wh);
   c.fillStyle='#e9f0ff';c.beginPath();c.arc(wx+ww*.7,wy+wh*.3,Math.min(ww,wh)*.16,0,7);c.fill();
