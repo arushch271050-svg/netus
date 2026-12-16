@@ -111,7 +111,7 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const OWNER='owner@netus.app';
 const sb=window.supabase.createClient(NETUS.url,NETUS.key);
 const base=location.href.replace(/admin\.html.*$/,'');
-const TPLDIR={gacha:'gacha/',cinema:'cinema/',ocean:'ocean/',wish:'wish/',vip:'vip/',bloom:'bloom/',orbit:'orbit/'};const dirOf=d=>(d&&TPLDIR[d.tpl])||'';
+const TPLDIR={gacha:'gacha/',cinema:'cinema/',ocean:'ocean/',wish:'wish/',vip:'vip/',orbit:'orbit/'};const dirOf=d=>(d&&TPLDIR[d.tpl])||'';
 const linkOf=o=>`${base}${dirOf(o.data)}?o=${o.code}`;
 const fmt=t=>t?new Date(t).toLocaleString('th-TH',{day:'numeric',month:'short',year:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
@@ -160,7 +160,6 @@ const QRT={'':{n:'Net1ove',bg:'#0b0b0c',bg2:'#1a0c0e',ink:'#f3efe8',ac:'#d42a35'
  ocean:{n:'Deep Blue Love',bg:'#04142a',bg2:'#01060f',ink:'#eaf8ff',ac:'#7fe9ff'},
  wish:{n:'Make a Wish',bg:'#fff4e8',bg2:'#ffe1e7',ink:'#5b3a2e',ac:'#e8637d'},
  vip:{n:'The VIP Night',bg:'#141210',bg2:'#050505',ink:'#f5ecd7',ac:'#d4af37'},
- bloom:{n:'Words in Bloom',bg:'#0a1210',bg2:'#050706',ink:'#e9fff4',ac:'#8ff0c2'},
  orbit:{n:'Our Orbit',bg:'#10143a',bg2:'#060818',ink:'#f4f1ff',ac:'#ff9cc8'}};
 function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
 function fitText(g,t,max,size,w){let s=size;do{g.font=`${w} ${s}px "IBM Plex Sans Thai",system-ui,sans-serif`;s-=2}while(g.measureText(t).width>max&&s>20);return g.font}
@@ -237,7 +236,7 @@ $('#list').addEventListener('click',async e=>{
     return}
   if(a==='ok'&&o.web&&o.pay!=='ok'&&!confirm('ยังไม่ได้กด "เงินเข้าแล้ว" ให้ออเดอร์นี้ อนุมัติเลยไหม?'))return;
   if(a==='copy'){const inp=card.querySelector('.link input');try{await navigator.clipboard.writeText(inp.value)}catch(err){inp.select();document.execCommand('copy')}toast('คัดลอกลิงก์แล้ว');return}
-  if(a==='view'){window.__netusDraft=o.data;window.__gachaDraft=o.data;window.__cinemaDraft=o.data;window.__oceanDraft=o.data;window.__wishDraft=o.data;window.__vipDraft=o.data;window.__bloomDraft=o.data;window.__orbitDraft=o.data;const L=document.createElement('div');L.className='live';L.innerHTML='<iframe src="'+dirOf(o.data)+'index.html?preview=1" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><button class="btn gh x" style="background:rgba(11,11,12,.7)">ปิด</button>';document.body.appendChild(L);L.querySelector('.x').onclick=()=>L.remove();return}
+  if(a==='view'){window.__netusDraft=o.data;window.__gachaDraft=o.data;window.__cinemaDraft=o.data;window.__oceanDraft=o.data;window.__wishDraft=o.data;window.__vipDraft=o.data;window.__orbitDraft=o.data;const L=document.createElement('div');L.className='live';L.innerHTML='<iframe src="'+dirOf(o.data)+'index.html?preview=1" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><button class="btn gh x" style="background:rgba(11,11,12,.7)">ปิด</button>';document.body.appendChild(L);L.querySelector('.x').onclick=()=>L.remove();return}
   let patch;
   if(a==='ok'){const plan=card.querySelector('input[type=radio]:checked').value;const now=new Date();patch={status:'approved',plan,approved_at:now.toISOString(),expires_at:plan==='premium'?null:new Date(now.getTime()+30*864e5).toISOString()}}
   if(a==='no')patch={status:'rejected'};

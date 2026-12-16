@@ -179,8 +179,8 @@ const sb=window.supabase.createClient(NETUS.url,NETUS.key,{auth:{persistSession:
 const base=location.href.replace(/order\.html.*$/,'');
 /* ราคายังไม่กำหนด (ซินสั่งใส่ 000 ไปก่อน) */
 const T={gacha:{n:'Love Gachapon',c:['#e23a4c','#ff9fb6','#ffd77a'],p:'000'},cinema:{n:'Our Little Theater',c:['#0e1a33','#e0b54f','#f1ece2'],p:'000'},
-  ocean:{n:'Deep Blue Love',c:['#01060f','#7fe9ff','#ffd6e7'],p:'000'},bloom:{n:'Words in Bloom',c:['#050706','#8ff0c2','#c9ffe4'],p:'000'},
-  wish:{n:'Make a Wish',c:['#5b3a2e','#f6b3c3','#e8637d'],p:'000'},vip:{n:'The VIP Night',c:['#0a0908','#d4af6a','#f1dca4'],p:'000'},
+  ocean:{n:'Deep Blue Love',c:['#01060f','#7fe9ff','#ffd6e7'],p:'000'},
+  wish:{n:'Make a Wish',c:['#5b3a2e','#f6b3c3','#e8637d'],p:'000'},
   orbit:{n:'Our Orbit',c:['#060818','#ff9cc8','#7ef0ff'],p:'000'}};
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
 const busy=(on,t)=>{$('#busy').classList.toggle('on',on);if(t)$('#busyT').textContent=t};
@@ -295,7 +295,6 @@ else{const L=mine();$('#list').hidden=false;
 /* การ์ด QR (แบบเดียวกับหลังบ้าน) */
 const QRT={gacha:{n:'Love Gachapon',bg:'#fff1ee',bg2:'#ffd9df',ink:'#3a2326',ac:'#e23a4c'},cinema:{n:'Our Little Theater',bg:'#0e1a33',bg2:'#070b16',ink:'#f3efe8',ac:'#e0b54f'},
  ocean:{n:'Deep Blue Love',bg:'#04142a',bg2:'#01060f',ink:'#eaf8ff',ac:'#7fe9ff'},wish:{n:'Make a Wish',bg:'#fff4e8',bg2:'#ffe1e7',ink:'#5b3a2e',ac:'#e8637d'},
- vip:{n:'The VIP Night',bg:'#141210',bg2:'#050505',ink:'#f5ecd7',ac:'#d4af37'},bloom:{n:'Words in Bloom',bg:'#0a1210',bg2:'#050706',ink:'#e9fff4',ac:'#8ff0c2'},
  orbit:{n:'Our Orbit',bg:'#10143a',bg2:'#060818',ink:'#f4f1ff',ac:'#ff9cc8'}};
 function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
 function fitText(g,t,max,size,w){let s=size;do{g.font=`${w} ${s}px "IBM Plex Sans Thai",system-ui,sans-serif`;s-=2}while(g.measureText(t).width>max&&s>20)}
